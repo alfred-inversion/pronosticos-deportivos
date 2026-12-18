@@ -72,3 +72,53 @@ def test_models_beat_baseline_on_demo_data():
 def test_elo_expected_symmetry():
     assert abs(elo_expected(0) - 0.5) < 1e-9
     assert abs(elo_expected(200) + elo_expected(-200) - 1) < 1e-9
+
+
+# ---------- cuotas y apuestas de valor ----------
+from predictor.fetch import american_to_decimal, parse_odds
+from predictor.pipeline import _bet_won, _odds_and_value
+
+
+def test_american_to_decimal():
+    assert american_to_decimal("+145") == 2.45
+    assert american_to_decimal("-200") == 1.5
+    assert american_to_decimal("EVEN") == 2.0
+    assert american_to_decimal(None) is None
+
+
+def test_parse_odds_from_espn_format():
+    comp = {"odds": [{"moneyline": {"home": {"close": {"odds": "-190"}}, "away": {"open": {"odds": "+450"}},
+                                    "draw": {"close": {"odds": "+380"}}},
+                      "total": {"over": {"close": {"line": "o2.5", "odds": "+110"}},
+                                "under": {"close": {"line": "u2.5", "odds": "-140"}}}}]}
+    o = parse_odds(comp)
+    assert o["odds_home"] == round(1 + 100 / 190, 3) and o["odds_away"] == 5.5 and o["odds_draw"] == 4.8
+    assert o["ou_line"] == 2.5 and o["odds_over"] == 2.1
+
+
+def test_merge_keeps_odds_when_match_finishes():
+    base = {"id": "a", "sport": "futbol", "league": "esp.1", "date": "2026-01-01", "home": "H", "away": "A"}
+    old = pd.DataFrame([{**base, "status": "scheduled", "odds_home": 2.0, "odds_away": 3.5}])
+    m = merge_matches(old, [{**base, "status": "final", "home_score": 1, "away_score": 0}])
+    assert m.iloc[0]["status"] == "final" and m.iloc[0]["odds_home"] == 2.0
+
+
+def test_value_bet_detected_and_capped():
+    class Row:
+        home, away = "H", "A"
+        odds_home, odds_draw, odds_away = 3.0, 3.3, 2.5
+        ou_line = odds_over = odds_under = None
+    # el modelo ve al local mucho más fuerte que la casa
+    v = _odds_and_value(Row, {"H": 0.50, "D": 0.25, "A": 0.25}, {}, "futbol", None)
+    assert v["values"][0]["sel"] == "H" and v["values"][0]["ev"] > 0
+    assert v["market_pick"] == "A"
+    Row.odds_home = 9.0                       # cuota demasiado alta: se descarta
+    assert "values" not in _odds_and_value(Row, {"H": 0.30, "D": 0.35, "A": 0.35}, {}, "futbol", None) or \
+        all(x["sel"] != "H" for x in _odds_and_value(Row, {"H": 0.30, "D": 0.35, "A": 0.35}, {}, "futbol", None)["values"])
+
+
+def test_bet_settlement():
+    assert _bet_won("H", "H", 3, None) is True
+    assert _bet_won("OVER", "H", 3, 2.5) is True
+    assert _bet_won("UNDER", "H", 3, 2.5) is False
+    assert _bet_won("OVER", "H", 3, 3.0) is None      # devuelta

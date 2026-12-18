@@ -25,6 +25,11 @@ SPORTS = {
             "ger.1": "Bundesliga",
             "fra.1": "Ligue 1",
             "uefa.champions": "Champions League",
+            "uefa.europa": "Europa League",
+            "esp.2": "LaLiga Hypermotion",
+            "ned.1": "Eredivisie",
+            "por.1": "Liga Portugal",
+            "mex.1": "Liga MX",
         },
         # Parámetros Elo: K, ventaja de local (puntos Elo)
         "elo": {"k": 20, "home_adv": 65},
@@ -52,10 +57,27 @@ SPORTS = {
     },
 }
 
+# Nivel de cada liga doméstica (1 = primera). Al cambiar de nivel se ajusta el Elo:
+# el de un ascendido baja y el de un descendido sube. Las copas europeas no cuentan.
+LEAGUE_LEVEL = {"esp.2": 2}
+PROMOTION_ELO_SHIFT = 120
+
 MATCH_COLUMNS = [
     "id", "sport", "league", "date", "home", "away",
     "home_score", "away_score", "status",
+    # cuotas decimales antes del partido (DraftKings vía ESPN; vacías si no hay)
+    "odds_home", "odds_draw", "odds_away", "ou_line", "odds_over", "odds_under",
 ]
+ODDS_COLUMNS = MATCH_COLUMNS[9:]
+
+# Apuesta de valor: valor esperado mínimo y probabilidad mínima del modelo
+# (las cuotas muy altas son donde el modelo más se equivoca)
+VALUE_MIN_EV = 0.03
+VALUE_MIN_PROB = 0.20
+VALUE_MAX_ODDS = 5.0
+# Peso del mercado al estimar la probabilidad para buscar valor: el mercado
+# suele ser muy preciso, así que solo nos fiamos a medias del modelo.
+VALUE_MARKET_WEIGHT = 0.5
 
 # Mínimo de partidos terminados para entrenar un modelo estadístico;
 # por debajo se usa solo el Elo.

@@ -39,19 +39,21 @@ function bind() {
 
 // ---------- filtros ----------
 function baseList() { return S.view === "recent" ? S.recent : S.upcoming; }
+const evPct = (ev) => (ev > 0 ? "+" : "") + (ev * 100).toFixed(1) + "%";
+const fmtOdd = (o) => (o == null ? "–" : Number(o).toFixed(2));
 function filtered({ ignoreDay = false, ignoreSport = false } = {}) {
   const q = norm(S.q.trim());
   return baseList().filter((m) =>
     (ignoreSport || !S.sport || m.sport === S.sport) &&
     (!S.league || m.league === S.league) &&
     (!q || norm(m.home).includes(q) || norm(m.away).includes(q)) &&
-    (!S.conf || m.confidence === "alta" || (S.conf === "media" && m.confidence === "media")) &&
+    (!S.conf || (S.conf === "valor" ? !!m.values : (m.confidence === "alta" || (S.conf === "media" && m.confidence === "media")))) &&
     (ignoreDay || !S.day || dayKey(m.date) === S.day));
 }
 
 function renderFilters() {
   const counts = {};
-  filtered({ ignoreSport: true }).forEach((m) => (counts[m.sport] = (counts[m.sport] || 0) + 1));
+  filtered({ ignoreSport: true }).filter((m) => S.view !== "value" || m.values).forEach((m) => (counts[m.sport] = (counts[m.sport] || 0) + 1));
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const sports = Object.entries(S.meta.sports);
   const chip = (key, label, n) => `<button class="chip ${S.sport === key ? "active" : ""}" data-sport="${key}">${label}${S.view === "ranking" || S.view === "model" ? "" : `<span class="n">${n}</span>`}</button>`;
@@ -79,12 +81,12 @@ function renderFilters() {
 // ---------- calendario ----------
 function addMonth(ym, d) { const [y, m] = ym.split("-").map(Number); const t = new Date(y, m - 1 + d, 1); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}`; }
 function renderCalendar() {
-  const show = S.view === "upcoming" || S.view === "recent";
+  const show = S.view === "upcoming" || S.view === "recent" || S.view === "value";
   $("#calendar-panel").hidden = !show;
   document.querySelector(".layout").style.gridTemplateColumns = show ? "" : "1fr";
   if (!show) return;
   const counts = {};
-  filtered({ ignoreDay: true }).forEach((m) => { const k = dayKey(m.date); counts[k] = (counts[k] || 0) + 1; });
+  filtered({ ignoreDay: true }).filter((m) => S.view !== "value" || m.values).forEach((m) => { const k = dayKey(m.date); counts[k] = (counts[k] || 0) + 1; });
   if (!S.calMonth) {
     const first = Object.keys(counts).sort()[S.view === "recent" ? Object.keys(counts).length - 1 : 0];
     S.calMonth = (first || dayKey(new Date().toISOString())).slice(0, 7);
@@ -119,15 +121,24 @@ function card(m) {
   const extras = [];
   if (m.likely_score) extras.push(`Goles esperados <b>${m.xg_home} - ${m.xg_away}</b>`, `Marcador más probable <b>${m.likely_score}</b>`, `Más de 2,5 goles <b>${pct(m.over25)}</b>`, `Ambos marcan <b>${pct(m.btts)}</b>`);
   if (m.exp_total != null) extras.push(`Marcador esperado <b>${m.exp_home} - ${m.exp_away}</b>`, `Diferencia <b>${m.exp_margin > 0 ? "+" : ""}${m.exp_margin}</b>`, `Total <b>${m.exp_total}</b>`);
+  if (m.ou && m.ou.p_over != null) extras.push(`Línea casa ${m.ou.line}: más <b>${pct(m.ou.p_over)}</b> / menos <b>${pct(1 - m.ou.p_over)}</b>`);
   extras.push(`Elo <b>${m.elo_home}</b> / <b>${m.elo_away}</b>`, `Forma (últ. 5) <b>${pct(m.form_home)}</b> / <b>${pct(m.form_away)}</b>`);
   const verdict = finished ? (m.hit ? `<span class="hit">✔ Acierto</span>` : `<span class="miss">✘ Fallo</span>`) : "";
+  const best = m.values && m.values[0];
+  const betRes = best && finished ? (best.won == null ? " · devuelta" : best.won ? ` · <span class="hit">ganada +${(best.odds - 1).toFixed(2)} u</span>` : ` · <span class="miss">perdida −1 u</span>`) : "";
+  const valueLine = best ? `<div class="value-line"><span class="badge valor">Valor ${evPct(best.ev)}</span>
+    <b>${esc(best.label)}</b> a cuota <b>${fmtOdd(best.odds)}</b> · modelo ${pct(best.p_model)}, casa ${pct(best.p_market)}, estimada ${pct(best.p)}${betRes}</div>` : "";
+  const oddsLine = m.odds ? `<div class="odds-line">Cuotas: <span>1 <b>${fmtOdd(m.odds.H)}</b></span>${m.odds.D ? `<span>X <b>${fmtOdd(m.odds.D)}</b></span>` : ""}<span>2 <b>${fmtOdd(m.odds.A)}</b></span>
+    ${m.ou && m.ou.over ? `<span>Más ${m.ou.line} <b>${fmtOdd(m.ou.over)}</b></span><span>Menos ${m.ou.line} <b>${fmtOdd(m.ou.under)}</b></span>` : ""}
+    <span class="muted">margen ${(m.margin * 100).toFixed(1)}%</span></div>` : "";
   return `<article class="card" data-id="${esc(m.id)}">
     <div class="card-top"><span>${fmtTime(m.date)} · ${esc(sportLabel)} · ${esc(m.league_name)}${m.status === "live" ? " · <b>EN JUEGO</b>" : ""}</span>
       <span>Pronóstico: <b>${esc(pickName)}</b> <span class="badge ${m.confidence}">${m.confidence}</span> ${verdict}</span></div>
-    <div class="teams"><div class="team ${m.pick === "H" ? "pick" : ""}">${esc(m.home)}</div>${middle}<div class="team away ${m.pick === "A" ? "pick" : ""}">${esc(m.away)}</div></div>
+    <div class="teams"><div class="team ${m.pick === "H" ? "pick" : ""}" data-team="${esc(m.home)}" title="Ver partidos de ${esc(m.home)}">${esc(m.home)}</div>${middle}<div class="team away ${m.pick === "A" ? "pick" : ""}" data-team="${esc(m.away)}" title="Ver partidos de ${esc(m.away)}">${esc(m.away)}</div></div>
     <div class="bar">${seg("h", m.p_home, m.home)}${draw ? seg("d", m.p_draw, "Empate") : ""}${seg("a", m.p_away, m.away)}</div>
     <div class="meta">${extras.map((e) => `<span>${e}</span>`).join("")}
-      ${finished ? "" : `<button class="value-btn" data-act="value">¿Hay valor en la cuota?</button>`}</div>
+      ${finished ? "" : `<button class="value-btn" data-act="value">Calculadora de valor</button>`}</div>
+    ${oddsLine}${valueLine}
     <div class="value-box"></div>
   </article>`;
 }
@@ -138,9 +149,10 @@ function valueBox(m, box) {
   if (m.p_draw != null) outs.push(["D", "Empate", m.p_draw]);
   outs.push(["A", m.away, m.p_away]);
   box.innerHTML = `<div class="odds-row">${outs.map(([k, n]) =>
-    `<label>Cuota ${esc(n)}<input type="number" step="0.01" min="1.01" data-k="${k}" placeholder="p. ej. 2.10"></label>`).join("")}
+    `<label>Cuota ${esc(n)}<input type="number" step="0.01" min="1.01" data-k="${k}" placeholder="p. ej. 2.10" value="${m.odds && m.odds[k] ? m.odds[k] : ""}"></label>`).join("")}
     <label>Banca (€)<input type="number" step="1" min="0" data-bank value="100"></label></div>
-    <div class="value-out muted" style="margin-top:8px">Introduce las cuotas decimales de tu casa de apuestas.</div>`;
+    <div class="value-out muted" style="margin-top:8px">Introduce las cuotas decimales de tu casa de apuestas.</div>
+    ${m.odds ? `<p class="muted">Rellenado con las cuotas de DraftKings. Cámbialas por las de tu casa: suelen ser distintas.</p>` : ""}`;
   const calc = () => {
     const bank = parseFloat(box.querySelector("[data-bank]").value) || 0;
     const rows = []; let over = 0, filled = 0;
@@ -161,6 +173,7 @@ function valueBox(m, box) {
       <p>Valor esperado positivo = el modelo cree que la cuota paga más de lo que debería. Ni siquiera así está garantizado ganar: es una ventaja estimada a largo plazo.</p>`;
   };
   box.addEventListener("input", calc);
+  calc();
 }
 
 // ---------- vistas ----------
@@ -174,7 +187,8 @@ function renderMatches() {
     const tr = S.meta.track_record || {};
     head = `<div class="summary">
       <div class="stat"><div class="k">Aciertos en esta selección</div><div class="v">${done.length ? pct(hits / done.length) : "–"}</div><div class="k">${hits} de ${done.length} partidos</div></div>
-      ${Object.entries(tr).map(([s, r]) => `<div class="stat"><div class="k">${S.meta.demo ? "Últimos 14 días" : "Historial real"} · ${esc(S.meta.sports[s]?.label || s)}</div><div class="v">${pct(r.accuracy)}</div><div class="k">${r.hits} de ${r.n} pronósticos</div></div>`).join("")}
+      ${Object.entries(tr).map(([s, r]) => `<div class="stat"><div class="k">${S.meta.demo ? "Últimos 14 días" : "Historial real"} · ${esc(S.meta.sports[s]?.label || s)}</div><div class="v">${pct(r.accuracy)}</div><div class="k">${r.hits} de ${r.n} pronósticos${r.market_acc != null ? ` · favorito de la casa ${pct(r.market_acc)}` : ""}</div>
+        ${r.bets ? `<div class="k">Apuestas de valor: ${r.bets} · <span class="${r.profit_units >= 0 ? "pos" : "neg"}">${r.profit_units >= 0 ? "+" : ""}${r.profit_units} u (ROI ${evPct(r.roi)})</span></div>` : ""}</div>`).join("")}
     </div><p class="muted">Pronósticos hechos con un modelo entrenado solo con partidos anteriores (sin trampas). El "historial real" son predicciones guardadas antes de cada partido.</p>`;
   }
   if (!list.length) { el.innerHTML = head + `<div class="empty">No hay partidos con estos filtros.${S.sport === "beisbol" ? " (La MLB no se juega en invierno.)" : ""}</div>`; return; }
@@ -188,12 +202,40 @@ function renderMatches() {
   if (list.length > shown.length) html += `<button class="more" id="more">Ver más (${list.length - shown.length} restantes)</button>`;
   el.innerHTML = html;
   const byId = Object.fromEntries(list.map((m) => [m.id, m]));
+  bindTeamClicks(el);
   el.querySelectorAll("[data-act=value]").forEach((b) => b.addEventListener("click", () => {
     const art = b.closest(".card"), box = art.querySelector(".value-box");
     if (!box.innerHTML) valueBox(byId[art.dataset.id], box);
     box.classList.toggle("open");
   }));
   $("#more")?.addEventListener("click", () => { S.limit += 120; renderMatches(); });
+}
+
+function bindTeamClicks(root) {
+  root.querySelectorAll("[data-team]").forEach((t) => t.addEventListener("click", () => {
+    S.q = t.dataset.team; $("#team-search").value = S.q; S.day = null; S.limit = 120; render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+}
+
+function renderValue() {
+  const rows = filtered().flatMap((m) => (m.values || []).map((v) => ({ m, v })))
+    .sort((a, b) => b.v.ev - a.v.ev);
+  const rules = S.meta.value_rules || { min_ev: 0.03, min_prob: 0.2, max_odds: 5, market_weight: 0.5 };
+  const tr = Object.entries(S.meta.track_record || {}).filter(([, r]) => r.bets);
+  const head = `<div class="prose"><p class="muted">Apuestas en las que la probabilidad estimada supera a la que implica la cuota.
+    La <b>estimada</b> mezcla al ${Math.round((1 - rules.market_weight) * 100)}% el modelo con la probabilidad de la casa sin su margen: el mercado acierta mucho y así se evitan falsas gangas.
+    Se exige valor ≥ ${Math.round(rules.min_ev * 100)}%, modelo ≥ ${Math.round(rules.min_prob * 100)}% y cuota ≤ ${rules.max_odds}.
+    Las cuotas son de DraftKings vía ESPN: compáralas con las de tu casa antes de apostar. Stake: ¼ de Kelly sobre tu banca.</p></div>
+    ${tr.length ? `<div class="summary">${tr.map(([s, r]) => `<div class="stat"><div class="k">${S.meta.demo ? "Últimos 14 días" : "Rentabilidad real"} · ${esc(S.meta.sports[s].label)}</div>
+      <div class="v ${r.profit_units >= 0 ? "pos" : "neg"}">${evPct(r.roi)}</div><div class="k">${r.bets} apuestas · ${r.bets_won} ganadas · ${r.profit_units >= 0 ? "+" : ""}${r.profit_units} u</div></div>`).join("")}</div>` : ""}`;
+  if (!rows.length) { $("#content").innerHTML = head + `<div class="empty">Ahora mismo no hay apuestas de valor con estos filtros. Las cuotas solo están disponibles en los días previos a cada partido.</div>`; return; }
+  $("#content").innerHTML = head + `<table class="data"><tr><th>Fecha</th><th>Partido</th><th>Apuesta</th><th class="num">Modelo</th><th class="num">Casa</th><th class="num">Estimada</th><th class="num">Cuota</th><th class="num">Valor</th><th class="num">Stake</th></tr>
+    ${rows.slice(0, 300).map(({ m, v }) => `<tr><td>${new Date(m.date).toLocaleDateString("es-ES", { day: "numeric", month: "short" })} ${fmtTime(m.date)}</td>
+      <td><span class="muted">${esc(m.league_name)}</span><br><span class="link-team" data-team="${esc(m.home)}">${esc(m.home)}</span> – <span class="link-team" data-team="${esc(m.away)}">${esc(m.away)}</span></td>
+      <td><b>${esc(v.label)}</b></td><td class="num">${pct(v.p_model)}</td><td class="num">${pct(v.p_market)}</td><td class="num"><b>${pct(v.p)}</b></td><td class="num">${fmtOdd(v.odds)}</td>
+      <td class="num pos">${evPct(v.ev)}</td><td class="num">${(v.kelly * 100).toFixed(1)}%</td></tr>`).join("")}</table>`;
+  bindTeamClicks($("#content"));
 }
 
 function renderRanking() {
@@ -221,6 +263,7 @@ function renderModel() {
     <p><b>2. Variables.</b> Para cada partido se calcula, solo con información anterior: rating Elo de cada equipo (con ventaja de local y margen de victoria), forma en los últimos 5 partidos, días de descanso y medias de anotación a favor y en contra.</p>
     <p><b>3. Modelos.</b> Una regresión logística (1X2 en fútbol, ganador en el resto) mezclada al 50% con la probabilidad Elo. En fútbol, dos regresiones de Poisson estiman los goles de cada equipo; de ahí salen el marcador más probable, más/menos de 2,5 goles y "ambos marcan". En NBA y MLB se estima la diferencia y el total de puntos/carreras.</p>
     <p><b>4. Valor.</b> Acertar el favorito no basta para ganar dinero: las casas ya lo descuentan en la cuota. Lo útil es buscar cuotas cuya probabilidad implícita sea <i>menor</i> que la del modelo (valor esperado positivo), con stakes pequeños (¼ de Kelly).</p>
+    <p><b>5. Cuotas y rentabilidad.</b> Cada día se guardan las cuotas de DraftKings (vía ESPN) y el pronóstico justo antes de cada partido. Con eso se mide la rentabilidad real de las apuestas de valor (1 unidad por apuesta) y si el modelo acierta más o menos que el favorito de la casa. Necesita semanas de datos para ser fiable.</p>
     <h2>Avisos importantes</h2>
     <p>Ningún modelo garantiza beneficios. Las casas de apuestas tienen margen y modelos muy sofisticados; a largo plazo la mayoría de apostantes pierde. Úsalo como herramienta de análisis, apuesta cantidades que puedas perder y nunca intentes recuperar pérdidas.</p>
   </div>`;
@@ -230,6 +273,7 @@ function render() {
   renderFilters();
   renderCalendar();
   if (S.view === "ranking") renderRanking();
+  else if (S.view === "value") renderValue();
   else if (S.view === "model") renderModel();
   else renderMatches();
 }

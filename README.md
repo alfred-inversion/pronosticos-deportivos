@@ -1,14 +1,19 @@
 # Pronósticos deportivos ⚽🏀🎾⚾
 
-App que recoge partidos de **fútbol, baloncesto (NBA), tenis (ATP/WTA) y béisbol (MLB)**,
+App que recoge partidos de **fútbol** (LaLiga, LaLiga Hypermotion, Premier, Serie A, Bundesliga,
+Ligue 1, Eredivisie, Liga Portugal, Liga MX, Champions y Europa League), **baloncesto (NBA),
+tenis (ATP/WTA) y béisbol (MLB)**,
 entrena modelos predictivos y publica una web con:
 
 - **Filtro por deporte** y por liga
 - **Calendario** con los próximos partidos por fecha (pulsa un día para filtrarlo)
-- **Buscador por equipo o jugador**
+- **Buscador por equipo o jugador** (o pulsa el nombre de un equipo para ver todos sus partidos)
+- **Cuotas automáticas** (DraftKings vía ESPN) en cada partido: 1X2 y más/menos
+- **Pestaña "Apuestas de valor"**: partidos donde la probabilidad estimada supera a la de la cuota, ordenados por valor y con stake sugerido
 - Probabilidades de cada resultado (1X2 en fútbol), nivel de confianza y marcador esperado
 - **Calculadora de valor**: metes la cuota de tu casa de apuestas y te dice si tiene valor esperado positivo y qué stake sugerido (¼ de Kelly)
-- Pestaña de **resultados** con aciertos/fallos, **ranking Elo** y rendimiento del modelo
+- Pestaña de **resultados** con aciertos/fallos y **rentabilidad real** (ROI) de las apuestas de valor, comparando también con el favorito de la casa
+- **Ranking Elo** y rendimiento del modelo
 
 ![Captura](docs/captura.png)
 
@@ -30,7 +35,8 @@ ESPN (API pública) ──► data/matches.csv ──► variables ──► mod
 | Variables | `predictor/features.py` | Elo con ventaja local y margen, forma (últ. 5), descanso, medias de anotación. Solo usa información **anterior** a cada partido |
 | Modelos | `predictor/models.py` | Regresión logística mezclada con Elo; Poisson para goles en fútbol; regresión lineal de diferencia/total en NBA y MLB |
 | Evaluación | `predictor/models.py` → `backtest` | Entrena con el 80% más antiguo y mide con el 20% más reciente; compara con "solo Elo" y "siempre gana el local" |
-| Historial real | `data/prediction_log.csv` | Guarda cada pronóstico **antes** del partido para medir el acierto real con el tiempo |
+| Valor | `predictor/pipeline.py` → `_odds_and_value` | Compara con las cuotas. La probabilidad usada es 50% modelo + 50% casa sin margen, y se exige valor ≥ 3%, modelo ≥ 20% y cuota ≤ 5 (ajustable en `config.py`) |
+| Historial real | `data/prediction_log.csv` | Guarda pronóstico, cuotas y apuesta de valor **antes** de cada partido para medir acierto y ROI reales |
 | Web | `site/` | HTML + JS sin dependencias |
 
 ## Probarlo en tu ordenador
@@ -65,12 +71,12 @@ Otras opciones: `--full` (redescargar todo), `--sports futbol tenis`, `--days-ah
 ## Añadir ligas
 
 En `predictor/config.py`, añade el código de ESPN de la liga, por ejemplo
-`"por.1": "Liga Portugal"`, `"mex.1": "Liga MX"`, `"esp.2": "LaLiga Hypermotion"`,
-`"uefa.europa": "Europa League"`.
+`"bel.1": "Pro League"`, `"tur.1": "Süper Lig"`, `"arg.1": "Liga Profesional"`.
+En la siguiente actualización se descarga automáticamente su histórico.
 
 ## Ideas para mejorar el modelo
 
-- **Cuotas históricas** (p. ej. football-data.co.uk para fútbol) para medir el ROI real y usar la cuota de cierre como variable: es la mejora más importante para apostar.
+- Cuando haya meses de cuotas guardadas en `data/matches.csv`, usarlas como variable del modelo.
 - Superficie en tenis (Elo por tierra/hierba/dura).
 - Lesiones y alineaciones, lanzadores abridores en MLB, back-to-backs en NBA.
 - Modelos de gradient boosting (LightGBM) cuando haya varias temporadas de datos.

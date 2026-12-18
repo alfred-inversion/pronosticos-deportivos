@@ -86,3 +86,10 @@ table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabula
 .prose h2{font-size:18px;margin:22px 0 8px}
 .foot{padding:16px 24px 32px;font-size:13px;border-top:1px solid var(--line)}
 .more{display:block;margin:12px auto;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 16px;border-radius:8px;cursor:pointer}
+.badge.valor{background:#12304f;color:#7cb8ff}
+.odds-line,.value-line{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--muted);align-items:center}
+.odds-line b,.value-line b{color:var(--text)}
+.value-line{padding:6px 10px;background:#102338;border-radius:8px}
+[data-team]{cursor:pointer}
+.team[data-team]:hover,.link-team:hover{text-decoration:underline}
+.stat .v.pos{color:var(--home)} .stat .v.neg{color:var(--away)}

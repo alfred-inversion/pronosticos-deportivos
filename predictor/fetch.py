@@ -34,6 +34,51 @@ def _num(value):
         return None
 
 
+def american_to_decimal(value) -> float | None:
+    """'+145' → 2.45 ; '-172' → 1.581 ; 'EVEN' → 2.0"""
+    if value is None:
+        return None
+    txt = str(value).strip().upper()
+    if txt in ("EVEN", "EV", "PK"):
+        return 2.0
+    try:
+        a = float(txt.replace("+", ""))
+    except ValueError:
+        return None
+    if a == 0 or -100 < a < 100:
+        return None
+    return round(1 + (a / 100 if a > 0 else 100 / -a), 3)
+
+
+def parse_odds(comp: dict) -> dict:
+    """Cuotas del primer proveedor: ganador (1X2) y más/menos."""
+    odds_list = [o for o in (comp.get("odds") or []) if o]
+    if not odds_list:
+        return {}
+    o = odds_list[0]
+    pick = lambda d: (d or {}).get("close", {}).get("odds") or (d or {}).get("open", {}).get("odds")
+    ml = o.get("moneyline") or {}
+    out = {
+        "odds_home": american_to_decimal(pick(ml.get("home"))),
+        "odds_away": american_to_decimal(pick(ml.get("away"))),
+        "odds_draw": american_to_decimal(pick(ml.get("draw")) or (o.get("drawOdds") or {}).get("moneyLine")),
+    }
+    tot = o.get("total") or {}
+    line = None
+    for side in ("over", "under"):
+        d = (tot.get(side) or {})
+        ln = (d.get("close") or d.get("open") or {}).get("line")
+        if ln:
+            try:
+                line = float(str(ln).lstrip("ou"))
+            except ValueError:
+                pass
+    out["ou_line"] = line if line is not None else o.get("overUnder")
+    out["odds_over"] = american_to_decimal(pick(tot.get("over")))
+    out["odds_under"] = american_to_decimal(pick(tot.get("under")))
+    return {k: v for k, v in out.items() if v is not None}
+
+
 def parse_team_event(event: dict, sport: str, league: str) -> list[dict]:
     """Fútbol, baloncesto y béisbol: un evento = un partido local/visitante."""
     rows = []
@@ -57,6 +102,7 @@ def parse_team_event(event: dict, sport: str, league: str) -> list[dict]:
             "home_score": _num(home.get("score")) if status == "final" else None,
             "away_score": _num(away.get("score")) if status == "final" else None,
             "status": status,
+            **(parse_odds(comp) if status == "scheduled" else {}),
         })
     return rows
 
@@ -153,15 +199,20 @@ def fetch_league(sport: str, league: str, start: date, end: date,
     return rows
 
 
-def fetch_all(days_back: int, days_ahead: int, sports: list[str] | None = None) -> list[dict]:
+def fetch_all(days_back: int, days_ahead: int, sports: list[str] | None = None,
+              backfill_leagues: set[str] | None = None, backfill_days: int = 400) -> list[dict]:
+    """days_back: días hacia atrás para cada liga; las ligas de
+    backfill_leagues (nuevas, sin historial) se descargan backfill_days."""
     today = datetime.now(timezone.utc).date()
-    start, end = today - timedelta(days=days_back), today + timedelta(days=days_ahead)
+    end = today + timedelta(days=days_ahead)
     session = requests.Session()
     rows: list[dict] = []
     for sport, cfg in SPORTS.items():
         if sports and sport not in sports:
             continue
         for league in cfg["leagues"]:
+            back = backfill_days if backfill_leagues and league in backfill_leagues else days_back
+            start = today - timedelta(days=back)
             print(f"Descargando {cfg['label']} / {league} ({start} → {end})")
             got = fetch_league(sport, league, start, end, session)
             print(f"  {len(got)} partidos")

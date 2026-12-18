@@ -12,14 +12,14 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from scipy.stats import poisson
+from scipy.stats import norm, poisson
 from sklearn.linear_model import LinearRegression, LogisticRegression, PoissonRegressor
 from sklearn.metrics import accuracy_score, log_loss
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from .config import MIN_TRAIN_MATCHES, SPORTS
-from .features import FEATURES, outcome
+from .features import FEATURES, SCORE_FEATURES, outcome
 
 
 def _elo_probs(df: pd.DataFrame, has_draw: bool) -> np.ndarray:
@@ -39,6 +39,7 @@ class SportModel:
         self.score_models = None
         self.n_train = 0
         self.blend = 0.5
+        self.total_sd = None
 
     # ---------- entrenamiento ----------
     def fit(self, train: pd.DataFrame) -> "SportModel":
@@ -56,7 +57,7 @@ class SportModel:
         self.clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
         self.clf.fit(X, y)
 
-        Xs = train[FEATURES].to_numpy()
+        Xs = train[SCORE_FEATURES].to_numpy()
         if self.sport == "futbol":
             self.score_models = (
                 make_pipeline(StandardScaler(), PoissonRegressor(alpha=1e-3, max_iter=1000)).fit(Xs, train["home_score"]),
@@ -69,6 +70,7 @@ class SportModel:
                 make_pipeline(StandardScaler(), LinearRegression()).fit(Xs, margin),
                 make_pipeline(StandardScaler(), LinearRegression()).fit(Xs, total),
             )
+            self.total_sd = float(np.std(total - self.score_models[1].predict(Xs)))
         return self
 
     # ---------- predicción ----------
@@ -87,7 +89,7 @@ class SportModel:
         n = len(df)
         if n == 0 or self.score_models is None:
             return [{} for _ in range(n)]
-        X = df[FEATURES].to_numpy()
+        X = df[SCORE_FEATURES].to_numpy()
         out = []
         if self.sport == "futbol":
             lh = np.clip(self.score_models[0].predict(X), 0.15, 5)
@@ -114,6 +116,21 @@ class SportModel:
                     "exp_total": round(float(tt), 1),
                 })
         return out
+
+
+def prob_over(sport: str, extra: dict, line: float, total_sd: float | None) -> float | None:
+    """Probabilidad de que el total supere la línea de la casa."""
+    if line is None or not np.isfinite(line):
+        return None
+    if sport == "futbol" and "xg_home" in extra:
+        g = np.arange(15)
+        m = np.outer(poisson.pmf(g, extra["xg_home"]), poisson.pmf(g, extra["xg_away"]))
+        tot = np.add.outer(g, g)
+        p_over, p_under = m[tot > line].sum(), m[tot < line].sum()
+        return float(p_over / (p_over + p_under))      # líneas enteras: el empate se devuelve
+    if "exp_total" in extra and total_sd:
+        return float(1 - norm.cdf((line - extra["exp_total"]) / total_sd))
+    return None
 
 
 def _metrics(y: np.ndarray, probs: np.ndarray, classes: list[str]) -> dict:

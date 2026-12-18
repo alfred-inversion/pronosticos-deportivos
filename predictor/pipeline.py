@@ -8,10 +8,11 @@ import numpy as np
 import pandas as pd
 
 from . import demo_data, fetch
-from .config import (MATCH_COLUMNS, MATCHES_CSV, PREDICTION_LOG_CSV,
-                     SITE_DATA_DIR, SPORTS)
+from .config import (MATCH_COLUMNS, MATCHES_CSV, ODDS_COLUMNS, PREDICTION_LOG_CSV,
+                     SITE_DATA_DIR, SPORTS, VALUE_MARKET_WEIGHT, VALUE_MAX_ODDS,
+                     VALUE_MIN_EV, VALUE_MIN_PROB)
 from .features import build_features, outcome
-from .models import backtest, SportModel
+from .models import backtest, prob_over, SportModel
 
 RECENT_DAYS = 14
 
@@ -19,21 +20,33 @@ RECENT_DAYS = 14
 # ---------------- almacenamiento ----------------
 def load_matches() -> pd.DataFrame:
     if MATCHES_CSV.exists():
-        return pd.read_csv(MATCHES_CSV)
+        return pd.read_csv(MATCHES_CSV).reindex(columns=MATCH_COLUMNS)
     return pd.DataFrame(columns=MATCH_COLUMNS)
 
 
 def merge_matches(old: pd.DataFrame, rows: list[dict]) -> pd.DataFrame:
-    new = pd.DataFrame(rows, columns=MATCH_COLUMNS)
-    if old.empty:
-        merged = new
-    elif new.empty:
-        merged = old
-    else:
-        merged = pd.concat([old, new], ignore_index=True)
-    merged = merged.drop_duplicates("id", keep="last")
-    merged = merged[merged["status"] != "cancelled"]
-    return merged.sort_values("date").reset_index(drop=True)
+    """Une lo guardado con lo nuevo. Para cada partido manda la versión
+    más reciente, pero las cuotas se conservan aunque ESPN ya no las dé
+    (las borra cuando el partido termina)."""
+    new = pd.DataFrame(rows).reindex(columns=MATCH_COLUMNS)
+    old = old.reindex(columns=MATCH_COLUMNS)
+    frames = [f for f in (old, new) if not f.empty]
+    if not frames:
+        return pd.DataFrame(columns=MATCH_COLUMNS)
+    merged = pd.concat(frames, ignore_index=True)
+    latest = merged.drop_duplicates("id", keep="last").set_index("id")
+    odds = merged.groupby("id")[ODDS_COLUMNS].last()        # último valor no vacío
+    latest[ODDS_COLUMNS] = odds.reindex(latest.index)
+    # un partido que vuelve a "scheduled" sin resultado no debe borrar uno final
+    finals = merged[merged["status"] == "final"].drop_duplicates("id", keep="last").set_index("id")
+    keep_final = finals.index.intersection(latest.index[latest["status"] != "final"])
+    keep_final = [i for i in keep_final if latest.at[i, "status"] != "cancelled"]
+    if keep_final:
+        cols = ["home_score", "away_score", "status"]
+        latest.loc[keep_final, cols] = finals.loc[keep_final, cols]
+    latest = latest.reset_index()
+    latest = latest[latest["status"] != "cancelled"]
+    return latest[MATCH_COLUMNS].sort_values("date").reset_index(drop=True)
 
 
 def save_matches(df: pd.DataFrame) -> None:
@@ -47,7 +60,55 @@ def _confidence(p: float, has_draw: bool) -> str:
     return "alta" if p >= hi else "media" if p >= mid else "baja"
 
 
-def _pred_record(row, probs: np.ndarray, classes: list[str], extra: dict, sport: str) -> dict:
+def _num(v):
+    return float(v) if v is not None and pd.notna(v) else None
+
+
+def _odds_and_value(row, pmap: dict, extra: dict, sport: str, total_sd) -> dict:
+    """Cuotas de la casa, probabilidad implícita y apuestas con valor esperado positivo."""
+    names = {"H": row.home, "D": "Empate", "A": row.away}
+    odds = {k: _num(getattr(row, f"odds_{n}", None))
+            for k, n in (("H", "home"), ("D", "draw"), ("A", "away"))}
+    out: dict = {}
+    options = []
+    if odds["H"] and odds["A"]:
+        out["odds"] = {k: v for k, v in odds.items() if v}
+        inv = sum(1 / v for k, v in odds.items() if v and (k != "D" or "D" in pmap))
+        out["margin"] = round(inv - 1, 4)
+        # favorito de la casa: menor cuota
+        out["market_pick"] = min((k for k in out["odds"] if k in pmap), key=lambda k: out["odds"][k])
+        keys = [k for k in pmap if odds.get(k)]
+        fair = {k: (1 / odds[k]) / sum(1 / odds[j] for j in keys) for k in keys}
+        for k in keys:
+            options.append(("1X2", k, names[k], pmap[k], odds[k], fair[k]))
+    line = _num(getattr(row, "ou_line", None))
+    if line is not None:
+        p_over = prob_over(sport, extra, line, total_sd)
+        ou = {"line": line, "over": _num(row.odds_over), "under": _num(row.odds_under)}
+        if p_over is not None:
+            ou["p_over"] = round(p_over, 4)
+            if ou["over"] and ou["under"]:
+                f_over = (1 / ou["over"]) / (1 / ou["over"] + 1 / ou["under"])
+                options.append(("Total", "OVER", f"Más de {line:g}", p_over, ou["over"], f_over))
+                options.append(("Total", "UNDER", f"Menos de {line:g}", 1 - p_over, ou["under"], 1 - f_over))
+        out["ou"] = ou
+    values = []
+    w = VALUE_MARKET_WEIGHT
+    for market, sel, label, p_model, o, fair in options:
+        p = (1 - w) * p_model + w * fair           # probabilidad estimada (modelo + mercado)
+        ev = p * o - 1
+        if ev >= VALUE_MIN_EV and p_model >= VALUE_MIN_PROB and o <= VALUE_MAX_ODDS:
+            values.append({"market": market, "sel": sel, "label": label,
+                           "p": round(p, 4), "p_model": round(p_model, 4), "p_market": round(fair, 4),
+                           "odds": o, "ev": round(ev, 4),
+                           "kelly": round(max(0.0, ev / (o - 1)) / 4, 4)})
+    if values:
+        out["values"] = sorted(values, key=lambda v: -v["ev"])
+    return out
+
+
+def _pred_record(row, probs: np.ndarray, classes: list[str], extra: dict, sport: str,
+                 total_sd=None) -> dict:
     pmap = {c: round(float(p), 4) for c, p in zip(classes, probs)}
     pick = classes[int(np.argmax(probs))]
     rec = {
@@ -61,34 +122,70 @@ def _pred_record(row, probs: np.ndarray, classes: list[str], extra: dict, sport:
         "form_home": round(row.form_home, 2), "form_away": round(row.form_away, 2),
         **extra,
     }
+    rec.update(_odds_and_value(row, pmap, extra, sport, total_sd))
     if row.status == "final" and pd.notna(row.home_score):
         rec["home_score"] = int(row.home_score)
         rec["away_score"] = int(row.away_score)
         res = "H" if row.home_score > row.away_score else "A" if row.home_score < row.away_score else "D"
         rec["result"] = res
         rec["hit"] = res == pick
+        total = row.home_score + row.away_score
+        for v in rec.get("values", []):
+            v["won"] = _bet_won(v["sel"], res, total, rec.get("ou", {}).get("line"))
     return rec
+
+
+def _bet_won(sel: str, result: str, total: float, line) -> bool | None:
+    """True gana, False pierde, None devuelta (total igual a la línea)."""
+    if sel in ("H", "D", "A"):
+        return sel == result
+    if line is None or pd.isna(line) or total == line:
+        return None
+    return (total > line) == (sel == "OVER")
 
 
 # ---------------- registro de predicciones (historial real) ----------------
 LOG_COLS = ["id", "predicted_at", "sport", "league", "date", "home", "away",
-            "p_home", "p_draw", "p_away", "pick"]
+            "p_home", "p_draw", "p_away", "pick",
+            "odds_home", "odds_draw", "odds_away", "market_pick",
+            "value_sel", "value_label", "value_p", "value_odds", "value_ev", "ou_line"]
+
+
+def _log_row(p: dict, now: datetime) -> dict:
+    odds = p.get("odds", {})
+    best = (p.get("values") or [{}])[0]
+    return {
+        **{c: p.get(c) for c in ("id", "sport", "league", "date", "home", "away",
+                                 "p_home", "p_draw", "p_away", "pick", "market_pick")},
+        "predicted_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "odds_home": odds.get("H"), "odds_draw": odds.get("D"), "odds_away": odds.get("A"),
+        "value_sel": best.get("sel"), "value_label": best.get("label"), "value_p": best.get("p"),
+        "value_odds": best.get("odds"), "value_ev": best.get("ev"),
+        "ou_line": p.get("ou", {}).get("line"),
+    }
 
 
 def update_prediction_log(upcoming: list[dict], now: datetime) -> pd.DataFrame:
-    log = pd.read_csv(PREDICTION_LOG_CSV) if PREDICTION_LOG_CSV.exists() else pd.DataFrame(columns=LOG_COLS)
-    known = set(log["id"].astype(str))
-    # solo se registra la primera predicción hecha ANTES de empezar el partido
-    fresh = [{**{c: p.get(c) for c in LOG_COLS}, "predicted_at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
-             for p in upcoming if p["status"] == "scheduled" and str(p["id"]) not in known]
+    """Guarda la última predicción hecha ANTES de que empiece cada partido.
+
+    Mientras el partido no ha empezado se actualiza (cuotas y lesiones cambian);
+    una vez empezado, la fila queda congelada.
+    """
+    log = (pd.read_csv(PREDICTION_LOG_CSV).reindex(columns=LOG_COLS)
+           if PREDICTION_LOG_CSV.exists() else pd.DataFrame(columns=LOG_COLS))
+    fresh = [_log_row(p, now) for p in upcoming
+             if p["status"] == "scheduled" and pd.Timestamp(p["date"]) > pd.Timestamp(now)]
     if fresh:
-        log = pd.concat([log, pd.DataFrame(fresh, columns=LOG_COLS)], ignore_index=True)
+        fresh_df = pd.DataFrame(fresh, columns=LOG_COLS)
+        log = log[~log["id"].astype(str).isin(set(fresh_df["id"].astype(str)))]
+        log = pd.concat([log, fresh_df], ignore_index=True) if not log.empty else fresh_df
     PREDICTION_LOG_CSV.parent.mkdir(parents=True, exist_ok=True)
     log.to_csv(PREDICTION_LOG_CSV, index=False)
     return log
 
 
 def track_record(log: pd.DataFrame, matches: pd.DataFrame) -> dict:
+    """Aciertos reales y rentabilidad de las apuestas de valor (1 unidad por apuesta)."""
     if log.empty:
         return {}
     res = matches[matches["status"] == "final"][["id", "home_score", "away_score"]]
@@ -98,14 +195,30 @@ def track_record(log: pd.DataFrame, matches: pd.DataFrame) -> dict:
     j["result"] = outcome(j)
     out = {}
     for sport, g in j.groupby("sport"):
-        p_true = np.where(g["result"] == "H", g["p_home"],
-                          np.where(g["result"] == "A", g["p_away"], g["p_draw"].fillna(0)))
-        out[sport] = {
-            "n": int(len(g)),
-            "hits": int((g["pick"] == g["result"]).sum()),
-            "accuracy": round(float((g["pick"] == g["result"]).mean()), 4),
-            "avg_prob_on_result": round(float(np.mean(p_true)), 4),
-        }
+        r = {"n": int(len(g)),
+             "hits": int((g["pick"] == g["result"]).sum()),
+             "accuracy": round(float((g["pick"] == g["result"]).mean()), 4)}
+        with_odds = g[g["market_pick"].notna()]
+        if len(with_odds):
+            r["n_odds"] = int(len(with_odds))
+            r["model_acc_odds"] = round(float((with_odds["pick"] == with_odds["result"]).mean()), 4)
+            r["market_acc"] = round(float((with_odds["market_pick"] == with_odds["result"]).mean()), 4)
+        bets = g[g["value_sel"].notna()]
+        if len(bets):
+            profit, settled, won = 0.0, 0, 0
+            for b in bets.itertuples():
+                w = _bet_won(b.value_sel, b.result, b.home_score + b.away_score, b.ou_line)
+                if w is None:
+                    continue
+                settled += 1
+                won += int(w)
+                profit += (b.value_odds - 1) if w else -1
+            if settled:
+                r["bets"] = settled
+                r["bets_won"] = won
+                r["profit_units"] = round(profit, 2)
+                r["roi"] = round(profit / settled, 4)
+        out[sport] = r
     return out
 
 
@@ -120,7 +233,11 @@ def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
         matches = load_matches()
         if not skip_fetch:
             back = days_back if (full or matches.empty) else 10
-            rows = fetch.fetch_all(back, days_ahead, sports)
+            known = set(matches["league"].dropna()) if not matches.empty else set()
+            new_leagues = {lg for cfg in SPORTS.values() for lg in cfg["leagues"]} - known
+            if new_leagues and back < days_back:
+                print("Ligas nuevas, se descarga su histórico:", ", ".join(sorted(new_leagues)))
+            rows = fetch.fetch_all(back, days_ahead, sports, new_leagues, days_back)
             matches = merge_matches(matches, rows)
             save_matches(matches)
 
@@ -145,12 +262,12 @@ def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
                   & (feat["dt"] <= horizon)]
         probs, scores = model.predict_proba(up), model.predict_scores(up)
         for row, p, s in zip(up.itertuples(index=False), probs, scores):
-            upcoming_all.append(_pred_record(row, p, model.classes, s, sport))
+            upcoming_all.append(_pred_record(row, p, model.classes, s, sport, model.total_sd))
 
         rec = finals[finals["dt"] >= recent_from]
         probs, scores = honest_model.predict_proba(rec), honest_model.predict_scores(rec)
         for row, p, s in zip(rec.itertuples(index=False), probs, scores):
-            recent_all.append(_pred_record(row, p, honest_model.classes, s, sport))
+            recent_all.append(_pred_record(row, p, honest_model.classes, s, sport, honest_model.total_sd))
 
         ranking = sorted(((n, t.elo, t.played) for n, t in state.items() if t.played >= 5),
                          key=lambda x: -x[1])
@@ -163,6 +280,11 @@ def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
             g = [r for r in recent_all if r["sport"] == sport]
             record[sport] = {"n": len(g), "hits": sum(r["hit"] for r in g),
                              "accuracy": round(sum(r["hit"] for r in g) / len(g), 4)}
+            bets = [v for r in g for v in r.get("values", [])[:1] if v.get("won") is not None]
+            if bets:
+                profit = sum((v["odds"] - 1) if v["won"] else -1 for v in bets)
+                record[sport].update(bets=len(bets), bets_won=sum(v["won"] for v in bets),
+                                     profit_units=round(profit, 2), roi=round(profit / len(bets), 4))
 
     meta = {
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -171,6 +293,8 @@ def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
         "sports": {k: {"label": v["label"], "has_draw": v["has_draw"], "leagues": v["leagues"]}
                    for k, v in SPORTS.items()},
         "metrics": metrics,
+        "value_rules": {"min_ev": VALUE_MIN_EV, "min_prob": VALUE_MIN_PROB,
+                        "max_odds": VALUE_MAX_ODDS, "market_weight": VALUE_MARKET_WEIGHT},
         "track_record": record,
     }
     SITE_DATA_DIR.mkdir(parents=True, exist_ok=True)

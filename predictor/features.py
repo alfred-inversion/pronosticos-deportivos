@@ -13,13 +13,15 @@ from collections import defaultdict, deque
 import numpy as np
 import pandas as pd
 
-from .config import SPORTS
+from .config import LEAGUE_LEVEL, PROMOTION_ELO_SHIFT, SPORTS
 
 FEATURES = ["elo_diff", "form_diff", "rest_diff", "att_diff", "def_diff", "exp_diff"]
+# Para marcadores y totales hacen falta los niveles absolutos, no solo diferencias
+SCORE_FEATURES = FEATURES + ["att_home", "att_away", "def_home", "def_away"]
 
 
 class TeamState:
-    __slots__ = ("elo", "results", "scored", "conceded", "last_date", "played")
+    __slots__ = ("elo", "results", "scored", "conceded", "last_date", "played", "level")
 
     def __init__(self, base_for: float):
         self.elo = 1500.0
@@ -28,6 +30,7 @@ class TeamState:
         self.conceded = deque([base_for], maxlen=10)
         self.last_date = None
         self.played = 0
+        self.level = None       # nivel de su liga doméstica actual
 
     def form(self) -> float:
         return float(np.mean(self.results)) if self.results else 0.5
@@ -66,8 +69,19 @@ def build_features(matches: pd.DataFrame, sport: str) -> tuple[pd.DataFrame, dic
     teams: dict[str, TeamState] = defaultdict(lambda: TeamState(base_for))
 
     feats = []
+    domestic = sport == "futbol"
     for row in df.itertuples(index=False):
         h, a = teams[row.home], teams[row.away]
+        if domestic and not str(row.league).startswith("uefa."):
+            lvl = LEAGUE_LEVEL.get(row.league, 1)
+            for t in (h, a):
+                if t.level is not None and t.level != lvl and t.played:
+                    if lvl < t.level:      # ascenso: empieza por debajo de la media
+                        t.elo = min(t.elo, 1500.0) - PROMOTION_ELO_SHIFT
+                    else:                  # descenso: empieza por encima de la media
+                        t.elo = max(t.elo, 1500.0) + PROMOTION_ELO_SHIFT
+                    t.results.clear()
+                t.level = lvl
         diff = h.elo + home_adv - a.elo
         feats.append({
             "elo_home": h.elo, "elo_away": a.elo,
