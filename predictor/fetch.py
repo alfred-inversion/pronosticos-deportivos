@@ -164,10 +164,15 @@ def parse_tennis_event(event: dict, sport: str, league: str) -> list[dict]:
                         s2 += 1
                     else:
                         continue
+            # A 5 sets solo el cuadro principal masculino de Grand Slam (ESPN marca 5 en todos)
+            rnd = str((comp.get("round") or {}).get("displayName") or "")
+            periods = 5 if (league == "atp" and event.get("major") and "Qualif" not in rnd) else 3
             rows.append({
                 "id": f"{league}-{comp.get('id')}",
                 "sport": sport,
                 "league": league,
+                "event": event.get("name"),
+                "best_of": periods,
                 "date": comp.get("date") or comp.get("startDate") or event.get("date"),
                 "home": names[0],
                 "away": names[1],
@@ -224,6 +229,27 @@ def fetch_all(days_back: int, days_ahead: int, sports: list[str] | None = None,
             back = backfill_days if backfill_leagues and league in backfill_leagues else days_back
             start = today - timedelta(days=back)
             print(f"Descargando {cfg['label']} / {league} ({start} → {end})")
+            got = fetch_league(sport, league, start, end, session)
+            print(f"  {len(got)} partidos")
+            rows.extend(got)
+    return rows
+
+
+def fetch_history(matches_by_league: dict, days: int, sports: list[str] | None = None) -> list[dict]:
+    """Descarga partidos más antiguos que los ya guardados, hasta `days` días atrás."""
+    today = datetime.now(timezone.utc).date()
+    start = today - timedelta(days=days)
+    session = requests.Session()
+    rows: list[dict] = []
+    for sport, cfg in SPORTS.items():
+        if sports and sport not in sports:
+            continue
+        for league in cfg["leagues"]:
+            oldest = matches_by_league.get(league)
+            end = (oldest - timedelta(days=1)) if oldest else today
+            if end < start:
+                continue
+            print(f"Histórico {cfg['label']} / {league} ({start} → {end})")
             got = fetch_league(sport, league, start, end, session)
             print(f"  {len(got)} partidos")
             rows.extend(got)

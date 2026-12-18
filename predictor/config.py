@@ -67,8 +67,10 @@ MATCH_COLUMNS = [
     "home_score", "away_score", "status",
     # cuotas decimales antes del partido (DraftKings vía ESPN; vacías si no hay)
     "odds_home", "odds_draw", "odds_away", "ou_line", "odds_over", "odds_under",
+    # tenis: nombre del torneo (para deducir la superficie) y sets necesarios
+    "event", "best_of",
 ]
-ODDS_COLUMNS = MATCH_COLUMNS[9:]
+ODDS_COLUMNS = MATCH_COLUMNS[9:15]
 
 # Apuesta de valor: valor esperado mínimo y probabilidad mínima del modelo
 # (las cuotas muy altas son donde el modelo más se equivoca)

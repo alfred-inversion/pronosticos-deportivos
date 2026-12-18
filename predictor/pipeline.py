@@ -225,7 +225,7 @@ def track_record(log: pd.DataFrame, matches: pd.DataFrame) -> dict:
 # ---------------- proceso principal ----------------
 def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
         full: bool = False, skip_fetch: bool = False, sports: list[str] | None = None,
-        rebuild: list[str] | None = None) -> dict:
+        rebuild: list[str] | None = None, history: int | None = None) -> dict:
     now = datetime.now(timezone.utc)
 
     if demo:
@@ -235,6 +235,11 @@ def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
         if rebuild:   # borrar esas ligas y volver a descargarlas enteras
             print("Reconstruyendo:", ", ".join(rebuild))
             matches = matches[~matches["league"].isin(rebuild)].reset_index(drop=True)
+        if history:   # ampliar el histórico hacia atrás
+            oldest = (pd.to_datetime(matches["date"], utc=True).groupby(matches["league"]).min()
+                      .dt.date.to_dict() if not matches.empty else {})
+            matches = merge_matches(matches, fetch.fetch_history(oldest, history, sports))
+            save_matches(matches)
         if not skip_fetch:
             back = days_back if (full or matches.empty) else 10
             known = set(matches["league"].dropna()) if not matches.empty else set()
@@ -258,8 +263,8 @@ def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
         honest_model, metrics[sport] = backtest(feat, sport)
         finals = feat[(feat["status"] == "final") & feat["home_score"].notna()]
         model = SportModel(sport).fit(finals)
-        metrics[sport]["method_live"] = ("Mezcla regresión logística + Elo" if model.clf is not None
-                                         else "Solo Elo (pocos datos)")
+        metrics[sport]["method_live"] = model.describe()
+        metrics[sport]["selection"] = model.selection
         metrics[sport]["n_matches"] = int(len(finals))
 
         up = feat[feat["status"].isin(["scheduled", "live"]) & (feat["dt"] >= now - timedelta(hours=4))

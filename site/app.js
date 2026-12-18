@@ -255,14 +255,14 @@ function renderModel() {
     <td class="num">${m.model.log_loss}</td><td class="num">${m.elo_only.log_loss}</td></tr>`).join("");
   $("#content").innerHTML = `<div class="prose">
     <h2>Rendimiento en partidos de prueba</h2>
-    <p class="muted">Se entrena con el 80% más antiguo de los partidos y se evalúa con el 20% más reciente. "Log loss" mide la calidad de las probabilidades: cuanto más bajo, mejor.</p>
+    <p class="muted">Evaluación en 3 cortes temporales: para cada bloque reciente se entrena solo con los partidos anteriores y se predice sin conocer el resultado. "Log loss" mide la calidad de las probabilidades: cuanto más bajo, mejor.</p>
   </div>
   ${rows ? `<table class="data"><tr><th>Deporte</th><th>Método</th><th class="num">Partidos</th><th class="num">De prueba</th><th class="num">Acierto modelo</th><th class="num">Acierto solo Elo</th><th class="num">Siempre local</th><th class="num">Log loss modelo</th><th class="num">Log loss Elo</th></tr>${rows}</table>` : `<div class="empty">Aún no hay suficientes partidos para evaluar.</div>`}
   <div class="prose">
     <h2>Cómo funciona</h2>
-    <p><b>1. Datos.</b> Cada día un workflow de GitHub Actions descarga calendario y resultados (fútbol: LaLiga, Premier, Serie A, Bundesliga, Ligue 1 y Champions; NBA; ATP y WTA; MLB).</p>
-    <p><b>2. Variables.</b> Para cada partido se calcula, solo con información anterior: rating Elo de cada equipo (con ventaja de local y margen de victoria), forma en los últimos 5 partidos, días de descanso y medias de anotación a favor y en contra.</p>
-    <p><b>3. Modelos.</b> Una regresión logística (1X2 en fútbol, ganador en el resto) mezclada al 50% con la probabilidad Elo. En fútbol, dos regresiones de Poisson estiman los goles de cada equipo; de ahí salen el marcador más probable, más/menos de 2,5 goles y "ambos marcan". En NBA y MLB se estima la diferencia y el total de puntos/carreras.</p>
+    <p><b>1. Datos.</b> Cada día un workflow de GitHub Actions descarga calendario, resultados y cuotas (11 competiciones de fútbol, NBA, ATP y WTA, MLB). El histórico abarca unas 3 temporadas.</p>
+    <p><b>2. Variables.</b> Para cada partido se calcula, solo con información anterior: rating Elo (con ventaja de local, margen de victoria, ajuste por ascenso/descenso y vuelta a la media entre temporadas), forma en los últimos 5 partidos y en casa/fuera, tendencia del Elo, enfrentamientos directos, días de descanso y medias de anotación. En tenis, además, Elo por superficie (tierra, hierba, pista dura) y si el partido es a 5 sets.</p>
+    <p><b>3. Modelos.</b> Los parámetros del Elo se ajustan automáticamente con unas 3 temporadas de datos. Para el resultado se comparan Elo solo, regresión logística, gradient boosting y (en fútbol) un modelo de Poisson de goles; se usa la regresión logística mezclada al 50% con el Elo salvo que otra opción sea claramente mejor en validación. En fútbol, dos regresiones de Poisson estiman los goles de cada equipo (marcador más probable, más/menos, ambos marcan). En NBA y MLB se estima la diferencia y el total de puntos/carreras.</p>
     <p><b>4. Valor.</b> Acertar el favorito no basta para ganar dinero: las casas ya lo descuentan en la cuota. Lo útil es buscar cuotas cuya probabilidad implícita sea <i>menor</i> que la del modelo (valor esperado positivo), con stakes pequeños (¼ de Kelly).</p>
     <p><b>5. Cuotas y rentabilidad.</b> Cada día se guardan las cuotas de DraftKings (vía ESPN) y el pronóstico justo antes de cada partido. Con eso se mide la rentabilidad real de las apuestas de valor (1 unidad por apuesta) y si el modelo acierta más o menos que el favorito de la casa. Necesita semanas de datos para ser fiable.</p>
     <h2>Avisos importantes</h2>

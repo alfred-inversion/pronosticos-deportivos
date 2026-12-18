@@ -155,3 +155,20 @@ def test_season_gap_regresses_elo():
     feat, _ = build_features(pd.DataFrame(rows), "baloncesto")
     before = feat.loc[9, "elo_home"]
     assert 1500 < feat.loc[10, "elo_home"] < before + 30
+
+
+# ---------- mejoras del modelo ----------
+from predictor.models import poisson_1x2
+from predictor.surface import surface
+
+
+def test_surface_from_tournament_name():
+    assert surface("Roland Garros") == "clay" and surface("Wimbledon") == "grass"
+    assert surface("Australian Open") == "hard" and surface(None) == "hard"
+    assert surface("Stuttgart", 4) == "clay" and surface("Stuttgart", 6) == "grass"
+
+
+def test_poisson_1x2_sums_to_one_and_favours_stronger_side():
+    p = poisson_1x2(np.array([2.0, 0.7]), np.array([0.7, 2.0]))
+    assert np.allclose(p.sum(1), 1)
+    assert p[0, 0] > p[0, 2] and p[1, 2] > p[1, 0]

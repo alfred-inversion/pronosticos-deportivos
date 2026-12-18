@@ -32,9 +32,10 @@ ESPN (API pública) ──► data/matches.csv ──► variables ──► mod
 | Paso | Archivo | Qué hace |
 |---|---|---|
 | Datos | `predictor/fetch.py` | Descarga calendario y resultados de ESPN (sin clave) |
-| Variables | `predictor/features.py` | Elo con ventaja local y margen, forma (últ. 5), descanso, medias de anotación. Solo usa información **anterior** a cada partido |
-| Modelos | `predictor/models.py` | Regresión logística mezclada con Elo; Poisson para goles en fútbol; regresión lineal de diferencia/total en NBA y MLB |
-| Evaluación | `predictor/models.py` → `backtest` | Entrena con el 80% más antiguo y mide con el 20% más reciente; compara con "solo Elo" y "siempre gana el local" |
+| Variables | `predictor/features.py` | Elo (ventaja local, margen, ascensos, vuelta a la media entre temporadas), forma general y en casa/fuera, tendencia del Elo, enfrentamientos directos, descanso, medias de anotación. En tenis, Elo por superficie (`predictor/surface.py`) y partidos a 5 sets. Solo usa información **anterior** a cada partido |
+| Ajuste Elo | `predictor/tune.py` | `python -m predictor --tune` busca K, ventaja local y margen óptimos por deporte (se guardan en `data/elo_params.json`) |
+| Modelos | `predictor/models.py` | Se comparan Elo, regresión logística, gradient boosting y Poisson (fútbol); por defecto logística 50% + Elo 50%, salvo que otro sea claramente mejor en validación |
+| Evaluación | `predictor/models.py` → `backtest` | Walk-forward en 3 cortes: cada bloque reciente se predice entrenando solo con lo anterior; compara con "solo Elo" y "siempre gana el local" |
 | Valor | `predictor/pipeline.py` → `_odds_and_value` | Compara con las cuotas. La probabilidad usada es 50% modelo + 50% casa sin margen, y se exige valor ≥ 3%, modelo ≥ 20% y cuota ≤ 5 (ajustable en `config.py`) |
 | Historial real | `data/prediction_log.csv` | Guarda pronóstico, cuotas y apuesta de valor **antes** de cada partido para medir acierto y ROI reales |
 | Web | `site/` | HTML + JS sin dependencias |
@@ -59,7 +60,9 @@ cd site && python -m http.server 8000
 
 Abre http://localhost:8000.
 
-Otras opciones: `--full` (redescargar todo), `--sports futbol tenis`, `--days-ahead 30`, `--skip-fetch`.
+Otras opciones: `--full` (redescargar todo), `--history 1100` (ampliar el histórico hasta 1100 días atrás),
+`--rebuild nba mlb` (borrar y redescargar ligas), `--tune` (reajustar el Elo), `--sports futbol tenis`,
+`--days-ahead 30`, `--skip-fetch`.
 
 ## Publicarlo en GitHub
 
@@ -77,7 +80,6 @@ En la siguiente actualización se descarga automáticamente su histórico.
 ## Ideas para mejorar el modelo
 
 - Cuando haya meses de cuotas guardadas en `data/matches.csv`, usarlas como variable del modelo.
-- Superficie en tenis (Elo por tierra/hierba/dura).
 - Lesiones y alineaciones, lanzadores abridores en MLB, back-to-backs en NBA.
 - Modelos de gradient boosting (LightGBM) cuando haya varias temporadas de datos.
 

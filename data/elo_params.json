@@ -1,0 +1,20 @@
+{
+  "baloncesto": {
+    "k": 15,
+    "home_adv": 30,
+    "mov": true,
+    "dynamic_k": false
+  },
+  "beisbol": {
+    "k": 3,
+    "home_adv": 30,
+    "mov": true,
+    "dynamic_k": false
+  },
+  "tenis": {
+    "k": 48,
+    "home_adv": 0,
+    "mov": false,
+    "dynamic_k": true
+  }
+}
