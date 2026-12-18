@@ -10,6 +10,8 @@ entrena modelos predictivos y publica una web con:
 - **Calculadora de valor**: metes la cuota de tu casa de apuestas y te dice si tiene valor esperado positivo y qué stake sugerido (¼ de Kelly)
 - Pestaña de **resultados** con aciertos/fallos, **ranking Elo** y rendimiento del modelo
 
+![Captura](docs/captura.png)
+
 Todo funciona gratis en GitHub: un workflow diario descarga los datos, reentrena los
 modelos y publica la web en GitHub Pages.
 

@@ -28,7 +28,6 @@ SPORTS = {
         },
         # Parámetros Elo: K, ventaja de local (puntos Elo)
         "elo": {"k": 20, "home_adv": 65},
-        "fetch_chunk_days": 7,
     },
     "baloncesto": {
         "label": "Baloncesto",
@@ -36,7 +35,6 @@ SPORTS = {
         "has_draw": False,
         "leagues": {"nba": "NBA"},
         "elo": {"k": 20, "home_adv": 70},
-        "fetch_chunk_days": 3,
     },
     "tenis": {
         "label": "Tenis",
@@ -44,7 +42,6 @@ SPORTS = {
         "has_draw": False,
         "leagues": {"atp": "ATP", "wta": "WTA"},
         "elo": {"k": 32, "home_adv": 0},
-        "fetch_chunk_days": 3,
     },
     "beisbol": {
         "label": "Béisbol",
@@ -52,7 +49,6 @@ SPORTS = {
         "has_draw": False,
         "leagues": {"mlb": "MLB"},
         "elo": {"k": 8, "home_adv": 25},
-        "fetch_chunk_days": 3,
     },
 }
 

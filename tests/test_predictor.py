@@ -30,9 +30,11 @@ def test_parse_tennis_event_skips_doubles_and_counts_sets():
             {"order": 2, "winner": False, "athlete": {"displayName": "B"},
              "linescores": [{"value": 4}, {"value": 6}, {"value": 6}]},
         ]}]}
-    ev = {"id": "t", "groupings": [comp("9", "mens-singles"), comp("10", "mens-doubles")]}
+    ev = {"id": "t", "groupings": [comp("9", "mens-singles"), comp("10", "mens-doubles"),
+                                   comp("11", "womens-singles")]}
     rows = parse_tennis_event(ev, "tenis", "atp")
     assert len(rows) == 1 and (rows[0]["home_score"], rows[0]["away_score"]) == (2, 1)
+    assert [r["id"] for r in parse_tennis_event(ev, "tenis", "wta")] == ["wta-11"]
 
 
 def test_no_leakage_features_use_only_past():

@@ -75,12 +75,18 @@ def _sets_won(p1: dict, p2: dict) -> tuple[int, int]:
 
 
 def parse_tennis_event(event: dict, sport: str, league: str) -> list[dict]:
-    """Tenis: un evento es un torneo con muchos partidos (solo individuales)."""
+    """Tenis: un evento es un torneo con muchos partidos.
+
+    Solo individuales, y del circuito pedido: en los Grand Slam ESPN devuelve
+    el cuadro masculino y el femenino tanto en /atp como en /wta.
+    """
     rows = []
-    groupings = event.get("groupings") or [{"competitions": event.get("competitions", [])}]
+    wanted = "womens-singles" if league == "wta" else "mens-singles"
+    groupings = event.get("groupings") or [{"grouping": {"slug": wanted},
+                                            "competitions": event.get("competitions", [])}]
     for g in groupings:
-        slug = (g.get("grouping", {}).get("slug") or "singles").lower()
-        if "doubles" in slug or "dobles" in slug:
+        slug = (g.get("grouping", {}).get("slug") or "").lower()
+        if slug != wanted:
             continue
         for comp in g.get("competitions", []):
             comps = comp.get("competitors", [])
@@ -88,7 +94,7 @@ def parse_tennis_event(event: dict, sport: str, league: str) -> list[dict]:
                 continue
             comps = sorted(comps, key=lambda c: c.get("order", 0))
             names = [c.get("athlete", {}).get("displayName") for c in comps]
-            if not all(names):
+            if not all(names) or any(n.strip().upper() in ("TBD", "BYE", "QUALIFIER") for n in names):
                 continue
             status = _status(comp.get("status"))
             s1 = s2 = None
@@ -117,29 +123,32 @@ def parse_tennis_event(event: dict, sport: str, league: str) -> list[dict]:
 
 
 def fetch_league(sport: str, league: str, start: date, end: date,
-                 session: requests.Session | None = None, pause: float = 0.3) -> list[dict]:
+                 session: requests.Session | None = None, pause: float = 0.1) -> list[dict]:
     cfg = SPORTS[sport]
     session = session or requests.Session()
     url = f"{ESPN_BASE}/{cfg['espn_sport']}/{league}/scoreboard"
     parser = parse_tennis_event if sport == "tenis" else parse_team_event
-    chunk = timedelta(days=cfg.get("fetch_chunk_days", 3))
     rows: list[dict] = []
+    seen: set[str] = set()
     cur = start
+    # ESPN solo admite un día por petición (dates=YYYYMMDD)
     while cur <= end:
-        stop = min(cur + chunk - timedelta(days=1), end)
-        params = {"dates": f"{cur:%Y%m%d}-{stop:%Y%m%d}", "limit": 1000}
+        params = {"dates": f"{cur:%Y%m%d}", "limit": 1000}
         for attempt in range(3):
             try:
                 resp = session.get(url, params=params, headers=HEADERS, timeout=30)
                 resp.raise_for_status()
                 for ev in resp.json().get("events", []):
-                    rows.extend(parser(ev, sport, league))
+                    for r in parser(ev, sport, league):
+                        if r["id"] not in seen:     # el tenis repite torneos varios días
+                            seen.add(r["id"])
+                            rows.append(r)
                 break
             except (requests.RequestException, ValueError) as exc:
                 if attempt == 2:
                     print(f"  ! {league} {params['dates']}: {exc}")
                 time.sleep(2 * (attempt + 1))
-        cur = stop + timedelta(days=1)
+        cur += timedelta(days=1)
         time.sleep(pause)
     return rows
 
