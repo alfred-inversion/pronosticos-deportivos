@@ -26,13 +26,13 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: pytest -q
+      - run: python -m pytest -q
       - name: Descargar datos y predecir
         run: python -m predictor ${{ inputs.full && '--full' || '' }}
       - name: Guardar datos en el repositorio
@@ -43,7 +43,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Datos y pronósticos $(date -u +%F)"
           git push
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
       - id: deploy
