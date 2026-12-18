@@ -1,0 +1,237 @@
+"use strict";
+const S = {
+  meta: null, upcoming: [], recent: [], teams: {},
+  view: "upcoming", sport: "", league: "", q: "", conf: "", day: null,
+  calMonth: null, limit: 120,
+};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (p) => (p == null ? "–" : Math.round(p * 100) + "%");
+const dayKey = (iso) => { const d = new Date(iso); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const fmtDay = (key) => new Date(key + "T12:00:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+const fmtTime = (iso) => new Date(iso).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+async function load() {
+  const get = (f) => fetch(`data/${f}?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null));
+  const [meta, upcoming, recent, teams] = await Promise.all(
+    ["meta.json", "predictions.json", "recent.json", "teams.json"].map(get));
+  if (!meta) { $("#content").innerHTML = `<div class="empty">Aún no hay datos. Ejecuta <code>python -m predictor</code>.</div>`; return; }
+  Object.assign(S, { meta, upcoming: upcoming || [], recent: recent || [], teams: teams || {} });
+  $("#updated").textContent = "Actualizado: " + new Date(meta.generated_at).toLocaleString("es-ES");
+  $("#demo-banner").hidden = !meta.demo;
+  bind();
+  render();
+}
+
+function bind() {
+  document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
+    S.view = b.dataset.view; S.day = null; S.calMonth = null; S.limit = 120; render();
+  }));
+  $("#league-select").addEventListener("change", (e) => { S.league = e.target.value; S.limit = 120; render(); });
+  $("#conf-select").addEventListener("change", (e) => { S.conf = e.target.value; S.limit = 120; render(); });
+  $("#team-search").addEventListener("input", (e) => { S.q = e.target.value; S.limit = 120; render(); });
+  $("#cal-prev").addEventListener("click", () => { S.calMonth = addMonth(S.calMonth, -1); renderCalendar(); });
+  $("#cal-next").addEventListener("click", () => { S.calMonth = addMonth(S.calMonth, 1); renderCalendar(); });
+  $("#cal-all").addEventListener("click", () => { S.day = null; render(); });
+}
+
+// ---------- filtros ----------
+function baseList() { return S.view === "recent" ? S.recent : S.upcoming; }
+function filtered({ ignoreDay = false, ignoreSport = false } = {}) {
+  const q = norm(S.q.trim());
+  return baseList().filter((m) =>
+    (ignoreSport || !S.sport || m.sport === S.sport) &&
+    (!S.league || m.league === S.league) &&
+    (!q || norm(m.home).includes(q) || norm(m.away).includes(q)) &&
+    (!S.conf || m.confidence === "alta" || (S.conf === "media" && m.confidence === "media")) &&
+    (ignoreDay || !S.day || dayKey(m.date) === S.day));
+}
+
+function renderFilters() {
+  const counts = {};
+  filtered({ ignoreSport: true }).forEach((m) => (counts[m.sport] = (counts[m.sport] || 0) + 1));
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const sports = Object.entries(S.meta.sports);
+  const chip = (key, label, n) => `<button class="chip ${S.sport === key ? "active" : ""}" data-sport="${key}">${label}${S.view === "ranking" || S.view === "model" ? "" : `<span class="n">${n}</span>`}</button>`;
+  $("#sport-chips").innerHTML = (S.view === "ranking" ? "" : chip("", "Todos", total)) +
+    sports.map(([k, v]) => chip(k, v.label, counts[k] || 0)).join("");
+  $("#sport-chips").hidden = S.view === "model";
+  if (S.view === "ranking" && !S.sport) S.sport = sports[0][0];
+  document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
+    S.sport = c.dataset.sport; S.league = ""; S.limit = 120; render();
+  }));
+
+  const leagues = S.sport ? Object.entries(S.meta.sports[S.sport].leagues)
+    : sports.flatMap(([, v]) => Object.entries(v.leagues));
+  $("#league-select").innerHTML = `<option value="">Todas las ligas</option>` +
+    leagues.map(([k, n]) => `<option value="${esc(k)}" ${S.league === k ? "selected" : ""}>${esc(n)}</option>`).join("");
+  $("#league-select").hidden = S.view === "ranking" || S.view === "model";
+  $("#conf-select").hidden = S.view !== "upcoming" && S.view !== "recent";
+  $("#team-search").hidden = S.view === "model";
+
+  const names = new Set();
+  baseList().forEach((m) => { if (!S.sport || m.sport === S.sport) { names.add(m.home); names.add(m.away); } });
+  $("#team-list").innerHTML = [...names].sort().slice(0, 2000).map((n) => `<option value="${esc(n)}">`).join("");
+}
+
+// ---------- calendario ----------
+function addMonth(ym, d) { const [y, m] = ym.split("-").map(Number); const t = new Date(y, m - 1 + d, 1); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}`; }
+function renderCalendar() {
+  const show = S.view === "upcoming" || S.view === "recent";
+  $("#calendar-panel").hidden = !show;
+  document.querySelector(".layout").style.gridTemplateColumns = show ? "" : "1fr";
+  if (!show) return;
+  const counts = {};
+  filtered({ ignoreDay: true }).forEach((m) => { const k = dayKey(m.date); counts[k] = (counts[k] || 0) + 1; });
+  if (!S.calMonth) {
+    const first = Object.keys(counts).sort()[S.view === "recent" ? Object.keys(counts).length - 1 : 0];
+    S.calMonth = (first || dayKey(new Date().toISOString())).slice(0, 7);
+  }
+  const [y, m] = S.calMonth.split("-").map(Number);
+  $("#cal-title").textContent = new Date(y, m - 1, 1).toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+  const offset = (new Date(y, m - 1, 1).getDay() + 6) % 7;   // semana empieza en lunes
+  const days = new Date(y, m, 0).getDate();
+  const today = dayKey(new Date().toISOString());
+  let html = ["L", "M", "X", "J", "V", "S", "D"].map((d) => `<div class="cal-dow">${d}</div>`).join("");
+  html += "<div></div>".repeat(offset);
+  for (let d = 1; d <= days; d++) {
+    const k = `${S.calMonth}-${String(d).padStart(2, "0")}`;
+    const n = counts[k] || 0;
+    html += `<button class="cal-day ${n ? "has" : ""} ${k === today ? "today" : ""} ${k === S.day ? "sel" : ""}" data-day="${k}" ${n ? "" : "disabled"}>
+      ${d}${n ? `<span class="cnt">${n}</span>` : ""}</button>`;
+  }
+  $("#cal-grid").innerHTML = html;
+  document.querySelectorAll(".cal-day.has").forEach((b) => b.addEventListener("click", () => {
+    S.day = S.day === b.dataset.day ? null : b.dataset.day; S.limit = 120; render();
+  }));
+}
+
+// ---------- tarjetas ----------
+function card(m) {
+  const draw = m.p_draw != null;
+  const sportLabel = S.meta.sports[m.sport].label;
+  const pickName = m.pick === "H" ? m.home : m.pick === "A" ? m.away : "Empate";
+  const finished = m.home_score != null;
+  const middle = finished ? `<div class="score">${m.home_score} - ${m.away_score}</div>` : `<div class="vs">vs</div>`;
+  const seg = (cls, p, label) => p > 0.04 ? `<div class="${cls}" style="width:${p * 100}%" title="${label} ${pct(p)}">${p > 0.1 ? pct(p) : ""}</div>` : `<div class="${cls}" style="width:${p * 100}%"></div>`;
+  const extras = [];
+  if (m.likely_score) extras.push(`Goles esperados <b>${m.xg_home} - ${m.xg_away}</b>`, `Marcador más probable <b>${m.likely_score}</b>`, `Más de 2,5 goles <b>${pct(m.over25)}</b>`, `Ambos marcan <b>${pct(m.btts)}</b>`);
+  if (m.exp_total != null) extras.push(`Marcador esperado <b>${m.exp_home} - ${m.exp_away}</b>`, `Diferencia <b>${m.exp_margin > 0 ? "+" : ""}${m.exp_margin}</b>`, `Total <b>${m.exp_total}</b>`);
+  extras.push(`Elo <b>${m.elo_home}</b> / <b>${m.elo_away}</b>`, `Forma (últ. 5) <b>${pct(m.form_home)}</b> / <b>${pct(m.form_away)}</b>`);
+  const verdict = finished ? (m.hit ? `<span class="hit">✔ Acierto</span>` : `<span class="miss">✘ Fallo</span>`) : "";
+  return `<article class="card" data-id="${esc(m.id)}">
+    <div class="card-top"><span>${fmtTime(m.date)} · ${esc(sportLabel)} · ${esc(m.league_name)}${m.status === "live" ? " · <b>EN JUEGO</b>" : ""}</span>
+      <span>Pronóstico: <b>${esc(pickName)}</b> <span class="badge ${m.confidence}">${m.confidence}</span> ${verdict}</span></div>
+    <div class="teams"><div class="team ${m.pick === "H" ? "pick" : ""}">${esc(m.home)}</div>${middle}<div class="team away ${m.pick === "A" ? "pick" : ""}">${esc(m.away)}</div></div>
+    <div class="bar">${seg("h", m.p_home, m.home)}${draw ? seg("d", m.p_draw, "Empate") : ""}${seg("a", m.p_away, m.away)}</div>
+    <div class="meta">${extras.map((e) => `<span>${e}</span>`).join("")}
+      ${finished ? "" : `<button class="value-btn" data-act="value">¿Hay valor en la cuota?</button>`}</div>
+    <div class="value-box"></div>
+  </article>`;
+}
+
+// Calculadora de valor: compara la probabilidad del modelo con la implícita de la cuota
+function valueBox(m, box) {
+  const outs = [["H", m.home, m.p_home]];
+  if (m.p_draw != null) outs.push(["D", "Empate", m.p_draw]);
+  outs.push(["A", m.away, m.p_away]);
+  box.innerHTML = `<div class="odds-row">${outs.map(([k, n]) =>
+    `<label>Cuota ${esc(n)}<input type="number" step="0.01" min="1.01" data-k="${k}" placeholder="p. ej. 2.10"></label>`).join("")}
+    <label>Banca (€)<input type="number" step="1" min="0" data-bank value="100"></label></div>
+    <div class="value-out muted" style="margin-top:8px">Introduce las cuotas decimales de tu casa de apuestas.</div>`;
+  const calc = () => {
+    const bank = parseFloat(box.querySelector("[data-bank]").value) || 0;
+    const rows = []; let over = 0, filled = 0;
+    outs.forEach(([k, n, p]) => {
+      const o = parseFloat(box.querySelector(`[data-k="${k}"]`).value);
+      if (!(o > 1)) return;
+      filled++; over += 1 / o;
+      const ev = p * o - 1;
+      const kelly = Math.max(0, ev / (o - 1)) / 4;   // Kelly fraccional (1/4): más prudente
+      rows.push(`<tr><td>${esc(n)}</td><td>${pct(p)}</td><td>${pct(1 / o)}</td>
+        <td class="${ev > 0 ? "pos" : "neg"}">${ev > 0 ? "+" : ""}${(ev * 100).toFixed(1)}%</td>
+        <td>${kelly > 0 ? (kelly * 100).toFixed(1) + "% · " + (kelly * bank).toFixed(2) + " €" : "No apostar"}</td></tr>`);
+    });
+    const out = box.querySelector(".value-out");
+    if (!rows.length) { out.innerHTML = "Introduce las cuotas decimales de tu casa de apuestas."; return; }
+    out.innerHTML = `<table class="value-table"><tr><th>Resultado</th><th>Modelo</th><th>Cuota implica</th><th>Valor esperado</th><th>Stake sugerido (¼ Kelly)</th></tr>${rows.join("")}</table>
+      ${filled === outs.length ? `<p>Margen de la casa: <b>${((over - 1) * 100).toFixed(1)}%</b>. </p>` : ""}
+      <p>Valor esperado positivo = el modelo cree que la cuota paga más de lo que debería. Ni siquiera así está garantizado ganar: es una ventaja estimada a largo plazo.</p>`;
+  };
+  box.addEventListener("input", calc);
+}
+
+// ---------- vistas ----------
+function renderMatches() {
+  const list = filtered();
+  const el = $("#content");
+  let head = "";
+  if (S.view === "recent") {
+    const done = list.filter((m) => m.hit != null);
+    const hits = done.filter((m) => m.hit).length;
+    const tr = S.meta.track_record || {};
+    head = `<div class="summary">
+      <div class="stat"><div class="k">Aciertos en esta selección</div><div class="v">${done.length ? pct(hits / done.length) : "–"}</div><div class="k">${hits} de ${done.length} partidos</div></div>
+      ${Object.entries(tr).map(([s, r]) => `<div class="stat"><div class="k">${S.meta.demo ? "Últimos 14 días" : "Historial real"} · ${esc(S.meta.sports[s]?.label || s)}</div><div class="v">${pct(r.accuracy)}</div><div class="k">${r.hits} de ${r.n} pronósticos</div></div>`).join("")}
+    </div><p class="muted">Pronósticos hechos con un modelo entrenado solo con partidos anteriores (sin trampas). El "historial real" son predicciones guardadas antes de cada partido.</p>`;
+  }
+  if (!list.length) { el.innerHTML = head + `<div class="empty">No hay partidos con estos filtros.${S.sport === "beisbol" ? " (La MLB no se juega en invierno.)" : ""}</div>`; return; }
+  const shown = list.slice(0, S.limit);
+  let html = head, cur = null;
+  for (const m of shown) {
+    const k = dayKey(m.date);
+    if (k !== cur) { html += `<h3 class="day-title">${fmtDay(k)}</h3>`; cur = k; }
+    html += card(m);
+  }
+  if (list.length > shown.length) html += `<button class="more" id="more">Ver más (${list.length - shown.length} restantes)</button>`;
+  el.innerHTML = html;
+  const byId = Object.fromEntries(list.map((m) => [m.id, m]));
+  el.querySelectorAll("[data-act=value]").forEach((b) => b.addEventListener("click", () => {
+    const art = b.closest(".card"), box = art.querySelector(".value-box");
+    if (!box.innerHTML) valueBox(byId[art.dataset.id], box);
+    box.classList.toggle("open");
+  }));
+  $("#more")?.addEventListener("click", () => { S.limit += 120; renderMatches(); });
+}
+
+function renderRanking() {
+  const q = norm(S.q.trim());
+  const rows = (S.teams[S.sport] || []).map((t, i) => ({ ...t, pos: i + 1 })).filter((t) => !q || norm(t.name).includes(q));
+  $("#content").innerHTML = rows.length ? `<table class="data"><tr><th class="num">#</th><th>${S.sport === "tenis" ? "Jugador" : "Equipo"}</th><th class="num">Elo</th><th class="num">Partidos</th></tr>
+    ${rows.slice(0, 300).map((t) => `<tr><td class="num">${t.pos}</td><td>${esc(t.name)}</td><td class="num">${t.elo}</td><td class="num">${t.played}</td></tr>`).join("")}</table>`
+    : `<div class="empty">Sin datos para este deporte.</div>`;
+}
+
+function renderModel() {
+  const mt = S.meta.metrics || {};
+  const rows = Object.entries(mt).filter(([, m]) => m.n_test).map(([s, m]) => `<tr>
+    <td>${esc(S.meta.sports[s].label)}</td><td>${esc(m.method_live)}</td><td class="num">${m.n_matches}</td><td class="num">${m.n_test}</td>
+    <td class="num"><b>${pct(m.model.accuracy)}</b></td><td class="num">${pct(m.elo_only.accuracy)}</td><td class="num">${pct(m.always_home_accuracy)}</td>
+    <td class="num">${m.model.log_loss}</td><td class="num">${m.elo_only.log_loss}</td></tr>`).join("");
+  $("#content").innerHTML = `<div class="prose">
+    <h2>Rendimiento en partidos de prueba</h2>
+    <p class="muted">Se entrena con el 80% más antiguo de los partidos y se evalúa con el 20% más reciente. "Log loss" mide la calidad de las probabilidades: cuanto más bajo, mejor.</p>
+  </div>
+  ${rows ? `<table class="data"><tr><th>Deporte</th><th>Método</th><th class="num">Partidos</th><th class="num">De prueba</th><th class="num">Acierto modelo</th><th class="num">Acierto solo Elo</th><th class="num">Siempre local</th><th class="num">Log loss modelo</th><th class="num">Log loss Elo</th></tr>${rows}</table>` : `<div class="empty">Aún no hay suficientes partidos para evaluar.</div>`}
+  <div class="prose">
+    <h2>Cómo funciona</h2>
+    <p><b>1. Datos.</b> Cada día un workflow de GitHub Actions descarga calendario y resultados (fútbol: LaLiga, Premier, Serie A, Bundesliga, Ligue 1 y Champions; NBA; ATP y WTA; MLB).</p>
+    <p><b>2. Variables.</b> Para cada partido se calcula, solo con información anterior: rating Elo de cada equipo (con ventaja de local y margen de victoria), forma en los últimos 5 partidos, días de descanso y medias de anotación a favor y en contra.</p>
+    <p><b>3. Modelos.</b> Una regresión logística (1X2 en fútbol, ganador en el resto) mezclada al 50% con la probabilidad Elo. En fútbol, dos regresiones de Poisson estiman los goles de cada equipo; de ahí salen el marcador más probable, más/menos de 2,5 goles y "ambos marcan". En NBA y MLB se estima la diferencia y el total de puntos/carreras.</p>
+    <p><b>4. Valor.</b> Acertar el favorito no basta para ganar dinero: las casas ya lo descuentan en la cuota. Lo útil es buscar cuotas cuya probabilidad implícita sea <i>menor</i> que la del modelo (valor esperado positivo), con stakes pequeños (¼ de Kelly).</p>
+    <h2>Avisos importantes</h2>
+    <p>Ningún modelo garantiza beneficios. Las casas de apuestas tienen margen y modelos muy sofisticados; a largo plazo la mayoría de apostantes pierde. Úsalo como herramienta de análisis, apuesta cantidades que puedas perder y nunca intentes recuperar pérdidas.</p>
+  </div>`;
+}
+
+function render() {
+  renderFilters();
+  renderCalendar();
+  if (S.view === "ranking") renderRanking();
+  else if (S.view === "model") renderModel();
+  else renderMatches();
+}
+
+load();

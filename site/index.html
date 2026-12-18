@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronósticos deportivos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Pronósticos deportivos</h1>
+    <p id="updated" class="muted">Cargando…</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="upcoming">Próximos</button>
+    <button class="tab" data-view="recent">Resultados</button>
+    <button class="tab" data-view="ranking">Ranking Elo</button>
+    <button class="tab" data-view="model">El modelo</button>
+  </nav>
+</header>
+
+<div id="demo-banner" class="banner" hidden>
+  Datos de demostración (equipos inventados). Ejecuta <code>python -m predictor</code> o el workflow de GitHub para cargar partidos reales.
+</div>
+
+<section class="filters">
+  <div class="chips" id="sport-chips"></div>
+  <div class="filter-row">
+    <select id="league-select" aria-label="Liga"><option value="">Todas las ligas</option></select>
+    <input id="team-search" type="search" list="team-list" placeholder="Buscar equipo o jugador…" autocomplete="off">
+    <datalist id="team-list"></datalist>
+    <select id="conf-select" aria-label="Confianza">
+      <option value="">Cualquier confianza</option>
+      <option value="alta">Solo confianza alta</option>
+      <option value="media">Media o alta</option>
+    </select>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="calendar" id="calendar-panel">
+    <div class="cal-head">
+      <button id="cal-prev" aria-label="Mes anterior">‹</button>
+      <strong id="cal-title"></strong>
+      <button id="cal-next" aria-label="Mes siguiente">›</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <button id="cal-all" class="link">Ver todas las fechas</button>
+  </aside>
+  <section id="content" class="content"></section>
+</main>
+
+<footer class="foot muted">
+  Las predicciones son probabilidades estimadas, no certezas. Apuesta solo lo que puedas permitirte perder.
+  Si el juego deja de ser un entretenimiento, pide ayuda (en España: <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a>).
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
