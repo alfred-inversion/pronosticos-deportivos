@@ -79,6 +79,14 @@ VALUE_MAX_ODDS = 5.0
 # suele ser muy preciso, así que solo nos fiamos a medias del modelo.
 VALUE_MARKET_WEIGHT = 0.5
 
+# "final_et": fútbol decidido en prórroga/penaltis. Cuenta para el Elo, pero no
+# para entrenar el 1X2 ni para liquidar apuestas (no sabemos el resultado a 90').
+FINAL_STATES = ("final", "final_et")
+
+# Entre temporadas el Elo se acerca a la media (los equipos cambian)
+SEASON_GAP_DAYS = 60
+SEASON_REGRESSION = 0.25
+
 # Mínimo de partidos terminados para entrenar un modelo estadístico;
 # por debajo se usa solo el Elo.
 MIN_TRAIN_MATCHES = 300

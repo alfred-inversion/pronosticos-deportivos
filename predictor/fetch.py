@@ -18,6 +18,11 @@ HEADERS = {"User-Agent": "pronosticos-deportivos/1.0"}
 def _status(raw_status: dict) -> str:
     st = (raw_status or {}).get("type", {})
     if st.get("completed"):
+        name = (st.get("name") or "").upper()
+        # Fútbol con prórroga o penaltis: el marcador incluye la prórroga, pero las
+        # apuestas 1X2 se liquidan a los 90 minutos, así que se marca aparte.
+        if name.endswith("_AET") or name.endswith("_PEN") or "PENALT" in name:
+            return "final_et"
         return "final"
     if st.get("state") == "in":
         return "live"
@@ -82,7 +87,12 @@ def parse_odds(comp: dict) -> dict:
 def parse_team_event(event: dict, sport: str, league: str) -> list[dict]:
     """Fútbol, baloncesto y béisbol: un evento = un partido local/visitante."""
     rows = []
+    # pretemporada (1) y fuera de temporada (4): amistosos que no reflejan el nivel real
+    if (event.get("season") or {}).get("type") in (1, 4):
+        return rows
     for comp in event.get("competitions", []):
+        if (comp.get("type") or {}).get("abbreviation") in ("ALLSTAR", "EXHIB"):
+            continue
         home = away = None
         for c in comp.get("competitors", []):
             if c.get("homeAway") == "home":
@@ -99,8 +109,8 @@ def parse_team_event(event: dict, sport: str, league: str) -> list[dict]:
             "date": comp.get("date") or event.get("date"),
             "home": home.get("team", {}).get("displayName"),
             "away": away.get("team", {}).get("displayName"),
-            "home_score": _num(home.get("score")) if status == "final" else None,
-            "away_score": _num(away.get("score")) if status == "final" else None,
+            "home_score": _num(home.get("score")) if status.startswith("final") else None,
+            "away_score": _num(away.get("score")) if status.startswith("final") else None,
             "status": status,
             **(parse_odds(comp) if status == "scheduled" else {}),
         })

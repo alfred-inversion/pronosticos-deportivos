@@ -122,3 +122,36 @@ def test_bet_settlement():
     assert _bet_won("OVER", "H", 3, 2.5) is True
     assert _bet_won("UNDER", "H", 3, 2.5) is False
     assert _bet_won("OVER", "H", 3, 3.0) is None      # devuelta
+
+
+# ---------- fallos corregidos ----------
+def _ev(status_name="STATUS_FINAL", season_type=2, comp_type=None):
+    comp = {"id": "1", "date": "2026-03-10T18:00Z",
+            "status": {"type": {"completed": True, "state": "post", "name": status_name}},
+            "competitors": [
+                {"homeAway": "home", "score": "3", "team": {"displayName": "A"}},
+                {"homeAway": "away", "score": "1", "team": {"displayName": "B"}}]}
+    if comp_type:
+        comp["type"] = {"abbreviation": comp_type}
+    return {"id": "1", "season": {"type": season_type}, "competitions": [comp]}
+
+
+def test_preseason_and_allstar_are_skipped():
+    assert parse_team_event(_ev(season_type=1), "beisbol", "mlb") == []
+    assert parse_team_event(_ev(comp_type="ALLSTAR"), "baloncesto", "nba") == []
+    assert len(parse_team_event(_ev(), "baloncesto", "nba")) == 1
+
+
+def test_extra_time_is_not_a_normal_final():
+    [row] = parse_team_event(_ev("STATUS_FINAL_AET"), "futbol", "uefa.champions")
+    assert row["status"] == "final_et" and row["home_score"] == 3
+
+
+def test_season_gap_regresses_elo():
+    rows = [{"id": str(i), "sport": "baloncesto", "league": "nba", "date": f"2026-01-{i + 1:02d}T00:00Z",
+             "home": "X", "away": "Y", "home_score": 130, "away_score": 90, "status": "final"} for i in range(10)]
+    rows.append({"id": "n", "sport": "baloncesto", "league": "nba", "date": "2026-10-20T00:00Z",
+                 "home": "X", "away": "Y", "home_score": None, "away_score": None, "status": "scheduled"})
+    feat, _ = build_features(pd.DataFrame(rows), "baloncesto")
+    before = feat.loc[9, "elo_home"]
+    assert 1500 < feat.loc[10, "elo_home"] < before + 30

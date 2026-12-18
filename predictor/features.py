@@ -13,7 +13,8 @@ from collections import defaultdict, deque
 import numpy as np
 import pandas as pd
 
-from .config import LEAGUE_LEVEL, PROMOTION_ELO_SHIFT, SPORTS
+from .config import (FINAL_STATES, LEAGUE_LEVEL, PROMOTION_ELO_SHIFT, SEASON_GAP_DAYS,
+                     SEASON_REGRESSION, SPORTS)
 
 FEATURES = ["elo_diff", "form_diff", "rest_diff", "att_diff", "def_diff", "exp_diff"]
 # Para marcadores y totales hacen falta los niveles absolutos, no solo diferencias
@@ -72,6 +73,11 @@ def build_features(matches: pd.DataFrame, sport: str) -> tuple[pd.DataFrame, dic
     domestic = sport == "futbol"
     for row in df.itertuples(index=False):
         h, a = teams[row.home], teams[row.away]
+        for t in (h, a):        # nueva temporada: el Elo se acerca a la media
+            if t.last_date is not None and (row.dt - t.last_date).days > SEASON_GAP_DAYS:
+                t.elo = 1500.0 + (t.elo - 1500.0) * (1 - SEASON_REGRESSION)
+                t.last_date = None     # para no volver a aplicarlo
+                t.results.clear()
         if domestic and not str(row.league).startswith("uefa."):
             lvl = LEAGUE_LEVEL.get(row.league, 1)
             for t in (h, a):
@@ -97,7 +103,7 @@ def build_features(matches: pd.DataFrame, sport: str) -> tuple[pd.DataFrame, dic
             "exp_diff": math.log1p(h.played) - math.log1p(a.played),
             "min_played": min(h.played, a.played),
         })
-        if row.status == "final" and pd.notna(row.home_score) and pd.notna(row.away_score):
+        if row.status in FINAL_STATES and pd.notna(row.home_score) and pd.notna(row.away_score):
             hs, as_ = float(row.home_score), float(row.away_score)
             s = 1.0 if hs > as_ else 0.0 if hs < as_ else 0.5
             delta = k * mov_multiplier(sport, hs - as_, diff) * (s - elo_expected(diff))

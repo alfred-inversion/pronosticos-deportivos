@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from . import demo_data, fetch
-from .config import (MATCH_COLUMNS, MATCHES_CSV, ODDS_COLUMNS, PREDICTION_LOG_CSV,
+from .config import (FINAL_STATES, MATCH_COLUMNS, MATCHES_CSV, ODDS_COLUMNS, PREDICTION_LOG_CSV,
                      SITE_DATA_DIR, SPORTS, VALUE_MARKET_WEIGHT, VALUE_MAX_ODDS,
                      VALUE_MIN_EV, VALUE_MIN_PROB)
 from .features import build_features, outcome
@@ -38,8 +38,8 @@ def merge_matches(old: pd.DataFrame, rows: list[dict]) -> pd.DataFrame:
     odds = merged.groupby("id")[ODDS_COLUMNS].last()        # último valor no vacío
     latest[ODDS_COLUMNS] = odds.reindex(latest.index)
     # un partido que vuelve a "scheduled" sin resultado no debe borrar uno final
-    finals = merged[merged["status"] == "final"].drop_duplicates("id", keep="last").set_index("id")
-    keep_final = finals.index.intersection(latest.index[latest["status"] != "final"])
+    finals = merged[merged["status"].isin(FINAL_STATES)].drop_duplicates("id", keep="last").set_index("id")
+    keep_final = finals.index.intersection(latest.index[~latest["status"].isin(FINAL_STATES)])
     keep_final = [i for i in keep_final if latest.at[i, "status"] != "cancelled"]
     if keep_final:
         cols = ["home_score", "away_score", "status"]
@@ -224,13 +224,17 @@ def track_record(log: pd.DataFrame, matches: pd.DataFrame) -> dict:
 
 # ---------------- proceso principal ----------------
 def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
-        full: bool = False, skip_fetch: bool = False, sports: list[str] | None = None) -> dict:
+        full: bool = False, skip_fetch: bool = False, sports: list[str] | None = None,
+        rebuild: list[str] | None = None) -> dict:
     now = datetime.now(timezone.utc)
 
     if demo:
         matches = merge_matches(pd.DataFrame(columns=MATCH_COLUMNS), demo_data.generate(365, days_ahead))
     else:
         matches = load_matches()
+        if rebuild:   # borrar esas ligas y volver a descargarlas enteras
+            print("Reconstruyendo:", ", ".join(rebuild))
+            matches = matches[~matches["league"].isin(rebuild)].reset_index(drop=True)
         if not skip_fetch:
             back = days_back if (full or matches.empty) else 10
             known = set(matches["league"].dropna()) if not matches.empty else set()
@@ -298,12 +302,27 @@ def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
         "track_record": record,
     }
     SITE_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if sports and not demo:   # actualización parcial: conservar los demás deportes
+        upcoming_all += [r for r in _load("predictions.json", []) if r["sport"] not in sports]
+        recent_all += [r for r in _load("recent.json", []) if r["sport"] not in sports]
+        teams = {**{k: v for k, v in _load("teams.json", {}).items() if k not in sports}, **teams}
+        old_meta = _load("meta.json", {})
+        meta["metrics"] = {**{k: v for k, v in old_meta.get("metrics", {}).items() if k not in sports},
+                           **meta["metrics"]}
     _dump("predictions.json", sorted(upcoming_all, key=lambda r: r["date"]))
     _dump("recent.json", sorted(recent_all, key=lambda r: r["date"], reverse=True))
     _dump("teams.json", teams)
     _dump("meta.json", meta)
     print(f"Listo: {len(upcoming_all)} próximos partidos, {len(recent_all)} resultados recientes.")
     return meta
+
+
+def _load(name: str, default):
+    path = SITE_DATA_DIR / name
+    if not path.exists():
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def _dump(name: str, obj) -> None:

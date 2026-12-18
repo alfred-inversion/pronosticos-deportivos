@@ -47,7 +47,7 @@ function filtered({ ignoreDay = false, ignoreSport = false } = {}) {
     (ignoreSport || !S.sport || m.sport === S.sport) &&
     (!S.league || m.league === S.league) &&
     (!q || norm(m.home).includes(q) || norm(m.away).includes(q)) &&
-    (!S.conf || (S.conf === "valor" ? !!m.values : (m.confidence === "alta" || (S.conf === "media" && m.confidence === "media")))) &&
+    (!S.conf || (S.view !== "upcoming" && S.view !== "recent") || (S.conf === "valor" ? !!m.values : (m.confidence === "alta" || (S.conf === "media" && m.confidence === "media")))) &&
     (ignoreDay || !S.day || dayKey(m.date) === S.day));
 }
 
@@ -87,6 +87,7 @@ function renderCalendar() {
   if (!show) return;
   const counts = {};
   filtered({ ignoreDay: true }).filter((m) => S.view !== "value" || m.values).forEach((m) => { const k = dayKey(m.date); counts[k] = (counts[k] || 0) + 1; });
+  if (S.day && !counts[S.day]) S.day = null;   // el día elegido ya no tiene partidos
   if (!S.calMonth) {
     const first = Object.keys(counts).sort()[S.view === "recent" ? Object.keys(counts).length - 1 : 0];
     S.calMonth = (first || dayKey(new Date().toISOString())).slice(0, 7);
