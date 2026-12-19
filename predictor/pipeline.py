@@ -123,12 +123,16 @@ def _pred_record(row, probs: np.ndarray, classes: list[str], extra: dict, sport:
         **extra,
     }
     rec.update(_odds_and_value(row, pmap, extra, sport, total_sd))
+    if rec.get("odds", {}).get(pick):
+        rec["pick_odds"] = rec["odds"][pick]
     if row.status == "final" and pd.notna(row.home_score):
         rec["home_score"] = int(row.home_score)
         rec["away_score"] = int(row.away_score)
         res = "H" if row.home_score > row.away_score else "A" if row.home_score < row.away_score else "D"
         rec["result"] = res
         rec["hit"] = res == pick
+        if rec.get("pick_odds"):   # beneficio por unidad apostada al pronóstico
+            rec["pick_profit"] = round(rec["pick_odds"] - 1, 3) if rec["hit"] else -1.0
         total = row.home_score + row.away_score
         for v in rec.get("values", []):
             v["won"] = _bet_won(v["sel"], res, total, rec.get("ou", {}).get("line"))
@@ -203,6 +207,15 @@ def track_record(log: pd.DataFrame, matches: pd.DataFrame) -> dict:
             r["n_odds"] = int(len(with_odds))
             r["model_acc_odds"] = round(float((with_odds["pick"] == with_odds["result"]).mean()), 4)
             r["market_acc"] = round(float((with_odds["market_pick"] == with_odds["result"]).mean()), 4)
+            col = {"H": "odds_home", "D": "odds_draw", "A": "odds_away"}
+            po = with_odds.apply(lambda x: x[col[x["pick"]]], axis=1)
+            ok = po.notna()
+            if ok.any():
+                won = (with_odds["pick"] == with_odds["result"])[ok]
+                profit = float(np.where(won, po[ok] - 1, -1).sum())
+                r["picks_bets"] = int(ok.sum())
+                r["picks_profit_units"] = round(profit, 2)
+                r["picks_roi"] = round(profit / ok.sum(), 4)
         bets = g[g["value_sel"].notna()]
         if len(bets):
             profit, settled, won = 0.0, 0, 0
@@ -289,6 +302,10 @@ def run(demo: bool = False, days_back: int = 400, days_ahead: int = 21,
             g = [r for r in recent_all if r["sport"] == sport]
             record[sport] = {"n": len(g), "hits": sum(r["hit"] for r in g),
                              "accuracy": round(sum(r["hit"] for r in g) / len(g), 4)}
+            pk = [r["pick_profit"] for r in g if "pick_profit" in r]
+            if pk:
+                record[sport].update(picks_bets=len(pk), picks_profit_units=round(sum(pk), 2),
+                                     picks_roi=round(sum(pk) / len(pk), 4))
             bets = [v for r in g for v in r.get("values", [])[:1] if v.get("won") is not None]
             if bets:
                 profit = sum((v["odds"] - 1) if v["won"] else -1 for v in bets)

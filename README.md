@@ -69,7 +69,7 @@ Otras opciones: `--full` (redescargar todo), `--history 1100` (ampliar el histó
 1. Sube este proyecto a un repositorio nuevo.
 2. En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. **Actions → Actualizar pronósticos → Run workflow** para la primera carga.
-4. Desde entonces se actualiza solo cada día a las 05:17 UTC. La URL aparece en Settings → Pages.
+4. Desde entonces se actualiza solo dos veces al día (05:17 y 15:17 UTC). La URL aparece en Settings → Pages.
 
 ## Añadir ligas
 

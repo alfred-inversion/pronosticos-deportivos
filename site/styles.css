@@ -93,4 +93,10 @@ table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabula
 [data-team]{cursor:pointer}
 .team[data-team]:hover,.link-team:hover{text-decoration:underline}
 .stat .v.pos{color:var(--home)} .stat .v.neg{color:var(--away)}
+.stake-label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+.stake-label input{width:80px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.money-line{margin-top:8px;font-size:13px;color:var(--muted)}
+.money-line b{color:var(--text)}
+.mode-switch{display:flex;gap:8px;margin-bottom:12px}
+.stat .v .pos,.stat .v .neg{font-size:24px}
 @media (max-width:820px){.layout{grid-template-columns:1fr}.calendar{position:static}}

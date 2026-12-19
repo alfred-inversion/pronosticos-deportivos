@@ -3,7 +3,10 @@ const S = {
   meta: null, upcoming: [], recent: [], teams: {},
   view: "upcoming", sport: "", league: "", q: "", conf: "", day: null,
   calMonth: null, limit: 120,
+  stake: Number(localStorage.getItem("stake")) || 10, recentMode: "cards",
 };
+const eur = (v) => v.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+const signed = (v) => `<span class="${v >= 0 ? "pos" : "neg"}">${v >= 0 ? "+" : "−"}${eur(Math.abs(v))}</span>`;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct = (p) => (p == null ? "–" : Math.round(p * 100) + "%");
@@ -35,6 +38,11 @@ function bind() {
   $("#cal-prev").addEventListener("click", () => { S.calMonth = addMonth(S.calMonth, -1); renderCalendar(); });
   $("#cal-next").addEventListener("click", () => { S.calMonth = addMonth(S.calMonth, 1); renderCalendar(); });
   $("#cal-all").addEventListener("click", () => { S.day = null; render(); });
+  $("#stake-input").value = S.stake;
+  $("#stake-input").addEventListener("input", (e) => {
+    const v = Number(e.target.value);
+    if (v > 0) { S.stake = v; localStorage.setItem("stake", v); render(); }
+  });
 }
 
 // ---------- filtros ----------
@@ -72,6 +80,7 @@ function renderFilters() {
   $("#league-select").hidden = S.view === "ranking" || S.view === "model";
   $("#conf-select").hidden = S.view !== "upcoming" && S.view !== "recent";
   $("#team-search").hidden = S.view === "model";
+  $("#stake-wrap").hidden = !["upcoming", "recent", "value"].includes(S.view);
 
   const names = new Set();
   baseList().forEach((m) => { if (!S.sport || m.sport === S.sport) { names.add(m.home); names.add(m.away); } });
@@ -126,7 +135,11 @@ function card(m) {
   extras.push(`Elo <b>${m.elo_home}</b> / <b>${m.elo_away}</b>`, `Forma (últ. 5) <b>${pct(m.form_home)}</b> / <b>${pct(m.form_away)}</b>`);
   const verdict = finished ? (m.hit ? `<span class="hit">✔ Acierto</span>` : `<span class="miss">✘ Fallo</span>`) : "";
   const best = m.values && m.values[0];
-  const betRes = best && finished ? (best.won == null ? " · devuelta" : best.won ? ` · <span class="hit">ganada +${(best.odds - 1).toFixed(2)} u</span>` : ` · <span class="miss">perdida −1 u</span>`) : "";
+  const betRes = best && finished ? (best.won == null ? " · devuelta" : ` · ${best.won ? "ganada" : "perdida"} ${signed(best.won ? S.stake * (best.odds - 1) : -S.stake)}`) : "";
+  const pickLine = m.pick_odds ? `<div class="money-line">${finished
+      ? `Apostando ${eur(S.stake)} a <b>${esc(pickName)}</b> (cuota ${fmtOdd(m.pick_odds)}): ${m.hit ? "✔" : "✘"} ${signed(S.stake * m.pick_profit)}`
+      : `Si apuestas ${eur(S.stake)} a <b>${esc(pickName)}</b> (cuota ${fmtOdd(m.pick_odds)}) y aciertas, ganarías <span class="pos">+${eur(S.stake * (m.pick_odds - 1))}</span>; si fallas, pierdes ${eur(S.stake)}`}</div>`
+    : finished ? `<div class="money-line muted">Sin cuota guardada para este partido (las cuotas se guardan desde el 18/12/2026).</div>` : "";
   const valueLine = best ? `<div class="value-line"><span class="badge valor">Valor ${evPct(best.ev)}</span>
     <b>${esc(best.label)}</b> a cuota <b>${fmtOdd(best.odds)}</b> · modelo ${pct(best.p_model)}, casa ${pct(best.p_market)}, estimada ${pct(best.p)}${betRes}</div>` : "";
   const oddsLine = m.odds ? `<div class="odds-line">Cuotas: <span>1 <b>${fmtOdd(m.odds.H)}</b></span>${m.odds.D ? `<span>X <b>${fmtOdd(m.odds.D)}</b></span>` : ""}<span>2 <b>${fmtOdd(m.odds.A)}</b></span>
@@ -139,7 +152,7 @@ function card(m) {
     <div class="bar">${seg("h", m.p_home, m.home)}${draw ? seg("d", m.p_draw, "Empate") : ""}${seg("a", m.p_away, m.away)}</div>
     <div class="meta">${extras.map((e) => `<span>${e}</span>`).join("")}
       ${finished ? "" : `<button class="value-btn" data-act="value">Calculadora de valor</button>`}</div>
-    ${oddsLine}${valueLine}
+    ${oddsLine}${pickLine}${valueLine}
     <div class="value-box"></div>
   </article>`;
 }
@@ -186,13 +199,25 @@ function renderMatches() {
     const done = list.filter((m) => m.hit != null);
     const hits = done.filter((m) => m.hit).length;
     const tr = S.meta.track_record || {};
-    head = `<div class="summary">
+    const priced = done.filter((m) => m.pick_profit != null);
+    const pickTotal = priced.reduce((a, m) => a + S.stake * m.pick_profit, 0);
+    const vb = done.map((m) => m.values && m.values[0]).filter((v) => v && v.won != null);
+    const valTotal = vb.reduce((a, v) => a + (v.won ? S.stake * (v.odds - 1) : -S.stake), 0);
+    head = `<div class="mode-switch"><button class="chip ${S.recentMode === "cards" ? "active" : ""}" data-mode="cards">Tarjetas</button>
+      <button class="chip ${S.recentMode === "table" ? "active" : ""}" data-mode="table">Tabla de apuestas</button></div>
+      <div class="summary">
+      <div class="stat"><div class="k">Apostando ${eur(S.stake)} siempre al pronóstico</div><div class="v">${priced.length ? signed(pickTotal) : "–"}</div>
+        <div class="k">${priced.length ? `${priced.length} apuestas · ${eur(S.stake * priced.length)} apostados · ROI ${evPct(pickTotal / (S.stake * priced.length))}` : "Aún no hay partidos con cuota guardada"}</div></div>
+      <div class="stat"><div class="k">Apostando ${eur(S.stake)} solo a las de valor</div><div class="v">${vb.length ? signed(valTotal) : "–"}</div>
+        <div class="k">${vb.length ? `${vb.length} apuestas · ${vb.filter((v) => v.won).length} ganadas · ROI ${evPct(valTotal / (S.stake * vb.length))}` : "Aún no hay apuestas de valor liquidadas"}</div></div>
       <div class="stat"><div class="k">Aciertos en esta selección</div><div class="v">${done.length ? pct(hits / done.length) : "–"}</div><div class="k">${hits} de ${done.length} partidos</div></div>
       ${Object.entries(tr).map(([s, r]) => `<div class="stat"><div class="k">${S.meta.demo ? "Últimos 14 días" : "Historial real"} · ${esc(S.meta.sports[s]?.label || s)}</div><div class="v">${pct(r.accuracy)}</div><div class="k">${r.hits} de ${r.n} pronósticos${r.market_acc != null ? ` · favorito de la casa ${pct(r.market_acc)}` : ""}</div>
-        ${r.bets ? `<div class="k">Apuestas de valor: ${r.bets} · <span class="${r.profit_units >= 0 ? "pos" : "neg"}">${r.profit_units >= 0 ? "+" : ""}${r.profit_units} u (ROI ${evPct(r.roi)})</span></div>` : ""}</div>`).join("")}
+        ${r.picks_bets ? `<div class="k">Siempre al pronóstico: ${signed(S.stake * r.picks_profit_units)} en ${r.picks_bets} (ROI ${evPct(r.picks_roi)})</div>` : ""}
+        ${r.bets ? `<div class="k">Solo valor: ${signed(S.stake * r.profit_units)} en ${r.bets} (ROI ${evPct(r.roi)})</div>` : ""}</div>`).join("")}
     </div><p class="muted">Pronósticos hechos con un modelo entrenado solo con partidos anteriores (sin trampas). El "historial real" son predicciones guardadas antes de cada partido.</p>`;
   }
-  if (!list.length) { el.innerHTML = head + `<div class="empty">No hay partidos con estos filtros.${S.sport === "beisbol" ? " (La MLB no se juega en invierno.)" : ""}</div>`; return; }
+  if (!list.length) { el.innerHTML = head + `<div class="empty">No hay partidos con estos filtros.${S.sport === "beisbol" ? " (La MLB no se juega en invierno.)" : ""}</div>`; bindModes(el); return; }
+  if (S.view === "recent" && S.recentMode === "table") { el.innerHTML = head + betTable(list); bindModes(el); bindTeamClicks(el); return; }
   const shown = list.slice(0, S.limit);
   let html = head, cur = null;
   for (const m of shown) {
@@ -203,13 +228,34 @@ function renderMatches() {
   if (list.length > shown.length) html += `<button class="more" id="more">Ver más (${list.length - shown.length} restantes)</button>`;
   el.innerHTML = html;
   const byId = Object.fromEntries(list.map((m) => [m.id, m]));
-  bindTeamClicks(el);
+  bindTeamClicks(el); bindModes(el);
   el.querySelectorAll("[data-act=value]").forEach((b) => b.addEventListener("click", () => {
     const art = b.closest(".card"), box = art.querySelector(".value-box");
     if (!box.innerHTML) valueBox(byId[art.dataset.id], box);
     box.classList.toggle("open");
   }));
   $("#more")?.addEventListener("click", () => { S.limit += 120; renderMatches(); });
+}
+
+function bindModes(root) {
+  root.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { S.recentMode = b.dataset.mode; renderMatches(); }));
+}
+
+// Tabla: cada pronóstico con cuota, lo que habría ganado o perdido y el acumulado
+function betTable(list) {
+  const rows = list.filter((m) => m.pick_profit != null).sort((a, b) => a.date.localeCompare(b.date));
+  if (!rows.length) return `<div class="empty">Todavía no hay partidos terminados con cuota guardada. Las cuotas se guardan desde el 18/12/2026: en unos días verás aquí cada apuesta.</div>`;
+  let acc = 0;
+  const body = rows.map((m) => {
+    const pickName = m.pick === "H" ? m.home : m.pick === "A" ? m.away : "Empate";
+    const res = S.stake * m.pick_profit; acc += res;
+    return `<tr><td>${new Date(m.date).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}</td>
+      <td><span class="muted">${esc(m.league_name)}</span><br><span class="link-team" data-team="${esc(m.home)}">${esc(m.home)}</span> ${m.home_score}-${m.away_score} <span class="link-team" data-team="${esc(m.away)}">${esc(m.away)}</span></td>
+      <td>${esc(pickName)}</td><td class="num">${fmtOdd(m.pick_odds)}</td><td>${m.hit ? `<span class="hit">✔</span>` : `<span class="miss">✘</span>`}</td>
+      <td class="num">${signed(res)}</td><td class="num">${signed(acc)}</td></tr>`;
+  }).reverse().join("");
+  return `<table class="data"><tr><th>Fecha</th><th>Partido</th><th>Pronóstico</th><th class="num">Cuota</th><th></th><th class="num">Ganado / perdido</th><th class="num">Acumulado</th></tr>${body}</table>
+    <p class="muted">Cálculo: si aciertas ganas apuesta × (cuota − 1); si fallas pierdes la apuesta. Cuotas de DraftKings guardadas antes del partido.</p>`;
 }
 
 function bindTeamClicks(root) {
