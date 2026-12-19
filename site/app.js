@@ -5,6 +5,8 @@ const S = {
   calMonth: null, limit: 120,
   stake: Number(localStorage.getItem("stake")) || 10, recentMode: "cards",
 };
+// Probabilidad estimada de que acierte el pronóstico (la del resultado elegido)
+const pickProb = (m) => (m.pick === "H" ? m.p_home : m.pick === "A" ? m.p_away : m.p_draw);
 const eur = (v) => v.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
 const signed = (v) => `<span class="${v >= 0 ? "pos" : "neg"}">${v >= 0 ? "+" : "−"}${eur(Math.abs(v))}</span>`;
 const $ = (s) => document.querySelector(s);
@@ -138,7 +140,8 @@ function card(m) {
   const betRes = best && finished ? (best.won == null ? " · devuelta" : ` · ${best.won ? "ganada" : "perdida"} ${signed(best.won ? S.stake * (best.odds - 1) : -S.stake)}`) : "";
   const pickLine = m.pick_odds ? `<div class="money-line">${finished
       ? `Apostando ${eur(S.stake)} a <b>${esc(pickName)}</b> (cuota ${fmtOdd(m.pick_odds)}): ${m.hit ? "✔" : "✘"} ${signed(S.stake * m.pick_profit)}`
-      : `Si apuestas ${eur(S.stake)} a <b>${esc(pickName)}</b> (cuota ${fmtOdd(m.pick_odds)}) y aciertas, ganarías <span class="pos">+${eur(S.stake * (m.pick_odds - 1))}</span>; si fallas, pierdes ${eur(S.stake)}`}</div>`
+      : `Si apuestas ${eur(S.stake)} a <b>${esc(pickName)}</b> (cuota ${fmtOdd(m.pick_odds)}) y aciertas, ganarías <span class="pos">+${eur(S.stake * (m.pick_odds - 1))}</span>; si fallas, pierdes ${eur(S.stake)}.
+         Acierto estimado ${pct(pickProb(m))} frente al ${pct(1 / m.pick_odds)} que implica la cuota → resultado medio esperado ${signed(S.stake * (pickProb(m) * m.pick_odds - 1))} por apuesta`}</div>`
     : finished ? `<div class="money-line muted">Sin cuota guardada para este partido (las cuotas se guardan desde el 18/12/2026).</div>` : "";
   const valueLine = best ? `<div class="value-line"><span class="badge valor">Valor ${evPct(best.ev)}</span>
     <b>${esc(best.label)}</b> a cuota <b>${fmtOdd(best.odds)}</b> · modelo ${pct(best.p_model)}, casa ${pct(best.p_market)}, estimada ${pct(best.p)}${betRes}</div>` : "";
@@ -147,7 +150,7 @@ function card(m) {
     <span class="muted">margen ${(m.margin * 100).toFixed(1)}%</span></div>` : "";
   return `<article class="card" data-id="${esc(m.id)}">
     <div class="card-top"><span>${fmtTime(m.date)} · ${esc(sportLabel)} · ${esc(m.league_name)}${m.status === "live" ? " · <b>EN JUEGO</b>" : ""}</span>
-      <span>Pronóstico: <b>${esc(pickName)}</b> <span class="badge ${m.confidence}">${m.confidence}</span> ${verdict}</span></div>
+      <span>Pronóstico: <b>${esc(pickName)}</b> · <b>${pct(pickProb(m))}</b> de acierto estimado <span class="badge ${m.confidence}">${m.confidence}</span> ${verdict}</span></div>
     <div class="teams"><div class="team ${m.pick === "H" ? "pick" : ""}" data-team="${esc(m.home)}" title="Ver partidos de ${esc(m.home)}">${esc(m.home)}</div>${middle}<div class="team away ${m.pick === "A" ? "pick" : ""}" data-team="${esc(m.away)}" title="Ver partidos de ${esc(m.away)}">${esc(m.away)}</div></div>
     <div class="bar">${seg("h", m.p_home, m.home)}${draw ? seg("d", m.p_draw, "Empate") : ""}${seg("a", m.p_away, m.away)}</div>
     <div class="meta">${extras.map((e) => `<span>${e}</span>`).join("")}
@@ -210,7 +213,8 @@ function renderMatches() {
         <div class="k">${priced.length ? `${priced.length} apuestas · ${eur(S.stake * priced.length)} apostados · ROI ${evPct(pickTotal / (S.stake * priced.length))}` : "Aún no hay partidos con cuota guardada"}</div></div>
       <div class="stat"><div class="k">Apostando ${eur(S.stake)} solo a las de valor</div><div class="v">${vb.length ? signed(valTotal) : "–"}</div>
         <div class="k">${vb.length ? `${vb.length} apuestas · ${vb.filter((v) => v.won).length} ganadas · ROI ${evPct(valTotal / (S.stake * vb.length))}` : "Aún no hay apuestas de valor liquidadas"}</div></div>
-      <div class="stat"><div class="k">Aciertos en esta selección</div><div class="v">${done.length ? pct(hits / done.length) : "–"}</div><div class="k">${hits} de ${done.length} partidos</div></div>
+      <div class="stat"><div class="k">Aciertos en esta selección</div><div class="v">${done.length ? pct(hits / done.length) : "–"}</div><div class="k">${hits} de ${done.length} partidos</div>
+        ${done.length ? `<div class="k">Estimado: ${pct(done.reduce((a, m) => a + pickProb(m), 0) / done.length)} (${done.reduce((a, m) => a + pickProb(m), 0).toFixed(1)} aciertos esperados)</div>` : ""}</div>
       ${Object.entries(tr).map(([s, r]) => `<div class="stat"><div class="k">${S.meta.demo ? "Últimos 14 días" : "Historial real"} · ${esc(S.meta.sports[s]?.label || s)}</div><div class="v">${pct(r.accuracy)}</div><div class="k">${r.hits} de ${r.n} pronósticos${r.market_acc != null ? ` · favorito de la casa ${pct(r.market_acc)}` : ""}</div>
         ${r.picks_bets ? `<div class="k">Siempre al pronóstico: ${signed(S.stake * r.picks_profit_units)} en ${r.picks_bets} (ROI ${evPct(r.picks_roi)})</div>` : ""}
         ${r.bets ? `<div class="k">Solo valor: ${signed(S.stake * r.profit_units)} en ${r.bets} (ROI ${evPct(r.roi)})</div>` : ""}</div>`).join("")}
@@ -251,10 +255,10 @@ function betTable(list) {
     const res = S.stake * m.pick_profit; acc += res;
     return `<tr><td>${new Date(m.date).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}</td>
       <td><span class="muted">${esc(m.league_name)}</span><br><span class="link-team" data-team="${esc(m.home)}">${esc(m.home)}</span> ${m.home_score}-${m.away_score} <span class="link-team" data-team="${esc(m.away)}">${esc(m.away)}</span></td>
-      <td>${esc(pickName)}</td><td class="num">${fmtOdd(m.pick_odds)}</td><td>${m.hit ? `<span class="hit">✔</span>` : `<span class="miss">✘</span>`}</td>
+      <td>${esc(pickName)}</td><td class="num">${pct(pickProb(m))}</td><td class="num">${fmtOdd(m.pick_odds)}</td><td>${m.hit ? `<span class="hit">✔</span>` : `<span class="miss">✘</span>`}</td>
       <td class="num">${signed(res)}</td><td class="num">${signed(acc)}</td></tr>`;
   }).reverse().join("");
-  return `<table class="data"><tr><th>Fecha</th><th>Partido</th><th>Pronóstico</th><th class="num">Cuota</th><th></th><th class="num">Ganado / perdido</th><th class="num">Acumulado</th></tr>${body}</table>
+  return `<table class="data"><tr><th>Fecha</th><th>Partido</th><th>Pronóstico</th><th class="num">Acierto estimado</th><th class="num">Cuota</th><th></th><th class="num">Ganado / perdido</th><th class="num">Acumulado</th></tr>${body}</table>
     <p class="muted">Cálculo: si aciertas ganas apuesta × (cuota − 1); si fallas pierdes la apuesta. Cuotas de DraftKings guardadas antes del partido.</p>`;
 }
 
