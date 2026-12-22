@@ -94,175 +94,6 @@ esp.2-401883300,2026-12-21T12:58:32Z,futbol,esp.2,2026-12-21T19:30:00Z,RC Celta 
 esp.1-401882765,2026-12-21T12:58:32Z,futbol,esp.1,2026-12-21T20:00:00Z,Athletic Club,Real Betis,0.3519,0.2916,0.3566,A,1.909,3.85,3.7,H,A,Real Betis,0.3065,3.7,0.1342,2.5
 eng.1-401879202,2026-12-21T12:58:32Z,futbol,eng.1,2026-12-21T20:00:00Z,Chelsea,Aston Villa,0.3473,0.2935,0.3592,A,2.05,3.75,3.4,H,A,Aston Villa,0.3198,3.4,0.0875,2.5
 por.1-401885362,2026-12-21T12:58:32Z,futbol,por.1,2026-12-21T20:45:00Z,FC Famalicao,FC Porto,0.225,0.2428,0.5322,A,9.0,5.0,1.345,A,D,Empate,0.2162,5.0,0.0811,2.5
-por.1-401885363,2026-12-21T22:38:43Z,futbol,por.1,2026-12-22T18:45:00Z,Braga,Académico de Viseu,0.5546,0.2343,0.2111,H,1.392,4.8,7.5,H,D,Empate,0.2154,4.8,0.034,2.5
-por.1-401885358,2026-12-21T22:38:43Z,futbol,por.1,2026-12-22T20:45:00Z,Sporting CP,Estoril,0.7576,0.1606,0.0818,H,1.182,8.0,12.0,H,,,,,,3.5
-eng.1-401878737,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-26T12:30:00Z,Aston Villa,Leeds United,0.5346,0.2439,0.2215,H,2.25,3.4,3.15,H,H,Aston Villa,0.4777,2.25,0.0749,2.5
-eng.1-401878731,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-26T15:00:00Z,Tottenham Hotspur,AFC Bournemouth,0.3537,0.2928,0.3536,H,2.2,3.55,3.15,H,A,AFC Bournemouth,0.3274,3.15,0.0314,2.5
-eng.1-401879196,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-26T15:00:00Z,Ipswich Town,Brentford,0.1938,0.2218,0.5843,A,4.3,4.2,1.714,A,,,,,,2.5
-eng.1-401878734,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-26T15:00:00Z,Fulham,Brighton & Hove Albion,0.291,0.2767,0.4323,A,3.95,3.65,1.87,A,H,Fulham,0.2647,3.95,0.0456,2.5
-eng.1-401879197,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-26T15:00:00Z,Everton,Sunderland,0.4857,0.2562,0.2581,H,1.87,3.45,4.4,H,A,Sunderland,0.2371,4.4,0.0432,2.5
-eng.1-401878733,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-26T17:30:00Z,Hull City,Liverpool,0.3065,0.2932,0.4003,A,5.75,4.5,1.513,A,D,Empate,0.2517,4.5,0.1327,2.5
-eng.1-401878732,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-26T20:00:00Z,Newcastle United,Manchester City,0.3298,0.2866,0.3835,A,3.8,4.0,1.833,A,H,Newcastle United,0.2892,3.8,0.0989,3.5
-eng.1-401878736,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-27T14:00:00Z,Coventry City,Chelsea,0.3018,0.2832,0.4149,A,4.7,4.3,1.625,A,H,Coventry City,0.2512,4.7,0.1806,3.5
-por.1-401885351,2026-12-21T22:38:43Z,futbol,por.1,2026-12-27T15:30:00Z,Santa Clara,Estrela,0.5752,0.2232,0.2016,H,2.0,3.3,3.6,H,H,Santa Clara,0.5189,2.0,0.0378,2.5
-eng.1-401879195,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-27T16:30:00Z,Manchester United,Nottingham Forest,0.4083,0.2765,0.3152,H,2.1,3.7,3.2,H,,,,,,2.5
-eng.1-401878735,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-27T19:00:00Z,Crystal Palace,Arsenal,0.1657,0.2268,0.6075,A,6.5,4.7,1.444,A,,,,,,2.5
-por.1-401885354,2026-12-21T22:38:43Z,futbol,por.1,2026-12-28T18:00:00Z,Maritimo,Braga,0.2491,0.2334,0.5175,A,,,,,,,,,,
-por.1-401885355,2026-12-21T22:38:43Z,futbol,por.1,2026-12-28T18:45:00Z,Gil Vicente,Arouca,0.4446,0.2646,0.2908,H,,,,,,,,,,
-por.1-401885352,2026-12-21T22:38:43Z,futbol,por.1,2026-12-28T20:45:00Z,FC Porto,C.D. Nacional,0.7563,0.1643,0.0794,H,,,,,,,,,,
-por.1-401885357,2026-12-21T22:38:43Z,futbol,por.1,2026-12-29T18:45:00Z,Casa Pia,FC Famalicao,0.2894,0.2578,0.4528,A,,,,,,,,,,
-eng.1-401879190,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-29T19:30:00Z,Hull City,Leeds United,0.384,0.2822,0.3337,H,4.8,3.65,1.741,A,H,Hull City,0.2906,4.8,0.3948,2.5
-eng.1-401879186,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-29T19:30:00Z,Tottenham Hotspur,Brighton & Hove Albion,0.3313,0.2964,0.3723,A,2.5,3.6,2.6,H,UNDER,Menos de 2.5,0.5043,2.1,0.0591,2.5
-eng.1-401879192,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-29T20:15:00Z,Everton,Manchester City,0.2466,0.2596,0.4939,A,4.6,4.1,1.69,A,H,Everton,0.2265,4.6,0.042,2.5
-por.1-401885350,2026-12-21T22:38:43Z,futbol,por.1,2026-12-29T20:45:00Z,Benfica,Sporting CP,0.5125,0.2478,0.2397,H,,,,,,,,,,
-eng.1-401879187,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-30T19:30:00Z,Newcastle United,Nottingham Forest,0.4928,0.2602,0.247,H,2.1,3.55,3.25,H,,,,,,2.5
-eng.1-401879188,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-30T19:30:00Z,Manchester United,Sunderland,0.5145,0.254,0.2315,H,1.606,4.0,5.0,H,A,Sunderland,0.209,5.0,0.0449,2.5
-eng.1-401878730,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-30T19:30:00Z,Coventry City,Brentford,0.2597,0.2568,0.4835,A,3.75,4.0,1.8,A,,,,,,2.5
-eng.1-401879193,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-30T19:30:00Z,Crystal Palace,AFC Bournemouth,0.2926,0.2774,0.43,A,3.45,3.75,1.952,A,,,,,,2.5
-eng.1-401879191,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-30T19:30:00Z,Fulham,Arsenal,0.1788,0.2266,0.5946,A,5.25,4.1,1.588,A,,,,,,2.5
-eng.1-401879194,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-30T20:15:00Z,Aston Villa,Liverpool,0.4483,0.2683,0.2833,H,2.6,3.95,2.35,A,H,Aston Villa,0.405,2.6,0.053,3.5
-eng.1-401879189,2026-12-21T22:38:43Z,futbol,eng.1,2026-12-30T20:15:00Z,Ipswich Town,Chelsea,0.2347,0.2597,0.5056,A,4.3,4.2,1.667,A,,,,,,3.5
-por.1-401885356,2026-12-21T22:38:43Z,futbol,por.1,2026-12-30T20:15:00Z,Estoril,Alverca,0.3478,0.2838,0.3684,A,,,,,,,,,,
-eng.1-401879182,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-01T20:00:00Z,Leeds United,Everton,0.533,0.2562,0.2108,H,,,,,,,,,,
-ita.1-401875057,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-02T11:30:00Z,Cagliari,Genoa,0.4022,0.2686,0.3292,H,2.65,2.85,2.65,H,,,,,,2.5
-eng.1-401878728,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-02T12:30:00Z,Brighton & Hove Albion,Manchester United,0.5641,0.2383,0.1976,H,,,,,,,,,,
-esp.2-401883077,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-02T13:00:00Z,Eibar,Real Sociedad II,0.6217,0.2206,0.1577,H,,,,,,,,,,
-esp.1-401882750,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-02T13:00:00Z,Rayo Vallecano,Atlético Madrid,0.2271,0.2458,0.527,A,4.3,3.85,1.741,A,,,,,,2.5
-ita.1-401875014,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-02T14:00:00Z,Fiorentina,Lazio,0.2153,0.2301,0.5546,A,2.95,3.55,2.1,A,A,Lazio,0.4944,2.1,0.0382,2.5
-ita.1-401875042,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-02T14:00:00Z,Torino,Venezia,0.5617,0.2412,0.1971,H,2.15,3.2,3.05,H,H,Torino,0.4912,2.15,0.0561,2.5
-eng.1-401879184,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-02T15:00:00Z,Brentford,Crystal Palace,0.5833,0.2269,0.1898,H,,,,,,,,,,
-eng.1-401879179,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-02T15:00:00Z,Nottingham Forest,Fulham,0.5018,0.2534,0.2448,H,,,,,,,,,,
-eng.1-401879181,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-02T15:00:00Z,Liverpool,Coventry City,0.6775,0.1947,0.1279,H,,,,,,,,,,
-eng.1-401879185,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-02T15:00:00Z,Arsenal,Ipswich Town,0.8157,0.1318,0.0525,H,,,,,,,,,,
-eng.1-401879178,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-02T15:00:00Z,Sunderland,Hull City,0.3504,0.2837,0.3659,A,,,,,,,,,,
-esp.1-401882753,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-02T15:15:00Z,Levante,Valencia,0.3606,0.2614,0.378,A,2.55,3.35,2.65,H,,,,,,2.5
-esp.2-401883075,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-02T15:15:00Z,Girona,CD Sabadell,0.6168,0.2187,0.1644,H,,,,,,,,,,
-fra.1-401876367,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-02T16:00:00Z,Brest,Marseille,0.3508,0.2794,0.3699,A,2.6,3.6,2.5,A,,,,,,2.5
-ita.1-401875076,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-02T17:00:00Z,AS Roma,Frosinone,0.6436,0.2058,0.1506,H,1.333,5.5,6.0,H,,,,,,4.5
-eng.1-401878729,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-02T17:30:00Z,AFC Bournemouth,Aston Villa,0.3655,0.2645,0.3701,A,,,,,,,,,,
-esp.2-401882284,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-02T17:30:00Z,Real Valladolid,Burgos,0.3914,0.2882,0.3204,H,,,,,,,,,,
-esp.1-401882748,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-02T17:30:00Z,Real Sociedad,Osasuna,0.5106,0.2523,0.2372,H,1.645,4.0,4.6,H,,,,,,2.5
-ita.1-401874986,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-02T19:45:00Z,Monza,AC Milan,0.1969,0.2388,0.5643,A,4.3,3.6,1.69,A,,,,,,2.5
-esp.1-401882754,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-02T20:00:00Z,Espanyol,Barcelona,0.1077,0.1759,0.7164,A,9.5,6.5,1.235,A,,,,,,3.5
-esp.2-401883074,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-02T20:00:00Z,Granada,Almería,0.3331,0.2831,0.3838,A,,,,,,,,,,
-fra.1-401876363,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-02T20:00:00Z,AS Monaco,Nice,0.5221,0.2417,0.2362,H,1.909,3.65,3.6,H,,,,,,2.5
-fra.1-401876360,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-02T20:00:00Z,Troyes,Stade Rennais,0.2953,0.2779,0.4268,A,3.45,3.7,1.952,A,,,,,,2.5
-fra.1-401876361,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-02T20:00:00Z,Toulouse,Angers,0.6111,0.2248,0.1641,H,1.5,4.5,5.75,H,,,,,,2.5
-fra.1-401876364,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-02T20:00:00Z,Lorient,AJ Auxerre,0.5329,0.2455,0.2216,H,1.714,3.65,4.7,H,,,,,,2.5
-por.1-401885340,2026-12-21T22:38:43Z,futbol,por.1,2027-01-02T20:30:00Z,Sporting CP,Santa Clara,0.6603,0.1941,0.1456,H,,,,,,,,,,
-ita.1-401874793,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-03T11:30:00Z,Internazionale,Sassuolo,0.7575,0.1598,0.0827,H,1.19,6.5,9.0,H,,,,,,3.5
-esp.2-401883078,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-03T13:00:00Z,Córdoba,FC Andorra,0.5223,0.2519,0.2258,H,,,,,,,,,,
-esp.1-401882747,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-03T13:00:00Z,Villarreal,Sevilla,0.5335,0.2451,0.2214,H,1.952,3.75,3.5,H,,,,,,2.5
-ita.1-401874770,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-03T14:00:00Z,Udinese,Atalanta,0.2825,0.2613,0.4562,A,3.1,3.45,2.0,A,,,,,,2.5
-fra.1-401876366,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-03T14:00:00Z,Le Mans,Lyon,0.3081,0.2881,0.4038,A,3.7,3.55,1.952,A,H,Le Mans,0.281,3.7,0.0398,2.5
-eng.1-401879183,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-03T14:00:00Z,Chelsea,Newcastle United,0.3782,0.2665,0.3553,H,,,,,,,,,,
-ita.1-401874830,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-03T14:00:00Z,Como,Lecce,0.7521,0.1629,0.085,H,1.256,5.5,8.0,H,,,,,,3.5
-esp.1-401882749,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-03T15:15:00Z,Real Madrid,Getafe,0.8054,0.1393,0.0553,H,1.091,10.5,18.0,H,,,,,,3.5
-esp.2-401883079,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-03T15:15:00Z,Cádiz,Albacete,0.3503,0.2773,0.3724,A,,,,,,,,,,
-por.1-401885353,2026-12-21T22:38:43Z,futbol,por.1,2027-01-03T15:30:00Z,Moreirense,Académico de Viseu,0.3854,0.2845,0.3301,H,,,,,,,,,,
-fra.1-401876365,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-03T16:15:00Z,Lille,Strasbourg,0.5087,0.252,0.2394,H,1.952,3.5,3.7,H,,,,,,2.5
-fra.1-401876362,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-03T16:15:00Z,Paris FC,Le Havre AC,0.625,0.218,0.157,H,1.339,5.0,8.0,H,,,,,,3.5
-eng.1-401879180,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-03T16:30:00Z,Manchester City,Tottenham Hotspur,0.6144,0.2134,0.1722,H,,,,,,,,,,
-ita.1-401875020,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-03T17:00:00Z,Parma,Napoli,0.2511,0.2598,0.4891,A,7.0,4.5,1.357,A,UNDER,Menos de 2.5,0.479,2.2,0.0537,2.5
-esp.1-401882751,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-03T17:30:00Z,Racing Santander,Athletic Club,0.2594,0.2618,0.4789,A,3.8,3.9,1.833,A,,,,,,3.5
-esp.1-401882752,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-03T17:30:00Z,Málaga,Elche,0.2972,0.2676,0.4352,A,2.55,3.45,2.55,H,,,,,,2.5
-esp.2-401883071,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-03T17:30:00Z,Real Oviedo,Castellón,0.3058,0.2648,0.4294,A,,,,,,,,,,
-esp.2-401883073,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-03T17:30:00Z,Las Palmas,Tenerife,0.5479,0.2388,0.2134,H,,,,,,,,,,
-fra.1-401876359,2026-12-21T22:38:43Z,futbol,fra.1,2027-01-03T19:45:00Z,Lens,Paris Saint-Germain,0.1759,0.2157,0.6084,A,4.5,4.5,1.588,A,,,,,,3.5
-ita.1-401875000,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-03T19:45:00Z,Bologna,Juventus,0.3149,0.2742,0.4109,A,3.45,3.15,2.0,A,OVER,Más de 2.5,0.525,2.1,0.1025,2.5
-esp.2-401883072,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-03T20:00:00Z,Mallorca,Sporting Gijón,0.5683,0.2313,0.2004,H,,,,,,,,,,
-esp.1-401882755,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-03T20:00:00Z,Celta Vigo,Deportivo,0.5233,0.2359,0.2408,H,1.833,3.5,4.2,H,,,,,,2.5
-por.1-401885349,2026-12-21T22:38:43Z,futbol,por.1,2027-01-03T20:30:00Z,Vitória de Guimaraes,Rio Ave,0.5361,0.245,0.2188,H,,,,,,,,,,
-esp.2-401883299,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-04T18:00:00Z,Leganés,RC Celta Fortuna,0.4646,0.2696,0.2658,H,,,,,,,,,,
-esp.2-401883076,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-04T20:00:00Z,Eldense,Ceuta,0.5416,0.2484,0.21,H,,,,,,,,,,
-esp.1-401882756,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-04T20:00:00Z,Real Betis,Alavés,0.5788,0.2219,0.1993,H,1.645,4.1,4.6,H,,,,,,2.5
-por.1-401885400,2026-12-21T22:38:43Z,futbol,por.1,2027-01-04T20:15:00Z,Estoril,Maritimo,0.4539,0.2731,0.273,H,,,,,,,,,,
-ita.1-401875099,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-05T17:30:00Z,Venezia,AS Roma,0.1627,0.2254,0.6119,A,,,,,,,,,,
-ita.1-401875126,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-05T17:30:00Z,Genoa,Monza,0.4848,0.2449,0.2703,H,,,,,,,,,,
-eng.1-401879169,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-05T19:30:00Z,Nottingham Forest,Hull City,0.4532,0.2688,0.2781,H,,,,,,,,,,
-eng.1-401879174,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-05T19:30:00Z,Everton,Aston Villa,0.2696,0.2598,0.4706,A,,,,,,,,,,
-eng.1-401879176,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-05T19:30:00Z,Brighton & Hove Albion,AFC Bournemouth,0.4642,0.2654,0.2704,H,,,,,,,,,,
-eng.1-401879177,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-05T19:30:00Z,Arsenal,Brentford,0.6298,0.2029,0.1673,H,,,,,,,,,,
-ita.1-401875034,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-05T19:45:00Z,AC Milan,Fiorentina,0.6626,0.2035,0.1339,H,,,,,,,,,,
-eng.1-401878727,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-05T20:15:00Z,Sunderland,Liverpool,0.2399,0.2586,0.5015,A,,,,,,,,,,
-ita.1-401875070,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-06T11:30:00Z,Juventus,Torino,0.6565,0.203,0.1405,H,,,,,,,,,,
-ita.1-401875087,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-06T14:00:00Z,Frosinone,Bologna,0.3483,0.2821,0.3696,A,,,,,,,,,,
-ita.1-401875033,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-06T14:00:00Z,Lecce,Parma,0.4195,0.2701,0.3104,H,,,,,,,,,,
-ita.1-401874843,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-06T17:00:00Z,Atalanta,Como,0.3005,0.2871,0.4124,A,,,,,,,,,,
-eng.1-401879172,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-06T19:30:00Z,Ipswich Town,Coventry City,0.3409,0.2894,0.3697,A,,,,,,,,,,
-eng.1-401879173,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-06T19:30:00Z,Fulham,Tottenham Hotspur,0.3895,0.2725,0.3379,H,,,,,,,,,,
-eng.1-401879175,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-06T19:30:00Z,Crystal Palace,Chelsea,0.3485,0.2907,0.3607,A,,,,,,,,,,
-ita.1-401874778,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-06T19:45:00Z,Lazio,Internazionale,0.3535,0.2957,0.3508,H,,,,,,,,,,
-eng.1-401879171,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-06T20:15:00Z,Leeds United,Manchester City,0.3179,0.2899,0.3922,A,,,,,,,,,,
-ita.1-401874999,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-07T17:30:00Z,Sassuolo,Udinese,0.4246,0.2666,0.3089,H,,,,,,,,,,
-ita.1-401874787,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-07T19:45:00Z,Napoli,Cagliari,0.6243,0.2193,0.1564,H,,,,,,,,,,
-eng.1-401879170,2026-12-21T22:38:43Z,futbol,eng.1,2027-01-07T20:00:00Z,Manchester United,Newcastle United,0.3435,0.2691,0.3874,A,,,,,,,,,,
-ned.1-401875502,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-08T19:00:00Z,FC Twente,Fortuna Sittard,0.6635,0.1997,0.1368,H,1.167,7.5,11.0,H,,,,,,3.5
-ger.1-401884691,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-08T19:30:00Z,Borussia Dortmund,Mainz,0.6607,0.1967,0.1426,H,1.625,4.0,4.1,H,,,,,,3.5
-esp.1-401882742,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-08T20:00:00Z,Elche,Getafe,0.4408,0.2712,0.2879,H,2.4,3.15,3.05,H,,,,,,2.5
-mex.1-401944096,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-09T01:00:00Z,Atlante,Querétaro,0.4,0.261,0.339,H,,,,,,,,,,
-mex.1-401943976,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-09T03:00:00Z,Atlas,León,0.4211,0.2638,0.3152,H,,,,,,,,,,
-mex.1-401944065,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-09T03:00:00Z,FC Juárez,Cruz Azul,0.1682,0.235,0.5968,A,,,,,,,,,,
-esp.1-401882744,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-09T13:00:00Z,Atlético Madrid,Racing Santander,0.7366,0.1611,0.1023,H,1.2,7.5,10.5,H,,,,,,3.5
-ita.1-401874794,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-09T14:00:00Z,Monza,Frosinone,0.3323,0.3021,0.3656,A,,,,,,,,,,
-ger.1-401884683,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-09T14:30:00Z,SC Paderborn 07,RB Leipzig,0.2738,0.2677,0.4585,A,4.5,4.5,1.526,A,H,SC Paderborn 07,0.2379,4.5,0.0707,3.5
-ger.1-401884690,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-09T14:30:00Z,VfB Stuttgart,FC Augsburg,0.4809,0.2512,0.2679,H,1.769,4.3,3.3,H,UNDER,Menos de 3.5,0.5359,1.952,0.046,3.5
-ger.1-401884689,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-09T14:30:00Z,TSG Hoffenheim,SV Elversberg,0.5178,0.2616,0.2206,H,1.625,4.3,3.9,H,UNDER,Menos de 3.5,0.529,1.952,0.0326,3.5
-ger.1-401884685,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-09T14:30:00Z,FC Cologne,SC Freiburg,0.2877,0.279,0.4333,A,2.8,3.4,2.2,A,,,,,,2.5
-ger.1-401884688,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-09T14:30:00Z,Eintracht Frankfurt,Schalke 04,0.5019,0.2664,0.2317,H,1.541,4.2,4.6,H,UNDER,Menos de 3.5,0.6289,1.69,0.0628,3.5
-esp.1-401882743,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-09T15:15:00Z,Deportivo,Rayo Vallecano,0.347,0.2901,0.3629,A,2.35,3.35,2.85,H,,,,,,2.5
-ned.1-401875501,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-09T15:30:00Z,Sparta Rotterdam,Excelsior,0.4145,0.2648,0.3206,H,2.2,3.5,2.9,H,,,,,,2.5
-ita.1-401875089,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-09T17:00:00Z,AS Roma,AC Milan,0.4637,0.2499,0.2864,H,,,,,,,,,,
-esp.1-401882737,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-09T17:30:00Z,Valencia,Málaga,0.6407,0.2051,0.1542,H,1.606,3.95,5.25,H,OVER,Más de 2.5,0.5529,1.909,0.0554,2.5
-ger.1-401884687,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-09T17:30:00Z,Borussia Mönchengladbach,Bayern Munich,0.1377,0.2102,0.652,A,6.5,5.75,1.286,A,UNDER,Menos de 3.5,0.5421,2.1,0.1385,3.5
-ned.1-401875500,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-09T17:45:00Z,PEC Zwolle,FC Utrecht,0.3771,0.2819,0.341,H,2.85,3.5,2.25,A,,,,,,2.5
-ned.1-401875499,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-09T19:00:00Z,Willem II,Ajax Amsterdam,0.139,0.1963,0.6647,A,9.0,6.5,1.222,A,UNDER,Menos de 3.5,0.5292,1.952,0.033,3.5
-ita.1-401874997,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-09T19:45:00Z,Bologna,Genoa,0.5865,0.2261,0.1873,H,,,,,,,,,,
-esp.1-401882739,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-09T20:00:00Z,Real Madrid,Levante,0.806,0.1394,0.0546,H,1.071,13.0,18.0,H,,,,,,4.5
-ned.1-401875498,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-09T20:00:00Z,AZ Alkmaar,Heerenveen,0.4465,0.2519,0.3016,H,1.833,4.0,3.55,H,,,,,,3.5
-mex.1-401944068,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-09T23:00:00Z,Atlético de San Luis,Pumas UNAM,0.3501,0.2882,0.3617,A,,,,,,,,,,
-mex.1-401944061,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-10T01:00:00Z,América,Necaxa,0.6494,0.1982,0.1523,H,,,,,,,,,,
-mex.1-401944071,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-10T01:00:00Z,Tigres UANL,Santos,0.5058,0.2401,0.2541,H,,,,,,,,,,
-mex.1-401944125,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-10T03:00:00Z,Tijuana,Guadalajara,0.3457,0.2869,0.3674,A,,,,,,,,,,
-ned.1-401875497,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-10T11:15:00Z,NEC Nijmegen,SC Cambuur,0.5651,0.2296,0.2053,H,1.588,4.5,4.4,H,,,,,,3.5
-ita.1-401874805,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-10T11:30:00Z,Como,Lazio,0.4667,0.252,0.2813,H,,,,,,,,,,
-esp.1-401882746,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-10T13:00:00Z,Alavés,Real Sociedad,0.4391,0.2841,0.2768,H,2.35,3.45,2.8,H,,,,,,2.5
-ned.1-401875496,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-10T13:30:00Z,ADO Den Haag,Telstar,0.4174,0.2743,0.3083,H,1.952,3.55,3.4,H,,,,,,2.5
-ned.1-401875495,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-10T13:30:00Z,Feyenoord Rotterdam,PSV Eindhoven,0.2267,0.227,0.5464,A,2.7,3.8,2.25,A,A,PSV Eindhoven,0.4793,2.25,0.0785,3.5
-ita.1-401875046,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-10T14:00:00Z,Fiorentina,Lecce,0.5142,0.2404,0.2453,H,,,,,,,,,,
-ita.1-401875079,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-10T14:00:00Z,Parma,Venezia,0.4677,0.2611,0.2713,H,,,,,,,,,,
-ger.1-401884684,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-10T14:30:00Z,Werder Bremen,1. FC Union Berlin,0.5526,0.2473,0.2001,H,1.541,4.3,4.5,H,,,,,,3.5
-esp.1-401882741,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-10T15:15:00Z,Espanyol,Real Betis,0.2792,0.2654,0.4554,A,2.95,3.45,2.25,A,,,,,,2.5
-por.1-401885342,2026-12-21T22:38:43Z,futbol,por.1,2027-01-10T15:30:00Z,C.D. Nacional,Gil Vicente,0.3203,0.2732,0.4065,A,,,,,,,,,,
-por.1-401885347,2026-12-21T22:38:43Z,futbol,por.1,2027-01-10T15:30:00Z,Alverca,Maritimo,0.532,0.2517,0.2163,H,,,,,,,,,,
-ned.1-401875494,2026-12-21T22:38:43Z,futbol,ned.1,2027-01-10T15:45:00Z,FC Groningen,Go Ahead Eagles,0.5013,0.2503,0.2484,H,1.8,4.1,3.5,H,,,,,,3.5
-ger.1-401884686,2026-12-21T22:38:43Z,futbol,ger.1,2027-01-10T16:30:00Z,Hamburg SV,Bayer Leverkusen,0.1898,0.2233,0.5869,A,5.25,4.6,1.444,A,,,,,,3.5
-ita.1-401875015,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-10T17:00:00Z,Torino,Atalanta,0.3294,0.2781,0.3925,A,,,,,,,,,,
-esp.1-401882745,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-10T17:30:00Z,Athletic Club,Villarreal,0.3851,0.2791,0.3357,H,1.952,3.8,3.4,H,A,Villarreal,0.3053,3.4,0.0382,3.5
-ita.1-401875035,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-10T19:45:00Z,Internazionale,Juventus,0.5187,0.2408,0.2405,H,,,,,,,,,,
-por.1-401885345,2026-12-21T22:38:43Z,futbol,por.1,2027-01-10T20:00:00Z,Arouca,Benfica,0.1796,0.2161,0.6043,A,,,,,,,,,,
-por.1-401885348,2026-12-21T22:38:43Z,futbol,por.1,2027-01-10T20:00:00Z,Académico de Viseu,Casa Pia,0.5458,0.2261,0.2281,H,,,,,,,,,,
-esp.2-401883070,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Albacete,FC Andorra,0.4798,0.2755,0.2446,H,,,,,,,,,,
-esp.2-401883068,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Castellón,Cádiz,0.7092,0.1825,0.1083,H,,,,,,,,,,
-esp.2-401883069,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Almería,Las Palmas,0.5313,0.2401,0.2286,H,,,,,,,,,,
-por.1-401885341,2026-12-21T22:38:43Z,futbol,por.1,2027-01-10T20:00:00Z,Rio Ave,Moreirense,0.3678,0.2805,0.3517,H,,,,,,,,,,
-esp.2-401882281,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Sporting Gijón,Córdoba,0.4021,0.2608,0.3371,H,,,,,,,,,,
-esp.2-401883067,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Ceuta,Girona,0.1863,0.2321,0.5816,A,,,,,,,,,,
-por.1-401885344,2026-12-21T22:38:43Z,futbol,por.1,2027-01-10T20:00:00Z,Braga,FC Porto,0.2572,0.2548,0.488,A,,,,,,,,,,
-esp.2-401883066,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Leganés,Eibar,0.292,0.2744,0.4336,A,,,,,,,,,,
-esp.2-401882283,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Mallorca,Real Oviedo,0.5002,0.2602,0.2396,H,,,,,,,,,,
-esp.2-401883298,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,RC Celta Fortuna,Granada,0.3006,0.2723,0.4271,A,,,,,,,,,,
-esp.2-401882280,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Tenerife,Burgos,0.3223,0.2885,0.3892,A,,,,,,,,,,
-esp.2-401883065,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,Real Sociedad II,Eldense,0.3957,0.2759,0.3284,H,,,,,,,,,,
-esp.2-401882282,2026-12-21T22:38:43Z,futbol,esp.2,2027-01-10T20:00:00Z,CD Sabadell,Real Valladolid,0.3778,0.268,0.3541,H,,,,,,,,,,
-esp.1-401882740,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-10T20:00:00Z,Osasuna,Barcelona,0.0953,0.1729,0.7318,A,8.5,6.0,1.27,A,,,,,,3.5
-mex.1-401944098,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-11T00:00:00Z,Toluca,Puebla,0.6822,0.1909,0.1269,H,,,,,,,,,,
-mex.1-401944070,2026-12-21T22:38:43Z,futbol,mex.1,2027-01-11T02:00:00Z,Pachuca,Monterrey,0.4625,0.2621,0.2753,H,,,,,,,,,,
-ita.1-401874854,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-11T17:30:00Z,Cagliari,Sassuolo,0.4283,0.2667,0.305,H,,,,,,,,,,
-ita.1-401874835,2026-12-21T22:38:43Z,futbol,ita.1,2027-01-11T19:45:00Z,Udinese,Napoli,0.2808,0.2743,0.4448,A,,,,,,,,,,
-por.1-401885343,2026-12-21T22:38:43Z,futbol,por.1,2027-01-11T20:00:00Z,FC Famalicao,Vitória de Guimaraes,0.518,0.2472,0.2348,H,,,,,,,,,,
-por.1-401885346,2026-12-21T22:38:43Z,futbol,por.1,2027-01-11T20:00:00Z,Estrela,Estoril,0.4359,0.2726,0.2915,H,,,,,,,,,,
-esp.1-401882738,2026-12-21T22:38:43Z,futbol,esp.1,2027-01-11T20:00:00Z,Sevilla,Celta Vigo,0.4996,0.2661,0.2343,H,1.909,3.45,3.9,H,,,,,,2.5
 nba-401910161,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-22T00:00:00Z,Orlando Magic,Sacramento Kings,0.8334,,0.1666,H,1.186,,5.06,H,,,,,,216.5
 nba-401910159,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-22T00:00:00Z,Charlotte Hornets,Philadelphia 76ers,0.5125,,0.4875,H,2.04,,1.806,A,,,,,,213.5
 nba-401910160,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-22T00:00:00Z,Cleveland Cavaliers,New York Knicks,0.3513,,0.6487,A,1.826,,2.02,H,A,New York Knicks,0.5617,2.02,0.1347,219.5
@@ -273,152 +104,327 @@ nba-401910165,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-22T01:00:00Z,New Orlea
 nba-401910166,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-22T01:00:00Z,San Antonio Spurs,Milwaukee Bucks,0.9154,,0.0846,H,1.192,,4.95,H,OVER,Más de 223.5,0.5376,1.935,0.0403,223.5
 nba-401910167,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-22T03:00:00Z,Los Angeles Lakers,Indiana Pacers,0.7895,,0.2105,H,1.246,,4.19,H,UNDER,Menos de 231.5,0.5667,1.87,0.0597,231.5
 nba-401910168,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-22T03:30:00Z,LA Clippers,Denver Nuggets,0.3745,,0.6255,A,4.58,,1.216,A,H,LA Clippers,0.2921,4.58,0.338,232.5
-nba-401910169,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-23T00:00:00Z,Washington Wizards,Toronto Raptors,0.2911,,0.7089,A,,,,,,,,,,
-nba-401910170,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-23T01:00:00Z,Oklahoma City Thunder,Detroit Pistons,0.5618,,0.4382,H,,,,,,,,,,
-nba-401910171,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-23T03:30:00Z,Golden State Warriors,Dallas Mavericks,0.4979,,0.5021,A,,,,,,,,,,
-nba-401910174,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T00:00:00Z,Washington Wizards,Cleveland Cavaliers,0.3172,,0.6828,A,,,,,,,,,,
-nba-401910173,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T00:00:00Z,Orlando Magic,Charlotte Hornets,0.6009,,0.3991,H,,,,,,,,,,
-nba-401910172,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T00:00:00Z,Atlanta Hawks,Detroit Pistons,0.474,,0.526,A,,,,,,,,,,
-nba-401910177,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T00:30:00Z,Miami Heat,Chicago Bulls,0.7295,,0.2705,H,,,,,,,,,,
-nba-401910176,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T00:30:00Z,Brooklyn Nets,San Antonio Spurs,0.1552,,0.8448,A,,,,,,,,,,
-nba-401910175,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T00:30:00Z,Boston Celtics,Portland Trail Blazers,0.725,,0.275,H,,,,,,,,,,
-nba-401910179,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T00:30:00Z,Philadelphia 76ers,Houston Rockets,0.3663,,0.6337,A,,,,,,,,,,
-nba-401910178,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T00:30:00Z,New York Knicks,Utah Jazz,0.8574,,0.1426,H,,,,,,,,,,
-nba-401910180,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T01:00:00Z,Memphis Grizzlies,Toronto Raptors,0.5289,,0.4711,H,,,,,,,,,,
-nba-401910182,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T01:00:00Z,New Orleans Pelicans,Oklahoma City Thunder,0.2416,,0.7584,A,,,,,,,,,,
-nba-401910181,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T01:00:00Z,Milwaukee Bucks,Minnesota Timberwolves,0.1728,,0.8272,A,,,,,,,,,,
-nba-401910183,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T02:00:00Z,Phoenix Suns,Indiana Pacers,0.6481,,0.3519,H,,,,,,,,,,
-nba-401910185,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T03:00:00Z,Sacramento Kings,Dallas Mavericks,0.26,,0.74,A,,,,,,,,,,
-nba-401910184,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T03:00:00Z,Los Angeles Lakers,Denver Nuggets,0.6995,,0.3005,H,,,,,,,,,,
-nba-401910186,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-24T03:30:00Z,LA Clippers,Golden State Warriors,0.4528,,0.5472,A,,,,,,,,,,
-nba-401909097,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-25T17:00:00Z,New York Knicks,San Antonio Spurs,0.427,,0.573,A,,,,,,,,,,
-nba-401909098,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-25T19:30:00Z,Boston Celtics,Miami Heat,0.6994,,0.3006,H,,,,,,,,,,
-nba-401909099,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-25T22:00:00Z,Los Angeles Lakers,Philadelphia 76ers,0.7073,,0.2927,H,,,,,,,,,,
-nba-401909100,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-26T01:00:00Z,Minnesota Timberwolves,Oklahoma City Thunder,0.5661,,0.4339,H,,,,,,,,,,
-nba-401909101,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-26T03:30:00Z,Golden State Warriors,Denver Nuggets,0.4656,,0.5344,A,,,,,,,,,,
-nba-401910187,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-26T18:00:00Z,Washington Wizards,Portland Trail Blazers,0.2346,,0.7654,A,,,,,,,,,,
-nba-401910188,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-26T20:30:00Z,Atlanta Hawks,Charlotte Hornets,0.5989,,0.4011,H,,,,,,,,,,
-nba-401910189,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-26T22:00:00Z,Utah Jazz,Indiana Pacers,0.3811,,0.6189,A,,,,,,,,,,
-nba-401910190,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-26T23:00:00Z,Brooklyn Nets,New Orleans Pelicans,0.5391,,0.4609,H,,,,,,,,,,
-nba-401910191,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T00:00:00Z,Orlando Magic,Toronto Raptors,0.6064,,0.3936,H,,,,,,,,,,
-nba-401910193,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T01:00:00Z,Dallas Mavericks,Phoenix Suns,0.5224,,0.4776,H,,,,,,,,,,
-nba-401910192,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T01:00:00Z,Chicago Bulls,Detroit Pistons,0.3234,,0.6766,A,,,,,,,,,,
-nba-401910194,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T03:30:00Z,LA Clippers,Memphis Grizzlies,0.4357,,0.5643,A,,,,,,,,,,
-nba-401910195,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T20:30:00Z,Houston Rockets,Oklahoma City Thunder,0.6139,,0.3861,H,,,,,,,,,,
-nba-401910196,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T23:00:00Z,Cleveland Cavaliers,Washington Wizards,0.7554,,0.2446,H,,,,,,,,,,
-nba-401910198,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T23:00:00Z,New York Knicks,Brooklyn Nets,0.8292,,0.1708,H,,,,,,,,,,
-nba-401910197,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T23:00:00Z,Miami Heat,Charlotte Hornets,0.6394,,0.3606,H,,,,,,,,,,
-nba-401910200,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T23:00:00Z,Sacramento Kings,Utah Jazz,0.4929,,0.5071,A,,,,,,,,,,
-nba-401910199,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-27T23:00:00Z,Orlando Magic,Milwaukee Bucks,0.817,,0.183,H,,,,,,,,,,
-nba-401910201,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-28T00:00:00Z,Detroit Pistons,Portland Trail Blazers,0.606,,0.394,H,,,,,,,,,,
-nba-401910202,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-28T00:00:00Z,San Antonio Spurs,Atlanta Hawks,0.746,,0.254,H,,,,,,,,,,
-nba-401910203,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-28T01:00:00Z,Denver Nuggets,Indiana Pacers,0.6595,,0.3405,H,,,,,,,,,,
-nba-401910204,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-28T01:30:00Z,Golden State Warriors,Minnesota Timberwolves,0.3458,,0.6542,A,,,,,,,,,,
-nba-401910205,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-28T02:00:00Z,LA Clippers,Philadelphia 76ers,0.3838,,0.6162,A,,,,,,,,,,
-nba-401910206,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-28T02:00:00Z,Los Angeles Lakers,Memphis Grizzlies,0.7516,,0.2484,H,,,,,,,,,,
-nba-401910207,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-29T00:30:00Z,Toronto Raptors,New Orleans Pelicans,0.7134,,0.2866,H,,,,,,,,,,
-nba-401910208,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-29T01:00:00Z,Boston Celtics,Cleveland Cavaliers,0.7987,,0.2013,H,,,,,,,,,,
-nba-401910209,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-29T02:00:00Z,Phoenix Suns,Golden State Warriors,0.6122,,0.3878,H,,,,,,,,,,
-nba-401910210,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-29T03:30:00Z,Denver Nuggets,Minnesota Timberwolves,0.4207,,0.5793,A,,,,,,,,,,
-nba-401910213,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T00:00:00Z,Indiana Pacers,LA Clippers,0.5966,,0.4034,H,,,,,,,,,,
-nba-401910211,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T00:00:00Z,Atlanta Hawks,Chicago Bulls,0.6917,,0.3083,H,,,,,,,,,,
-nba-401910212,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T00:00:00Z,Charlotte Hornets,Orlando Magic,0.4878,,0.5122,A,,,,,,,,,,
-nba-401910215,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T01:00:00Z,Memphis Grizzlies,San Antonio Spurs,0.263,,0.737,A,,,,,,,,,,
-nba-401910216,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T01:00:00Z,Oklahoma City Thunder,Milwaukee Bucks,0.8625,,0.1375,H,,,,,,,,,,
-nba-401910214,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T01:00:00Z,Dallas Mavericks,Miami Heat,0.4569,,0.5431,A,,,,,,,,,,
-nba-401910217,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T03:00:00Z,Portland Trail Blazers,Brooklyn Nets,0.7711,,0.2289,H,,,,,,,,,,
-nba-401910218,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T03:00:00Z,Sacramento Kings,Philadelphia 76ers,0.2416,,0.7584,A,,,,,,,,,,
-nba-401910219,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-30T03:30:00Z,Los Angeles Lakers,Houston Rockets,0.5374,,0.4626,H,,,,,,,,,,
-nba-401910220,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T00:00:00Z,Detroit Pistons,New Orleans Pelicans,0.8081,,0.1919,H,,,,,,,,,,
-nba-401910221,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T00:30:00Z,Toronto Raptors,Washington Wizards,0.7789,,0.2211,H,,,,,,,,,,
-nba-401910222,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T01:00:00Z,Chicago Bulls,Boston Celtics,0.2171,,0.7829,A,,,,,,,,,,
-nba-401910224,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T02:00:00Z,Utah Jazz,New York Knicks,0.1929,,0.8071,A,,,,,,,,,,
-nba-401910223,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T02:00:00Z,Phoenix Suns,Philadelphia 76ers,0.5438,,0.4562,H,,,,,,,,,,
-nba-401910225,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T03:00:00Z,Golden State Warriors,Houston Rockets,0.3034,,0.6966,A,,,,,,,,,,
-nba-401910226,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T18:00:00Z,Charlotte Hornets,San Antonio Spurs,0.2861,,0.7139,A,,,,,,,,,,
-nba-401910229,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T20:00:00Z,Indiana Pacers,Orlando Magic,0.4079,,0.5921,A,,,,,,,,,,
-nba-401910227,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T20:00:00Z,Atlanta Hawks,Milwaukee Bucks,0.817,,0.183,H,,,,,,,,,,
-nba-401910228,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T20:00:00Z,Cleveland Cavaliers,LA Clippers,0.6356,,0.3644,H,,,,,,,,,,
-nba-401910230,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T21:00:00Z,Minnesota Timberwolves,Denver Nuggets,0.6633,,0.3367,H,,,,,,,,,,
-nba-401910231,2026-12-21T22:38:43Z,baloncesto,nba,2026-12-31T23:00:00Z,Sacramento Kings,Brooklyn Nets,0.4415,,0.5585,A,,,,,,,,,,
-nba-401910232,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-01T01:00:00Z,New Orleans Pelicans,Los Angeles Lakers,0.1966,,0.8034,A,,,,,,,,,,
-nba-401910233,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-01T01:00:00Z,Oklahoma City Thunder,Miami Heat,0.5897,,0.4103,H,,,,,,,,,,
-nba-401910234,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-01T02:00:00Z,Phoenix Suns,New York Knicks,0.4158,,0.5842,A,,,,,,,,,,
-nba-401910235,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-01T22:00:00Z,Washington Wizards,San Antonio Spurs,0.1168,,0.8832,A,,,,,,,,,,
-nba-401910236,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-02T00:30:00Z,Detroit Pistons,Orlando Magic,0.6113,,0.3887,H,,,,,,,,,,
-nba-401910237,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-02T00:30:00Z,Toronto Raptors,LA Clippers,0.6648,,0.3352,H,,,,,,,,,,
-nba-401910238,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-02T01:00:00Z,Milwaukee Bucks,Philadelphia 76ers,0.2713,,0.7287,A,,,,,,,,,,
-nba-401910239,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-02T01:30:00Z,Houston Rockets,Dallas Mavericks,0.7311,,0.2689,H,,,,,,,,,,
-nba-401910240,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-02T02:30:00Z,Utah Jazz,Boston Celtics,0.1361,,0.8639,A,,,,,,,,,,
-nba-401910241,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-02T18:00:00Z,Charlotte Hornets,Cleveland Cavaliers,0.5807,,0.4193,H,,,,,,,,,,
-nba-401910242,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-02T22:00:00Z,Denver Nuggets,New York Knicks,0.4374,,0.5626,A,,,,,,,,,,
-nba-401910243,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T00:00:00Z,Indiana Pacers,Minnesota Timberwolves,0.3222,,0.6778,A,,,,,,,,,,
-nba-401910244,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T00:00:00Z,New Orleans Pelicans,Miami Heat,0.2754,,0.7246,A,,,,,,,,,,
-nba-401910245,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T00:30:00Z,Atlanta Hawks,Dallas Mavericks,0.5901,,0.4099,H,,,,,,,,,,
-nba-401910246,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T01:00:00Z,Chicago Bulls,Los Angeles Lakers,0.257,,0.743,A,,,,,,,,,,
-nba-401910247,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T01:00:00Z,Oklahoma City Thunder,Utah Jazz,0.8493,,0.1507,H,,,,,,,,,,
-nba-401910248,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T01:30:00Z,Golden State Warriors,Brooklyn Nets,0.6904,,0.3096,H,,,,,,,,,,
-nba-401910249,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T02:00:00Z,Phoenix Suns,Sacramento Kings,0.818,,0.182,H,,,,,,,,,,
-nba-401910250,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T03:00:00Z,Portland Trail Blazers,Boston Celtics,0.3504,,0.6496,A,,,,,,,,,,
-nba-401910251,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T22:00:00Z,Denver Nuggets,Detroit Pistons,0.4494,,0.5506,A,,,,,,,,,,
-nba-401910252,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T22:30:00Z,Milwaukee Bucks,Charlotte Hornets,0.2997,,0.7003,A,,,,,,,,,,
-nba-401910253,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-03T23:00:00Z,Orlando Magic,Memphis Grizzlies,0.6123,,0.3877,H,,,,,,,,,,
-nba-401910254,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-04T00:00:00Z,Toronto Raptors,Los Angeles Lakers,0.3458,,0.6542,A,,,,,,,,,,
-nba-401910255,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-04T00:00:00Z,Washington Wizards,LA Clippers,0.4001,,0.5999,A,,,,,,,,,,
-nba-401910256,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-04T00:00:00Z,Houston Rockets,Cleveland Cavaliers,0.7655,,0.2345,H,,,,,,,,,,
-nba-401910257,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-04T00:00:00Z,Minnesota Timberwolves,San Antonio Spurs,0.4062,,0.5938,A,,,,,,,,,,
-nba-401910258,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-04T01:00:00Z,Oklahoma City Thunder,Sacramento Kings,0.8754,,0.1246,H,,,,,,,,,,
-nba-401910260,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-05T00:00:00Z,Philadelphia 76ers,Atlanta Hawks,0.4827,,0.5173,A,,,,,,,,,,
-nba-401910259,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-05T00:00:00Z,Indiana Pacers,Chicago Bulls,0.5838,,0.4162,H,,,,,,,,,,
-nba-401910261,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-05T01:00:00Z,New Orleans Pelicans,Dallas Mavericks,0.3636,,0.6364,A,,,,,,,,,,
-nba-401910263,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-05T02:00:00Z,Utah Jazz,Brooklyn Nets,0.4957,,0.5043,A,,,,,,,,,,
-nba-401910262,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-05T02:00:00Z,Phoenix Suns,Boston Celtics,0.3178,,0.6822,A,,,,,,,,,,
-nba-401910264,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-05T03:00:00Z,Portland Trail Blazers,New York Knicks,0.461,,0.539,A,,,,,,,,,,
-nba-401910265,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T00:00:00Z,Charlotte Hornets,Atlanta Hawks,0.4775,,0.5225,A,,,,,,,,,,
-nba-401910268,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T00:00:00Z,Washington Wizards,Los Angeles Lakers,0.1531,,0.8469,A,,,,,,,,,,
-nba-401910267,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T00:00:00Z,Orlando Magic,LA Clippers,0.7061,,0.2939,H,,,,,,,,,,
-nba-401910266,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T00:00:00Z,Cleveland Cavaliers,Toronto Raptors,0.5148,,0.4852,H,,,,,,,,,,
-nba-401910269,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T00:30:00Z,Miami Heat,Memphis Grizzlies,0.6614,,0.3386,H,,,,,,,,,,
-nba-401910271,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T01:00:00Z,Houston Rockets,Minnesota Timberwolves,0.6139,,0.3861,H,,,,,,,,,,
-nba-401910270,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T01:00:00Z,Chicago Bulls,Milwaukee Bucks,0.6897,,0.3103,H,,,,,,,,,,
-nba-401910273,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T03:00:00Z,Sacramento Kings,Detroit Pistons,0.179,,0.821,A,,,,,,,,,,
-nba-401910272,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-06T03:00:00Z,Denver Nuggets,Phoenix Suns,0.5478,,0.4522,H,,,,,,,,,,
-nba-401910275,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-07T00:30:00Z,Philadelphia 76ers,Oklahoma City Thunder,0.3976,,0.6024,A,,,,,,,,,,
-nba-401910274,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-07T00:30:00Z,Brooklyn Nets,Utah Jazz,0.5933,,0.4067,H,,,,,,,,,,
-nba-401910276,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-07T01:00:00Z,New Orleans Pelicans,Portland Trail Blazers,0.3129,,0.6871,A,,,,,,,,,,
-nba-401910277,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-07T01:00:00Z,San Antonio Spurs,Indiana Pacers,0.8311,,0.1689,H,,,,,,,,,,
-nba-401910278,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-07T03:00:00Z,Golden State Warriors,New York Knicks,0.3764,,0.6236,A,,,,,,,,,,
-nba-401910279,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T00:00:00Z,Atlanta Hawks,Indiana Pacers,0.6704,,0.3296,H,,,,,,,,,,
-nba-401910280,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T00:00:00Z,Charlotte Hornets,Denver Nuggets,0.5019,,0.4981,H,,,,,,,,,,
-nba-401910281,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T00:00:00Z,Orlando Magic,Cleveland Cavaliers,0.6235,,0.3765,H,,,,,,,,,,
-nba-401910282,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T00:00:00Z,Washington Wizards,Oklahoma City Thunder,0.1834,,0.8166,A,,,,,,,,,,
-nba-401910283,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T00:30:00Z,Brooklyn Nets,Miami Heat,0.2699,,0.7301,A,,,,,,,,,,
-nba-401910284,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T00:30:00Z,Toronto Raptors,Minnesota Timberwolves,0.3976,,0.6024,A,,,,,,,,,,
-nba-401910285,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T01:00:00Z,Dallas Mavericks,Portland Trail Blazers,0.4898,,0.5102,A,,,,,,,,,,
-nba-401910286,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T01:00:00Z,Milwaukee Bucks,LA Clippers,0.4055,,0.5945,A,,,,,,,,,,
-nba-401910287,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T01:30:00Z,Houston Rockets,Memphis Grizzlies,0.7574,,0.2426,H,,,,,,,,,,
-nba-401910290,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T03:00:00Z,Sacramento Kings,Chicago Bulls,0.3645,,0.6355,A,,,,,,,,,,
-nba-401910289,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T03:00:00Z,Los Angeles Lakers,Boston Celtics,0.4776,,0.5224,A,,,,,,,,,,
-nba-401910288,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-08T03:00:00Z,Golden State Warriors,Detroit Pistons,0.3828,,0.6172,A,,,,,,,,,,
-nba-401910292,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T00:00:00Z,Washington Wizards,Minnesota Timberwolves,0.1848,,0.8152,A,,,,,,,,,,
-nba-401910291,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T00:00:00Z,Philadelphia 76ers,Miami Heat,0.444,,0.556,A,,,,,,,,,,
-nba-401910293,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T00:30:00Z,Toronto Raptors,Utah Jazz,0.7581,,0.2419,H,,,,,,,,,,
-nba-401910294,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T01:00:00Z,New Orleans Pelicans,Orlando Magic,0.3174,,0.6826,A,,,,,,,,,,
-nba-401910295,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T01:00:00Z,San Antonio Spurs,Memphis Grizzlies,0.8021,,0.1979,H,,,,,,,,,,
-nba-401910296,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T02:30:00Z,Dallas Mavericks,Phoenix Suns,0.5122,,0.4878,H,,,,,,,,,,
-nba-401910298,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T03:00:00Z,Sacramento Kings,New York Knicks,0.1763,,0.8237,A,,,,,,,,,,
-nba-401910297,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T03:00:00Z,Los Angeles Lakers,Detroit Pistons,0.61,,0.39,H,,,,,,,,,,
-nba-401910299,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T22:00:00Z,Cleveland Cavaliers,Denver Nuggets,0.4783,,0.5217,A,,,,,,,,,,
-nba-401910300,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-09T23:00:00Z,Brooklyn Nets,Houston Rockets,0.1906,,0.8094,A,,,,,,,,,,
-nba-401910301,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T00:00:00Z,Indiana Pacers,Milwaukee Bucks,0.7204,,0.2796,H,,,,,,,,,,
-nba-401910302,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T01:30:00Z,Golden State Warriors,Chicago Bulls,0.6202,,0.3798,H,,,,,,,,,,
-nba-401910303,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T03:00:00Z,Portland Trail Blazers,Charlotte Hornets,0.609,,0.391,H,,,,,,,,,,
-nba-401910304,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T03:30:00Z,LA Clippers,Boston Celtics,0.1988,,0.8012,A,,,,,,,,,,
-nba-401910305,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T20:00:00Z,Atlanta Hawks,San Antonio Spurs,0.3281,,0.6719,A,,,,,,,,,,
-nba-401910306,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T23:00:00Z,Detroit Pistons,Utah Jazz,0.8404,,0.1596,H,,,,,,,,,,
-nba-401910308,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T23:00:00Z,Orlando Magic,Oklahoma City Thunder,0.4456,,0.5544,A,,,,,,,,,,
-nba-401910309,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T23:00:00Z,Toronto Raptors,Philadelphia 76ers,0.5425,,0.4575,H,,,,,,,,,,
-nba-401910310,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T23:00:00Z,Memphis Grizzlies,Dallas Mavericks,0.5247,,0.4753,H,,,,,,,,,,
-nba-401910307,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-10T23:00:00Z,Miami Heat,New Orleans Pelicans,0.7905,,0.2095,H,,,,,,,,,,
-nba-401910311,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-11T00:00:00Z,Phoenix Suns,Chicago Bulls,0.6811,,0.3189,H,,,,,,,,,,
-nba-401910312,2026-12-21T22:38:43Z,baloncesto,nba,2027-01-11T02:00:00Z,Sacramento Kings,Charlotte Hornets,0.2764,,0.7236,A,,,,,,,,,,
+por.1-401885363,2026-12-22T12:41:51Z,futbol,por.1,2026-12-22T18:45:00Z,Braga,Académico de Viseu,0.5546,0.2343,0.2111,H,1.455,4.6,6.5,H,,,,,,2.5
+por.1-401885358,2026-12-22T12:41:51Z,futbol,por.1,2026-12-22T20:45:00Z,Sporting CP,Estoril,0.7576,0.1606,0.0818,H,1.19,7.5,12.0,H,,,,,,3.5
+eng.1-401878737,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-26T12:30:00Z,Aston Villa,Leeds United,0.5346,0.2439,0.2216,H,2.15,3.45,3.25,H,H,Aston Villa,0.4861,2.15,0.0452,2.5
+eng.1-401879197,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-26T15:00:00Z,Everton,Sunderland,0.4857,0.2562,0.2581,H,1.87,3.45,4.4,H,A,Sunderland,0.2371,4.4,0.0432,2.5
+eng.1-401878734,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-26T15:00:00Z,Fulham,Brighton & Hove Albion,0.2909,0.2766,0.4324,A,3.95,3.65,1.87,A,H,Fulham,0.2647,3.95,0.0454,2.5
+eng.1-401879196,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-26T15:00:00Z,Ipswich Town,Brentford,0.1938,0.2217,0.5845,A,4.5,4.2,1.69,A,,,,,,2.5
+eng.1-401878731,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-26T15:00:00Z,Tottenham Hotspur,AFC Bournemouth,0.3536,0.2928,0.3536,H,2.2,3.55,3.1,H,,,,,,2.5
+eng.1-401878733,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-26T17:30:00Z,Hull City,Liverpool,0.3065,0.2932,0.4003,A,5.75,4.5,1.513,A,D,Empate,0.2517,4.5,0.1327,2.5
+eng.1-401878732,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-26T20:00:00Z,Newcastle United,Manchester City,0.3298,0.2866,0.3836,A,3.8,4.0,1.833,A,H,Newcastle United,0.2892,3.8,0.0989,3.5
+eng.1-401878736,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-27T14:00:00Z,Coventry City,Chelsea,0.3018,0.2832,0.415,A,4.7,4.3,1.625,A,H,Coventry City,0.2512,4.7,0.1806,3.5
+por.1-401885351,2026-12-22T12:41:51Z,futbol,por.1,2026-12-27T15:30:00Z,Santa Clara,Estrela,0.5752,0.2232,0.2016,H,2.0,3.3,3.6,H,H,Santa Clara,0.5189,2.0,0.0378,2.5
+eng.1-401879195,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-27T16:30:00Z,Manchester United,Nottingham Forest,0.4083,0.2765,0.3153,H,2.1,3.7,3.2,H,,,,,,2.5
+eng.1-401878735,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-27T19:00:00Z,Crystal Palace,Arsenal,0.1656,0.2267,0.6077,A,6.5,4.7,1.444,A,,,,,,2.5
+por.1-401885354,2026-12-22T12:41:51Z,futbol,por.1,2026-12-28T18:00:00Z,Maritimo,Braga,0.249,0.2333,0.5177,A,,,,,,,,,,
+por.1-401885355,2026-12-22T12:41:51Z,futbol,por.1,2026-12-28T18:45:00Z,Gil Vicente,Arouca,0.4446,0.2646,0.2908,H,,,,,,,,,,
+por.1-401885352,2026-12-22T12:41:51Z,futbol,por.1,2026-12-28T20:45:00Z,FC Porto,C.D. Nacional,0.7775,0.1485,0.074,H,,,,,,,,,,
+por.1-401885357,2026-12-22T12:41:51Z,futbol,por.1,2026-12-29T18:45:00Z,Casa Pia,FC Famalicao,0.2803,0.2677,0.452,A,,,,,,,,,,
+eng.1-401879186,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-29T19:30:00Z,Tottenham Hotspur,Brighton & Hove Albion,0.3312,0.2964,0.3723,A,2.55,3.5,2.65,H,UNDER,Menos de 2.5,0.5043,2.1,0.0591,2.5
+eng.1-401879190,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-29T19:30:00Z,Hull City,Leeds United,0.384,0.2822,0.3337,H,4.8,3.65,1.741,A,H,Hull City,0.2906,4.8,0.3948,2.5
+eng.1-401879192,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-29T20:15:00Z,Everton,Manchester City,0.2465,0.2595,0.4939,A,4.6,4.1,1.69,A,H,Everton,0.2265,4.6,0.0418,2.5
+por.1-401885350,2026-12-22T12:41:51Z,futbol,por.1,2026-12-29T20:45:00Z,Benfica,Sporting CP,0.5124,0.2478,0.2398,H,,,,,,,,,,
+eng.1-401879187,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-30T19:30:00Z,Newcastle United,Nottingham Forest,0.4928,0.2602,0.247,H,2.1,3.55,3.25,H,,,,,,2.5
+eng.1-401879191,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-30T19:30:00Z,Fulham,Arsenal,0.1787,0.2265,0.5948,A,5.25,4.1,1.588,A,,,,,,2.5
+eng.1-401878730,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-30T19:30:00Z,Coventry City,Brentford,0.2596,0.2568,0.4836,A,3.75,4.0,1.8,A,,,,,,2.5
+eng.1-401879188,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-30T19:30:00Z,Manchester United,Sunderland,0.5145,0.2539,0.2316,H,1.606,4.0,5.0,H,A,Sunderland,0.209,5.0,0.0451,2.5
+eng.1-401879193,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-30T19:30:00Z,Crystal Palace,AFC Bournemouth,0.2926,0.2773,0.4301,A,3.45,3.75,1.952,A,,,,,,2.5
+eng.1-401879194,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-30T20:15:00Z,Aston Villa,Liverpool,0.4484,0.2683,0.2833,H,2.65,3.95,2.3,A,H,Aston Villa,0.4013,2.65,0.0635,3.5
+por.1-401885356,2026-12-22T12:41:51Z,futbol,por.1,2026-12-30T20:15:00Z,Estoril,Alverca,0.3478,0.2838,0.3684,A,,,,,,,,,,
+eng.1-401879189,2026-12-22T12:41:51Z,futbol,eng.1,2026-12-30T20:15:00Z,Ipswich Town,Chelsea,0.2346,0.2596,0.5058,A,4.3,4.2,1.667,A,,,,,,3.5
+eng.1-401879182,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-01T20:00:00Z,Leeds United,Everton,0.533,0.2562,0.2108,H,,,,,,,,,,
+ita.1-401875057,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-02T11:30:00Z,Cagliari,Genoa,0.4022,0.2686,0.3292,H,2.65,2.85,2.65,H,,,,,,1.5
+eng.1-401878728,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-02T12:30:00Z,Brighton & Hove Albion,Manchester United,0.5642,0.2383,0.1975,H,,,,,,,,,,
+esp.1-401882750,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-02T13:00:00Z,Rayo Vallecano,Atlético Madrid,0.2271,0.2458,0.5272,A,4.3,3.85,1.741,A,,,,,,2.5
+esp.2-401883077,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-02T13:00:00Z,Eibar,Real Sociedad II,0.6217,0.2207,0.1576,H,,,,,,,,,,
+ita.1-401875042,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-02T14:00:00Z,Torino,Venezia,0.5617,0.2412,0.1971,H,2.15,3.2,3.05,H,H,Torino,0.4912,2.15,0.0561,2.5
+ita.1-401875014,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-02T14:00:00Z,Fiorentina,Lazio,0.2153,0.23,0.5547,A,2.95,3.55,2.1,A,A,Lazio,0.4944,2.1,0.0383,2.5
+eng.1-401879178,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-02T15:00:00Z,Sunderland,Hull City,0.3504,0.2837,0.366,A,,,,,,,,,,
+eng.1-401879184,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-02T15:00:00Z,Brentford,Crystal Palace,0.5833,0.227,0.1898,H,,,,,,,,,,
+eng.1-401879185,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-02T15:00:00Z,Arsenal,Ipswich Town,0.8157,0.1318,0.0525,H,,,,,,,,,,
+eng.1-401879181,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-02T15:00:00Z,Liverpool,Coventry City,0.6775,0.1947,0.1278,H,,,,,,,,,,
+eng.1-401879179,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-02T15:00:00Z,Nottingham Forest,Fulham,0.5018,0.2534,0.2447,H,,,,,,,,,,
+esp.2-401883075,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-02T15:15:00Z,Girona,CD Sabadell,0.6169,0.2187,0.1644,H,,,,,,,,,,
+esp.1-401882753,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-02T15:15:00Z,Levante,Valencia,0.3605,0.2613,0.3782,A,2.55,3.35,2.65,H,,,,,,2.5
+fra.1-401876367,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-02T16:00:00Z,Brest,Marseille,0.3507,0.2793,0.37,A,2.6,3.6,2.5,A,,,,,,2.5
+ita.1-401875076,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-02T17:00:00Z,AS Roma,Frosinone,0.6437,0.2058,0.1505,H,1.333,5.5,6.0,H,,,,,,4.5
+esp.1-401882748,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-02T17:30:00Z,Real Sociedad,Osasuna,0.5106,0.2523,0.2371,H,1.645,4.0,4.6,H,,,,,,2.5
+eng.1-401878729,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-02T17:30:00Z,AFC Bournemouth,Aston Villa,0.3654,0.2644,0.3702,A,,,,,,,,,,
+esp.2-401882284,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-02T17:30:00Z,Real Valladolid,Burgos,0.3914,0.2882,0.3204,H,,,,,,,,,,
+ita.1-401874986,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-02T19:45:00Z,Monza,AC Milan,0.1968,0.2387,0.5644,A,4.3,3.6,1.69,A,,,,,,2.5
+fra.1-401876361,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-02T20:00:00Z,Toulouse,Angers,0.6111,0.2248,0.1641,H,1.5,4.5,5.75,H,,,,,,2.5
+fra.1-401876364,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-02T20:00:00Z,Lorient,AJ Auxerre,0.5329,0.2456,0.2215,H,1.714,3.65,4.7,H,,,,,,2.5
+fra.1-401876360,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-02T20:00:00Z,Troyes,Stade Rennais,0.2953,0.2779,0.4268,A,3.45,3.7,1.952,A,,,,,,2.5
+esp.1-401882754,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-02T20:00:00Z,Espanyol,Barcelona,0.1077,0.1758,0.7165,A,9.5,6.5,1.235,A,,,,,,3.5
+esp.2-401883074,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-02T20:00:00Z,Granada,Almería,0.3331,0.2831,0.3838,A,,,,,,,,,,
+fra.1-401876363,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-02T20:00:00Z,AS Monaco,Nice,0.5221,0.2418,0.2361,H,1.909,3.65,3.6,H,,,,,,2.5
+por.1-401885340,2026-12-22T12:41:51Z,futbol,por.1,2027-01-02T20:30:00Z,Sporting CP,Santa Clara,0.6603,0.1941,0.1455,H,,,,,,,,,,
+ita.1-401874793,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-03T11:30:00Z,Internazionale,Sassuolo,0.7575,0.1598,0.0827,H,1.19,6.5,9.0,H,,,,,,3.5
+esp.1-401882747,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-03T13:00:00Z,Villarreal,Sevilla,0.5335,0.2451,0.2214,H,1.952,3.75,3.5,H,,,,,,2.5
+esp.2-401883078,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-03T13:00:00Z,Córdoba,FC Andorra,0.5223,0.2519,0.2258,H,,,,,,,,,,
+ita.1-401874830,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-03T14:00:00Z,Como,Lecce,0.7521,0.1629,0.085,H,1.256,5.5,8.0,H,,,,,,3.5
+ita.1-401874770,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-03T14:00:00Z,Udinese,Atalanta,0.2825,0.2613,0.4563,A,3.1,3.45,2.0,A,,,,,,2.5
+eng.1-401879183,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-03T14:00:00Z,Chelsea,Newcastle United,0.3781,0.2665,0.3554,H,,,,,,,,,,
+fra.1-401876366,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-03T14:00:00Z,Le Mans,Lyon,0.3081,0.2881,0.4038,A,3.7,3.55,1.952,A,H,Le Mans,0.281,3.7,0.0398,2.5
+esp.2-401883079,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-03T15:15:00Z,Cádiz,Albacete,0.3502,0.2773,0.3725,A,,,,,,,,,,
+esp.1-401882749,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-03T15:15:00Z,Real Madrid,Getafe,0.8054,0.1393,0.0553,H,1.091,10.5,18.0,H,,,,,,3.5
+por.1-401885353,2026-12-22T12:41:51Z,futbol,por.1,2027-01-03T15:30:00Z,Moreirense,Académico de Viseu,0.3853,0.2845,0.3301,H,,,,,,,,,,
+fra.1-401876365,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-03T16:15:00Z,Lille,Strasbourg,0.5087,0.252,0.2393,H,1.952,3.5,3.7,H,,,,,,2.5
+fra.1-401876362,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-03T16:15:00Z,Paris FC,Le Havre AC,0.625,0.2181,0.1569,H,1.339,5.0,8.0,H,,,,,,3.5
+eng.1-401879180,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-03T16:30:00Z,Manchester City,Tottenham Hotspur,0.6144,0.2134,0.1722,H,,,,,,,,,,
+ita.1-401875020,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-03T17:00:00Z,Parma,Napoli,0.2511,0.2597,0.4892,A,7.0,4.5,1.357,A,UNDER,Menos de 2.5,0.479,2.2,0.0537,2.5
+esp.1-401882751,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-03T17:30:00Z,Racing Santander,Athletic Club,0.2593,0.2617,0.479,A,3.7,4.0,1.8,A,,,,,,3.5
+esp.2-401883071,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-03T17:30:00Z,Real Oviedo,Castellón,0.3057,0.2647,0.4296,A,,,,,,,,,,
+esp.2-401883073,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-03T17:30:00Z,Las Palmas,Tenerife,0.5479,0.2388,0.2133,H,,,,,,,,,,
+esp.1-401882752,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-03T17:30:00Z,Málaga,Elche,0.2971,0.2675,0.4353,A,2.55,3.45,2.55,H,,,,,,2.5
+ita.1-401875000,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-03T19:45:00Z,Bologna,Juventus,0.3149,0.2742,0.4109,A,3.45,3.15,2.0,A,OVER,Más de 2.5,0.525,2.1,0.1025,2.5
+fra.1-401876359,2026-12-22T12:41:51Z,futbol,fra.1,2027-01-03T19:45:00Z,Lens,Paris Saint-Germain,0.1759,0.2156,0.6085,A,4.5,4.5,1.588,A,,,,,,3.5
+esp.2-401883072,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-03T20:00:00Z,Mallorca,Sporting Gijón,0.5683,0.2314,0.2003,H,,,,,,,,,,
+esp.1-401882755,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-03T20:00:00Z,Celta Vigo,Deportivo,0.5233,0.2359,0.2408,H,1.833,3.5,4.2,H,,,,,,2.5
+por.1-401885349,2026-12-22T12:41:51Z,futbol,por.1,2027-01-03T20:30:00Z,Vitória de Guimaraes,Rio Ave,0.5361,0.2451,0.2188,H,,,,,,,,,,
+esp.2-401883299,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-04T18:00:00Z,Leganés,RC Celta Fortuna,0.4646,0.2696,0.2658,H,,,,,,,,,,
+esp.1-401882756,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-04T20:00:00Z,Real Betis,Alavés,0.5788,0.2219,0.1993,H,1.645,4.1,4.6,H,,,,,,2.5
+esp.2-401883076,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-04T20:00:00Z,Eldense,Ceuta,0.5416,0.2484,0.2099,H,,,,,,,,,,
+por.1-401885400,2026-12-22T12:41:51Z,futbol,por.1,2027-01-04T20:15:00Z,Estoril,Maritimo,0.4539,0.2731,0.273,H,,,,,,,,,,
+ita.1-401875099,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-05T17:30:00Z,Venezia,AS Roma,0.1627,0.2253,0.6119,A,,,,,,,,,,
+ita.1-401875126,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-05T17:30:00Z,Genoa,Monza,0.4848,0.2449,0.2703,H,,,,,,,,,,
+eng.1-401879169,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-05T19:30:00Z,Nottingham Forest,Hull City,0.4532,0.2688,0.2781,H,,,,,,,,,,
+eng.1-401879174,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-05T19:30:00Z,Everton,Aston Villa,0.2696,0.2598,0.4707,A,,,,,,,,,,
+eng.1-401879177,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-05T19:30:00Z,Arsenal,Brentford,0.6299,0.2029,0.1673,H,,,,,,,,,,
+eng.1-401879176,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-05T19:30:00Z,Brighton & Hove Albion,AFC Bournemouth,0.4642,0.2654,0.2704,H,,,,,,,,,,
+ita.1-401875034,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-05T19:45:00Z,AC Milan,Fiorentina,0.6626,0.2035,0.1339,H,,,,,,,,,,
+eng.1-401878727,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-05T20:15:00Z,Sunderland,Liverpool,0.2399,0.2585,0.5016,A,,,,,,,,,,
+ita.1-401875070,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-06T11:30:00Z,Juventus,Torino,0.6565,0.203,0.1404,H,,,,,,,,,,
+ita.1-401875033,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-06T14:00:00Z,Lecce,Parma,0.4195,0.27,0.3104,H,,,,,,,,,,
+ita.1-401875087,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-06T14:00:00Z,Frosinone,Bologna,0.3482,0.2821,0.3698,A,,,,,,,,,,
+ita.1-401874843,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-06T17:00:00Z,Atalanta,Como,0.3004,0.2871,0.4125,A,,,,,,,,,,
+eng.1-401879173,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-06T19:30:00Z,Fulham,Tottenham Hotspur,0.3895,0.2725,0.3379,H,,,,,,,,,,
+eng.1-401879172,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-06T19:30:00Z,Ipswich Town,Coventry City,0.3408,0.2894,0.3697,A,,,,,,,,,,
+eng.1-401879175,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-06T19:30:00Z,Crystal Palace,Chelsea,0.3485,0.2907,0.3608,A,,,,,,,,,,
+ita.1-401874778,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-06T19:45:00Z,Lazio,Internazionale,0.3535,0.2957,0.3508,H,,,,,,,,,,
+eng.1-401879171,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-06T20:15:00Z,Leeds United,Manchester City,0.3179,0.2899,0.3922,A,,,,,,,,,,
+ita.1-401874999,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-07T17:30:00Z,Sassuolo,Udinese,0.4245,0.2665,0.3089,H,,,,,,,,,,
+ita.1-401874787,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-07T19:45:00Z,Napoli,Cagliari,0.6243,0.2193,0.1564,H,,,,,,,,,,
+eng.1-401879170,2026-12-22T12:41:51Z,futbol,eng.1,2027-01-07T20:00:00Z,Manchester United,Newcastle United,0.3434,0.269,0.3876,A,,,,,,,,,,
+ned.1-401875502,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-08T19:00:00Z,FC Twente,Fortuna Sittard,0.6635,0.1997,0.1368,H,1.182,7.0,10.5,H,,,,,,3.5
+ger.1-401884691,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-08T19:30:00Z,Borussia Dortmund,Mainz,0.6607,0.1967,0.1426,H,1.625,4.0,4.1,H,,,,,,3.5
+esp.1-401882742,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-08T20:00:00Z,Elche,Getafe,0.4408,0.2712,0.2879,H,2.4,3.15,3.05,H,,,,,,2.5
+mex.1-401944096,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-09T01:00:00Z,Atlante,Querétaro,0.4,0.261,0.339,H,,,,,,,,,,
+mex.1-401943976,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-09T03:00:00Z,Atlas,León,0.421,0.2637,0.3153,H,,,,,,,,,,
+mex.1-401944065,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-09T03:00:00Z,FC Juárez,Cruz Azul,0.1682,0.2349,0.5969,A,,,,,,,,,,
+esp.1-401882744,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-09T13:00:00Z,Atlético Madrid,Racing Santander,0.7366,0.1611,0.1023,H,1.2,7.5,10.5,H,,,,,,3.5
+ita.1-401874794,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-09T14:00:00Z,Monza,Frosinone,0.3323,0.3021,0.3655,A,,,,,,,,,,
+ger.1-401884688,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-09T14:30:00Z,Eintracht Frankfurt,Schalke 04,0.5019,0.2664,0.2317,H,1.541,4.2,4.6,H,UNDER,Menos de 3.5,0.6289,1.69,0.0628,3.5
+ger.1-401884685,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-09T14:30:00Z,FC Cologne,SC Freiburg,0.2877,0.2789,0.4334,A,2.8,3.4,2.2,A,,,,,,2.5
+ger.1-401884689,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-09T14:30:00Z,TSG Hoffenheim,SV Elversberg,0.5178,0.2617,0.2205,H,1.625,4.3,3.9,H,UNDER,Menos de 3.5,0.529,1.952,0.0326,3.5
+ger.1-401884690,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-09T14:30:00Z,VfB Stuttgart,FC Augsburg,0.4809,0.2512,0.2679,H,1.769,4.3,3.3,H,UNDER,Menos de 3.5,0.5359,1.952,0.046,3.5
+ger.1-401884683,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-09T14:30:00Z,SC Paderborn 07,RB Leipzig,0.2738,0.2677,0.4585,A,4.5,4.5,1.526,A,H,SC Paderborn 07,0.2379,4.5,0.0707,3.5
+esp.1-401882743,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-09T15:15:00Z,Deportivo,Rayo Vallecano,0.347,0.2901,0.363,A,2.35,3.35,2.85,H,,,,,,2.5
+ned.1-401875501,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-09T15:30:00Z,Sparta Rotterdam,Excelsior,0.4144,0.2648,0.3208,H,2.2,3.5,2.9,H,,,,,,2.5
+ita.1-401875089,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-09T17:00:00Z,AS Roma,AC Milan,0.4636,0.2499,0.2865,H,,,,,,,,,,
+ger.1-401884687,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-09T17:30:00Z,Borussia Mönchengladbach,Bayern Munich,0.1377,0.2101,0.6522,A,6.5,5.75,1.286,A,UNDER,Menos de 3.5,0.541,2.1,0.1361,3.5
+ned.1-401875500,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-09T17:45:00Z,PEC Zwolle,FC Utrecht,0.3771,0.2819,0.341,H,2.85,3.5,2.25,A,,,,,,2.5
+ned.1-401875499,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-09T19:00:00Z,Willem II,Ajax Amsterdam,0.139,0.1962,0.6648,A,9.0,6.5,1.222,A,UNDER,Menos de 3.5,0.5292,1.952,0.033,3.5
+ita.1-401874997,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-09T19:45:00Z,Bologna,Genoa,0.5865,0.2261,0.1873,H,,,,,,,,,,
+esp.1-401882739,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-09T20:00:00Z,Real Madrid,Levante,0.806,0.1394,0.0545,H,1.071,13.0,18.0,H,,,,,,4.5
+ned.1-401875498,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-09T20:00:00Z,AZ Alkmaar,Heerenveen,0.4465,0.2519,0.3017,H,1.833,4.0,3.55,H,,,,,,3.5
+mex.1-401944068,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-09T23:00:00Z,Atlético de San Luis,Pumas UNAM,0.35,0.2882,0.3618,A,,,,,,,,,,
+mex.1-401944061,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-10T01:00:00Z,América,Necaxa,0.6494,0.1982,0.1523,H,,,,,,,,,,
+mex.1-401944071,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-10T01:00:00Z,Tigres UANL,Santos,0.5058,0.2402,0.254,H,,,,,,,,,,
+mex.1-401944125,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-10T03:00:00Z,Tijuana,Guadalajara,0.3457,0.2868,0.3675,A,,,,,,,,,,
+ned.1-401875497,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-10T11:15:00Z,NEC Nijmegen,SC Cambuur,0.5651,0.2296,0.2053,H,1.588,4.5,4.4,H,,,,,,3.5
+ita.1-401874805,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-10T11:30:00Z,Como,Lazio,0.4667,0.252,0.2813,H,,,,,,,,,,
+esp.1-401882746,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-10T13:00:00Z,Alavés,Real Sociedad,0.4391,0.2841,0.2768,H,2.35,3.45,2.8,H,,,,,,2.5
+ned.1-401875495,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-10T13:30:00Z,Feyenoord Rotterdam,PSV Eindhoven,0.2266,0.2269,0.5465,A,2.55,3.8,2.35,A,A,PSV Eindhoven,0.4701,2.35,0.1047,3.5
+ned.1-401875496,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-10T13:30:00Z,ADO Den Haag,Telstar,0.4174,0.2744,0.3083,H,1.952,3.55,3.4,H,,,,,,2.5
+ita.1-401875046,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-10T14:00:00Z,Fiorentina,Lecce,0.5142,0.2404,0.2454,H,,,,,,,,,,
+ita.1-401875079,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-10T14:00:00Z,Parma,Venezia,0.4677,0.2611,0.2713,H,,,,,,,,,,
+ger.1-401884684,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-10T14:30:00Z,Werder Bremen,1. FC Union Berlin,0.5526,0.2473,0.2001,H,1.541,4.3,4.5,H,,,,,,3.5
+esp.1-401882737,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-10T15:15:00Z,Valencia,Málaga,0.6407,0.2051,0.1542,H,1.606,3.95,5.25,H,OVER,Más de 2.5,0.5518,1.909,0.0534,2.5
+esp.1-401882741,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-10T15:15:00Z,Espanyol,Real Betis,0.2792,0.2653,0.4555,A,2.95,3.45,2.25,A,,,,,,2.5
+por.1-401885347,2026-12-22T12:41:51Z,futbol,por.1,2027-01-10T15:30:00Z,Alverca,Maritimo,0.532,0.2517,0.2163,H,,,,,,,,,,
+por.1-401885342,2026-12-22T12:41:51Z,futbol,por.1,2027-01-10T15:30:00Z,C.D. Nacional,Gil Vicente,0.3203,0.2732,0.4065,A,,,,,,,,,,
+ned.1-401875494,2026-12-22T12:41:51Z,futbol,ned.1,2027-01-10T15:45:00Z,FC Groningen,Go Ahead Eagles,0.5012,0.2503,0.2485,H,1.8,4.1,3.5,H,,,,,,3.5
+ger.1-401884686,2026-12-22T12:41:51Z,futbol,ger.1,2027-01-10T16:30:00Z,Hamburg SV,Bayer Leverkusen,0.1898,0.2233,0.587,A,5.25,4.6,1.444,A,,,,,,3.5
+ita.1-401875015,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-10T17:00:00Z,Torino,Atalanta,0.3294,0.278,0.3926,A,,,,,,,,,,
+esp.1-401882745,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-10T17:30:00Z,Athletic Club,Villarreal,0.3851,0.2791,0.3358,H,1.952,3.8,3.4,H,A,Villarreal,0.3054,3.4,0.0383,3.5
+ita.1-401875035,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-10T19:45:00Z,Internazionale,Juventus,0.5187,0.2408,0.2405,H,,,,,,,,,,
+por.1-401885344,2026-12-22T12:41:51Z,futbol,por.1,2027-01-10T20:00:00Z,Braga,FC Porto,0.2494,0.2516,0.499,A,,,,,,,,,,
+por.1-401885345,2026-12-22T12:41:51Z,futbol,por.1,2027-01-10T20:00:00Z,Arouca,Benfica,0.1796,0.2161,0.6044,A,,,,,,,,,,
+por.1-401885348,2026-12-22T12:41:51Z,futbol,por.1,2027-01-10T20:00:00Z,Académico de Viseu,Casa Pia,0.5458,0.2261,0.2281,H,,,,,,,,,,
+por.1-401885341,2026-12-22T12:41:51Z,futbol,por.1,2027-01-10T20:00:00Z,Rio Ave,Moreirense,0.3677,0.2805,0.3517,H,,,,,,,,,,
+esp.2-401882281,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Sporting Gijón,Córdoba,0.4021,0.2608,0.3371,H,,,,,,,,,,
+esp.1-401882740,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-10T20:00:00Z,Osasuna,Barcelona,0.0953,0.1728,0.7319,A,8.5,6.0,1.27,A,,,,,,3.5
+esp.2-401882280,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Tenerife,Burgos,0.3223,0.2885,0.3892,A,,,,,,,,,,
+esp.2-401883070,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Albacete,FC Andorra,0.4798,0.2755,0.2446,H,,,,,,,,,,
+esp.2-401883298,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,RC Celta Fortuna,Granada,0.3006,0.2722,0.4272,A,,,,,,,,,,
+esp.2-401883068,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Castellón,Cádiz,0.7093,0.1825,0.1082,H,,,,,,,,,,
+esp.2-401882282,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,CD Sabadell,Real Valladolid,0.3778,0.2681,0.3541,H,,,,,,,,,,
+esp.2-401883067,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Ceuta,Girona,0.1862,0.232,0.5818,A,,,,,,,,,,
+esp.2-401883066,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Leganés,Eibar,0.292,0.2743,0.4337,A,,,,,,,,,,
+esp.2-401882283,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Mallorca,Real Oviedo,0.5003,0.2602,0.2395,H,,,,,,,,,,
+esp.2-401883065,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Real Sociedad II,Eldense,0.3956,0.2759,0.3285,H,,,,,,,,,,
+esp.2-401883069,2026-12-22T12:41:51Z,futbol,esp.2,2027-01-10T20:00:00Z,Almería,Las Palmas,0.5313,0.2401,0.2287,H,,,,,,,,,,
+mex.1-401944098,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-11T00:00:00Z,Toluca,Puebla,0.6822,0.191,0.1268,H,,,,,,,,,,
+mex.1-401944070,2026-12-22T12:41:51Z,futbol,mex.1,2027-01-11T02:00:00Z,Pachuca,Monterrey,0.4625,0.2621,0.2754,H,,,,,,,,,,
+ita.1-401874854,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-11T17:30:00Z,Cagliari,Sassuolo,0.4283,0.2667,0.3049,H,,,,,,,,,,
+ita.1-401874835,2026-12-22T12:41:51Z,futbol,ita.1,2027-01-11T19:45:00Z,Udinese,Napoli,0.2808,0.2743,0.4449,A,,,,,,,,,,
+por.1-401885346,2026-12-22T12:41:51Z,futbol,por.1,2027-01-11T20:00:00Z,Estrela,Estoril,0.4359,0.2726,0.2915,H,,,,,,,,,,
+por.1-401885343,2026-12-22T12:41:51Z,futbol,por.1,2027-01-11T20:00:00Z,FC Famalicao,Vitória de Guimaraes,0.5096,0.2493,0.2411,H,,,,,,,,,,
+esp.1-401882738,2026-12-22T12:41:51Z,futbol,esp.1,2027-01-11T20:00:00Z,Sevilla,Celta Vigo,0.4996,0.2661,0.2343,H,1.909,3.45,3.9,H,,,,,,2.5
+nba-401910169,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-23T00:00:00Z,Washington Wizards,Toronto Raptors,0.2913,,0.7087,A,1.893,,1.952,H,A,Toronto Raptors,0.6005,1.952,0.1722,221.5
+nba-401910170,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-23T01:00:00Z,Oklahoma City Thunder,Detroit Pistons,0.5625,,0.4375,H,1.82,,2.03,H,,,,,,218.5
+nba-401910171,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-23T03:30:00Z,Golden State Warriors,Dallas Mavericks,0.498,,0.502,A,1.645,,2.3,H,A,Dallas Mavericks,0.4595,2.3,0.0568,227.5
+nba-401910172,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T00:00:00Z,Atlanta Hawks,Detroit Pistons,0.475,,0.525,A,,,,,,,,,,
+nba-401910173,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T00:00:00Z,Orlando Magic,Charlotte Hornets,0.59,,0.41,H,,,,,,,,,,
+nba-401910174,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T00:00:00Z,Washington Wizards,Cleveland Cavaliers,0.3145,,0.6855,A,,,,,,,,,,
+nba-401910179,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T00:30:00Z,Philadelphia 76ers,Houston Rockets,0.3071,,0.6929,A,,,,,,,,,,
+nba-401910177,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T00:30:00Z,Miami Heat,Chicago Bulls,0.7463,,0.2537,H,,,,,,,,,,
+nba-401910178,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T00:30:00Z,New York Knicks,Utah Jazz,0.8278,,0.1722,H,,,,,,,,,,
+nba-401910175,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T00:30:00Z,Boston Celtics,Portland Trail Blazers,0.769,,0.231,H,,,,,,,,,,
+nba-401910176,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T00:30:00Z,Brooklyn Nets,San Antonio Spurs,0.1636,,0.8364,A,,,,,,,,,,
+nba-401910181,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T01:00:00Z,Milwaukee Bucks,Minnesota Timberwolves,0.1903,,0.8097,A,,,,,,,,,,
+nba-401910182,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T01:00:00Z,New Orleans Pelicans,Oklahoma City Thunder,0.2232,,0.7768,A,,,,,,,,,,
+nba-401910180,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T01:00:00Z,Memphis Grizzlies,Toronto Raptors,0.531,,0.469,H,,,,,,,,,,
+nba-401910183,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T02:00:00Z,Phoenix Suns,Indiana Pacers,0.6539,,0.3461,H,,,,,,,,,,
+nba-401910185,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T03:00:00Z,Sacramento Kings,Dallas Mavericks,0.2433,,0.7567,A,,,,,,,,,,
+nba-401910184,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T03:00:00Z,Los Angeles Lakers,Denver Nuggets,0.6755,,0.3245,H,,,,,,,,,,
+nba-401910186,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-24T03:30:00Z,LA Clippers,Golden State Warriors,0.411,,0.589,A,,,,,,,,,,
+nba-401909097,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-25T17:00:00Z,New York Knicks,San Antonio Spurs,0.3816,,0.6184,A,2.12,,1.752,A,,,,,,216.5
+nba-401909098,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-25T19:30:00Z,Boston Celtics,Miami Heat,0.7073,,0.2927,H,1.439,,2.89,H,,,,,,226.5
+nba-401909099,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-25T22:00:00Z,Los Angeles Lakers,Philadelphia 76ers,0.7423,,0.2577,H,1.347,,3.35,H,UNDER,Menos de 226.5,0.56,1.943,0.0882,226.5
+nba-401909100,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-26T01:00:00Z,Minnesota Timberwolves,Oklahoma City Thunder,0.5171,,0.4829,H,1.613,,2.37,H,A,Oklahoma City Thunder,0.4439,2.37,0.0521,225.5
+nba-401909101,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-26T03:30:00Z,Golden State Warriors,Denver Nuggets,0.4628,,0.5372,A,1.87,,1.971,H,UNDER,Menos de 236.5,0.5753,1.909,0.0982,236.5
+nba-401910187,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-26T18:00:00Z,Washington Wizards,Portland Trail Blazers,0.2824,,0.7176,A,,,,,,,,,,
+nba-401910188,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-26T20:30:00Z,Atlanta Hawks,Charlotte Hornets,0.6048,,0.3952,H,,,,,,,,,,
+nba-401910189,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-26T22:00:00Z,Utah Jazz,Indiana Pacers,0.3848,,0.6152,A,,,,,,,,,,
+nba-401910190,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-26T23:00:00Z,Brooklyn Nets,New Orleans Pelicans,0.5771,,0.4229,H,,,,,,,,,,
+nba-401910191,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T00:00:00Z,Orlando Magic,Toronto Raptors,0.591,,0.409,H,,,,,,,,,,
+nba-401910192,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T01:00:00Z,Chicago Bulls,Detroit Pistons,0.297,,0.703,A,,,,,,,,,,
+nba-401910193,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T01:00:00Z,Dallas Mavericks,Phoenix Suns,0.5202,,0.4798,H,,,,,,,,,,
+nba-401910194,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T03:30:00Z,LA Clippers,Memphis Grizzlies,0.3924,,0.6076,A,,,,,,,,,,
+nba-401910195,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T20:30:00Z,Houston Rockets,Oklahoma City Thunder,0.6137,,0.3863,H,,,,,,,,,,
+nba-401910196,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T23:00:00Z,Cleveland Cavaliers,Washington Wizards,0.7582,,0.2418,H,,,,,,,,,,
+nba-401910200,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T23:00:00Z,Sacramento Kings,Utah Jazz,0.4703,,0.5297,A,,,,,,,,,,
+nba-401910199,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T23:00:00Z,Orlando Magic,Milwaukee Bucks,0.8197,,0.1803,H,,,,,,,,,,
+nba-401910198,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T23:00:00Z,New York Knicks,Brooklyn Nets,0.7872,,0.2128,H,,,,,,,,,,
+nba-401910197,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-27T23:00:00Z,Miami Heat,Charlotte Hornets,0.636,,0.364,H,,,,,,,,,,
+nba-401910202,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-28T00:00:00Z,San Antonio Spurs,Atlanta Hawks,0.7436,,0.2564,H,,,,,,,,,,
+nba-401910201,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-28T00:00:00Z,Detroit Pistons,Portland Trail Blazers,0.6607,,0.3393,H,,,,,,,,,,
+nba-401910203,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-28T01:00:00Z,Denver Nuggets,Indiana Pacers,0.6649,,0.3351,H,,,,,,,,,,
+nba-401910204,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-28T01:30:00Z,Golden State Warriors,Minnesota Timberwolves,0.3926,,0.6074,A,,,,,,,,,,
+nba-401910206,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-28T02:00:00Z,Los Angeles Lakers,Memphis Grizzlies,0.7305,,0.2695,H,,,,,,,,,,
+nba-401910205,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-28T02:00:00Z,LA Clippers,Philadelphia 76ers,0.4094,,0.5906,A,,,,,,,,,,
+nba-401910207,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-29T00:30:00Z,Toronto Raptors,New Orleans Pelicans,0.7337,,0.2663,H,,,,,,,,,,
+nba-401910208,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-29T01:00:00Z,Boston Celtics,Cleveland Cavaliers,0.7955,,0.2045,H,,,,,,,,,,
+nba-401910209,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-29T02:00:00Z,Phoenix Suns,Golden State Warriors,0.6146,,0.3854,H,,,,,,,,,,
+nba-401910210,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-29T03:30:00Z,Denver Nuggets,Minnesota Timberwolves,0.4724,,0.5276,A,,,,,,,,,,
+nba-401910212,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T00:00:00Z,Charlotte Hornets,Orlando Magic,0.5003,,0.4997,H,,,,,,,,,,
+nba-401910213,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T00:00:00Z,Indiana Pacers,LA Clippers,0.6324,,0.3676,H,,,,,,,,,,
+nba-401910211,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T00:00:00Z,Atlanta Hawks,Chicago Bulls,0.7187,,0.2813,H,,,,,,,,,,
+nba-401910214,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T01:00:00Z,Dallas Mavericks,Miami Heat,0.4663,,0.5337,A,,,,,,,,,,
+nba-401910215,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T01:00:00Z,Memphis Grizzlies,San Antonio Spurs,0.2668,,0.7332,A,,,,,,,,,,
+nba-401910216,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T01:00:00Z,Oklahoma City Thunder,Milwaukee Bucks,0.8727,,0.1273,H,,,,,,,,,,
+nba-401910217,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T03:00:00Z,Portland Trail Blazers,Brooklyn Nets,0.713,,0.287,H,,,,,,,,,,
+nba-401910218,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T03:00:00Z,Sacramento Kings,Philadelphia 76ers,0.279,,0.721,A,,,,,,,,,,
+nba-401910219,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-30T03:30:00Z,Los Angeles Lakers,Houston Rockets,0.5127,,0.4873,H,,,,,,,,,,
+nba-401910220,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T00:00:00Z,Detroit Pistons,New Orleans Pelicans,0.8235,,0.1765,H,,,,,,,,,,
+nba-401910221,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T00:30:00Z,Toronto Raptors,Washington Wizards,0.779,,0.221,H,,,,,,,,,,
+nba-401910222,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T01:00:00Z,Chicago Bulls,Boston Celtics,0.1965,,0.8035,A,,,,,,,,,,
+nba-401910224,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T02:00:00Z,Utah Jazz,New York Knicks,0.2301,,0.7699,A,,,,,,,,,,
+nba-401910223,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T02:00:00Z,Phoenix Suns,Philadelphia 76ers,0.613,,0.387,H,,,,,,,,,,
+nba-401910225,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T03:00:00Z,Golden State Warriors,Houston Rockets,0.3038,,0.6962,A,,,,,,,,,,
+nba-401910226,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T18:00:00Z,Charlotte Hornets,San Antonio Spurs,0.2832,,0.7168,A,,,,,,,,,,
+nba-401910228,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T20:00:00Z,Cleveland Cavaliers,LA Clippers,0.6793,,0.3207,H,,,,,,,,,,
+nba-401910227,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T20:00:00Z,Atlanta Hawks,Milwaukee Bucks,0.8292,,0.1708,H,,,,,,,,,,
+nba-401910229,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T20:00:00Z,Indiana Pacers,Orlando Magic,0.421,,0.579,A,,,,,,,,,,
+nba-401910230,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T21:00:00Z,Minnesota Timberwolves,Denver Nuggets,0.6149,,0.3851,H,,,,,,,,,,
+nba-401910231,2026-12-22T12:41:51Z,baloncesto,nba,2026-12-31T23:00:00Z,Sacramento Kings,Brooklyn Nets,0.4058,,0.5942,A,,,,,,,,,,
+nba-401910232,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-01T01:00:00Z,New Orleans Pelicans,Los Angeles Lakers,0.1978,,0.8022,A,,,,,,,,,,
+nba-401910233,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-01T01:00:00Z,Oklahoma City Thunder,Miami Heat,0.5991,,0.4009,H,,,,,,,,,,
+nba-401910234,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-01T02:00:00Z,Phoenix Suns,New York Knicks,0.4681,,0.5319,A,,,,,,,,,,
+nba-401910235,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-01T22:00:00Z,Washington Wizards,San Antonio Spurs,0.1184,,0.8816,A,,,,,,,,,,
+nba-401910237,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-02T00:30:00Z,Toronto Raptors,LA Clippers,0.7016,,0.2984,H,,,,,,,,,,
+nba-401910236,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-02T00:30:00Z,Detroit Pistons,Orlando Magic,0.6279,,0.3721,H,,,,,,,,,,
+nba-401910238,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-02T01:00:00Z,Milwaukee Bucks,Philadelphia 76ers,0.3019,,0.6981,A,,,,,,,,,,
+nba-401910239,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-02T01:30:00Z,Houston Rockets,Dallas Mavericks,0.731,,0.269,H,,,,,,,,,,
+nba-401910240,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-02T02:30:00Z,Utah Jazz,Boston Celtics,0.1359,,0.8641,A,,,,,,,,,,
+nba-401910241,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-02T18:00:00Z,Charlotte Hornets,Cleveland Cavaliers,0.5724,,0.4276,H,,,,,,,,,,
+nba-401910242,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-02T22:00:00Z,Denver Nuggets,New York Knicks,0.4792,,0.5208,A,,,,,,,,,,
+nba-401910243,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T00:00:00Z,Indiana Pacers,Minnesota Timberwolves,0.3533,,0.6467,A,,,,,,,,,,
+nba-401910244,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T00:00:00Z,New Orleans Pelicans,Miami Heat,0.2632,,0.7368,A,,,,,,,,,,
+nba-401910245,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T00:30:00Z,Atlanta Hawks,Dallas Mavericks,0.5906,,0.4094,H,,,,,,,,,,
+nba-401910246,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T01:00:00Z,Chicago Bulls,Los Angeles Lakers,0.2537,,0.7463,A,,,,,,,,,,
+nba-401910247,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T01:00:00Z,Oklahoma City Thunder,Utah Jazz,0.8495,,0.1505,H,,,,,,,,,,
+nba-401910248,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T01:30:00Z,Golden State Warriors,Brooklyn Nets,0.6791,,0.3209,H,,,,,,,,,,
+nba-401910249,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T02:00:00Z,Phoenix Suns,Sacramento Kings,0.8326,,0.1674,H,,,,,,,,,,
+nba-401910250,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T03:00:00Z,Portland Trail Blazers,Boston Celtics,0.3008,,0.6992,A,,,,,,,,,,
+nba-401910251,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T22:00:00Z,Denver Nuggets,Detroit Pistons,0.463,,0.537,A,,,,,,,,,,
+nba-401910252,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T22:30:00Z,Milwaukee Bucks,Charlotte Hornets,0.2773,,0.7227,A,,,,,,,,,,
+nba-401910253,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-03T23:00:00Z,Orlando Magic,Memphis Grizzlies,0.6051,,0.3949,H,,,,,,,,,,
+nba-401910255,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-04T00:00:00Z,Washington Wizards,LA Clippers,0.4431,,0.5569,A,,,,,,,,,,
+nba-401910256,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-04T00:00:00Z,Houston Rockets,Cleveland Cavaliers,0.7612,,0.2388,H,,,,,,,,,,
+nba-401910254,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-04T00:00:00Z,Toronto Raptors,Los Angeles Lakers,0.3596,,0.6404,A,,,,,,,,,,
+nba-401910257,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-04T00:00:00Z,Minnesota Timberwolves,San Antonio Spurs,0.3847,,0.6153,A,,,,,,,,,,
+nba-401910258,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-04T01:00:00Z,Oklahoma City Thunder,Sacramento Kings,0.8853,,0.1147,H,,,,,,,,,,
+nba-401910259,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-05T00:00:00Z,Indiana Pacers,Chicago Bulls,0.5963,,0.4037,H,,,,,,,,,,
+nba-401910260,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-05T00:00:00Z,Philadelphia 76ers,Atlanta Hawks,0.4626,,0.5374,A,,,,,,,,,,
+nba-401910261,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-05T01:00:00Z,New Orleans Pelicans,Dallas Mavericks,0.3515,,0.6485,A,,,,,,,,,,
+nba-401910263,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-05T02:00:00Z,Utah Jazz,Brooklyn Nets,0.4677,,0.5323,A,,,,,,,,,,
+nba-401910262,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-05T02:00:00Z,Phoenix Suns,Boston Celtics,0.3321,,0.6679,A,,,,,,,,,,
+nba-401910264,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-05T03:00:00Z,Portland Trail Blazers,New York Knicks,0.4408,,0.5592,A,,,,,,,,,,
+nba-401910266,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T00:00:00Z,Cleveland Cavaliers,Toronto Raptors,0.532,,0.468,H,,,,,,,,,,
+nba-401910267,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T00:00:00Z,Orlando Magic,LA Clippers,0.7366,,0.2634,H,,,,,,,,,,
+nba-401910268,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T00:00:00Z,Washington Wizards,Los Angeles Lakers,0.154,,0.846,A,,,,,,,,,,
+nba-401910265,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T00:00:00Z,Charlotte Hornets,Atlanta Hawks,0.497,,0.503,A,,,,,,,,,,
+nba-401910269,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T00:30:00Z,Miami Heat,Memphis Grizzlies,0.6504,,0.3496,H,,,,,,,,,,
+nba-401910271,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T01:00:00Z,Houston Rockets,Minnesota Timberwolves,0.626,,0.374,H,,,,,,,,,,
+nba-401910270,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T01:00:00Z,Chicago Bulls,Milwaukee Bucks,0.692,,0.308,H,,,,,,,,,,
+nba-401910272,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T03:00:00Z,Denver Nuggets,Phoenix Suns,0.5587,,0.4413,H,,,,,,,,,,
+nba-401910273,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-06T03:00:00Z,Sacramento Kings,Detroit Pistons,0.1731,,0.8269,A,,,,,,,,,,
+nba-401910275,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-07T00:30:00Z,Philadelphia 76ers,Oklahoma City Thunder,0.3785,,0.6215,A,,,,,,,,,,
+nba-401910274,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-07T00:30:00Z,Brooklyn Nets,Utah Jazz,0.6202,,0.3798,H,,,,,,,,,,
+nba-401910276,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-07T01:00:00Z,New Orleans Pelicans,Portland Trail Blazers,0.3328,,0.6672,A,,,,,,,,,,
+nba-401910277,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-07T01:00:00Z,San Antonio Spurs,Indiana Pacers,0.8321,,0.1679,H,,,,,,,,,,
+nba-401910278,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-07T03:00:00Z,Golden State Warriors,New York Knicks,0.3895,,0.6105,A,,,,,,,,,,
+nba-401910279,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T00:00:00Z,Atlanta Hawks,Indiana Pacers,0.6637,,0.3363,H,,,,,,,,,,
+nba-401910280,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T00:00:00Z,Charlotte Hornets,Denver Nuggets,0.4943,,0.5057,A,,,,,,,,,,
+nba-401910282,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T00:00:00Z,Washington Wizards,Oklahoma City Thunder,0.1836,,0.8164,A,,,,,,,,,,
+nba-401910281,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T00:00:00Z,Orlando Magic,Cleveland Cavaliers,0.6152,,0.3848,H,,,,,,,,,,
+nba-401910283,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T00:30:00Z,Brooklyn Nets,Miami Heat,0.2901,,0.7099,A,,,,,,,,,,
+nba-401910284,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T00:30:00Z,Toronto Raptors,Minnesota Timberwolves,0.4104,,0.5896,A,,,,,,,,,,
+nba-401910285,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T01:00:00Z,Dallas Mavericks,Portland Trail Blazers,0.5248,,0.4752,H,,,,,,,,,,
+nba-401910286,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T01:00:00Z,Milwaukee Bucks,LA Clippers,0.4274,,0.5726,A,,,,,,,,,,
+nba-401910287,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T01:30:00Z,Houston Rockets,Memphis Grizzlies,0.7454,,0.2546,H,,,,,,,,,,
+nba-401910289,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T03:00:00Z,Los Angeles Lakers,Boston Celtics,0.477,,0.523,A,,,,,,,,,,
+nba-401910290,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T03:00:00Z,Sacramento Kings,Chicago Bulls,0.3609,,0.6391,A,,,,,,,,,,
+nba-401910288,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-08T03:00:00Z,Golden State Warriors,Detroit Pistons,0.3833,,0.6167,A,,,,,,,,,,
+nba-401910291,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T00:00:00Z,Philadelphia 76ers,Miami Heat,0.421,,0.579,A,,,,,,,,,,
+nba-401910292,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T00:00:00Z,Washington Wizards,Minnesota Timberwolves,0.1929,,0.8071,A,,,,,,,,,,
+nba-401910293,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T00:30:00Z,Toronto Raptors,Utah Jazz,0.7583,,0.2417,H,,,,,,,,,,
+nba-401910294,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T01:00:00Z,New Orleans Pelicans,Orlando Magic,0.301,,0.699,A,,,,,,,,,,
+nba-401910295,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T01:00:00Z,San Antonio Spurs,Memphis Grizzlies,0.7982,,0.2018,H,,,,,,,,,,
+nba-401910296,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T02:30:00Z,Dallas Mavericks,Phoenix Suns,0.4967,,0.5033,A,,,,,,,,,,
+nba-401910297,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T03:00:00Z,Los Angeles Lakers,Detroit Pistons,0.6103,,0.3897,H,,,,,,,,,,
+nba-401910298,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T03:00:00Z,Sacramento Kings,New York Knicks,0.1781,,0.8219,A,,,,,,,,,,
+nba-401910299,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T22:00:00Z,Cleveland Cavaliers,Denver Nuggets,0.4676,,0.5324,A,,,,,,,,,,
+nba-401910300,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-09T23:00:00Z,Brooklyn Nets,Houston Rockets,0.2087,,0.7913,A,,,,,,,,,,
+nba-401910301,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T00:00:00Z,Indiana Pacers,Milwaukee Bucks,0.733,,0.267,H,,,,,,,,,,
+nba-401910302,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T01:30:00Z,Golden State Warriors,Chicago Bulls,0.6266,,0.3734,H,,,,,,,,,,
+nba-401910303,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T03:00:00Z,Portland Trail Blazers,Charlotte Hornets,0.5563,,0.4437,H,,,,,,,,,,
+nba-401910304,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T03:30:00Z,LA Clippers,Boston Celtics,0.1798,,0.8202,A,,,,,,,,,,
+nba-401910305,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T20:00:00Z,Atlanta Hawks,San Antonio Spurs,0.3201,,0.6799,A,,,,,,,,,,
+nba-401910307,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T23:00:00Z,Miami Heat,New Orleans Pelicans,0.8009,,0.1991,H,,,,,,,,,,
+nba-401910308,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T23:00:00Z,Orlando Magic,Oklahoma City Thunder,0.4532,,0.5468,A,,,,,,,,,,
+nba-401910309,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T23:00:00Z,Toronto Raptors,Philadelphia 76ers,0.5632,,0.4368,H,,,,,,,,,,
+nba-401910310,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T23:00:00Z,Memphis Grizzlies,Dallas Mavericks,0.5398,,0.4602,H,,,,,,,,,,
+nba-401910306,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-10T23:00:00Z,Detroit Pistons,Utah Jazz,0.8405,,0.1595,H,,,,,,,,,,
+nba-401910311,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-11T00:00:00Z,Phoenix Suns,Chicago Bulls,0.7007,,0.2993,H,,,,,,,,,,
+nba-401910312,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-11T02:00:00Z,Sacramento Kings,Charlotte Hornets,0.253,,0.747,A,,,,,,,,,,
+nba-401910316,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-12T00:00:00Z,New York Knicks,Denver Nuggets,0.6076,,0.3924,H,,,,,,,,,,
+nba-401910313,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-12T00:00:00Z,Indiana Pacers,Brooklyn Nets,0.6406,,0.3594,H,,,,,,,,,,
+nba-401910314,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-12T00:00:00Z,Washington Wizards,Atlanta Hawks,0.24,,0.76,A,,,,,,,,,,
+nba-401910315,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-12T00:30:00Z,Boston Celtics,Houston Rockets,0.5951,,0.4049,H,,,,,,,,,,
+nba-401910317,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-12T02:30:00Z,Minnesota Timberwolves,Cleveland Cavaliers,0.6837,,0.3163,H,,,,,,,,,,
+nba-401910318,2026-12-22T12:41:51Z,baloncesto,nba,2027-01-12T03:30:00Z,LA Clippers,Los Angeles Lakers,0.2235,,0.7765,A,,,,,,,,,,
